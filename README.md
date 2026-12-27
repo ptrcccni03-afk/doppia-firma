@@ -65,7 +65,7 @@ Materiale facoltativo, nella cartella [`approfondimenti`](approfondimenti). Non 
 | Documento | Contenuto | Pagine |
 |---|---|---|
 | [Paper finale](approfondimenti/Paper-finale.pdf) | L'elaborato nel formato richiesto dal corso: contesto, principi, proposte | 4 |
-| [Paper completo](approfondimenti/Paper-completo.pdf) | La trattazione estesa: ricerca, metodo, esempio, fasi, indicatori, limiti e bibliografia | 18 |
+| [Paper completo](approfondimenti/Paper-completo.pdf) | La trattazione estesa: ricerca, metodo, esempio, fasi, indicatori, limiti, schede da stampare e bibliografia | 22 |
 | [Presentazione](approfondimenti/Presentazione.pdf) | Le slide della proposta | 22 |
 
 ## Versioni
@@ -74,6 +74,7 @@ Le versioni seguono lo schema `principale.secondaria.correzione` e corrispondono
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.2.4 | 27 dicembre 2026 | Paper completo rifatto: nuova struttura, nuova grafica, fonti ricontrollate, schede da stampare |
 | 1.2.3 | 27 dicembre 2026 | Paper finale: descrizione del prototipo nell'abstract e nella sezione 3.1 |
 | 1.2.2 | 27 dicembre 2026 | Pagina iniziale centrata sull'applicazione; documenti raccolti nella cartella `approfondimenti` |
 | 1.2.1 | 27 dicembre 2026 | Paper completo: tolta una cifra non confermata sulla versione pubblicata dello studio citato |
