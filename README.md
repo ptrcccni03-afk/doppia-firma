@@ -74,6 +74,7 @@ Le versioni seguono lo schema `principale.secondaria.correzione` e corrispondono
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.2.5 | 27 dicembre 2026 | Paper finale: corretto un refuso nell'intestazione |
 | 1.2.4 | 27 dicembre 2026 | Paper completo rifatto: nuova struttura, nuova grafica, fonti ricontrollate, schede da stampare |
 | 1.2.3 | 27 dicembre 2026 | Paper finale: descrizione del prototipo nell'abstract e nella sezione 3.1 |
 | 1.2.2 | 27 dicembre 2026 | Pagina iniziale centrata sull'applicazione; documenti raccolti nella cartella `approfondimenti` |
