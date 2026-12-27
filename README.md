@@ -6,11 +6,17 @@
 
 **A che cosa serve.** A individuare gli errori dell'AI prima della consegna, a sapere sempre chi risponde del documento e a riutilizzare le correzioni nei lavori successivi.
 
-**[Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)** · [Paper finale, 4 pagine](Paper-finale.pdf) · [Paper completo, 18 pagine](Paper-completo.pdf)
+**[Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)** (da computer o da telefono, senza installazione)
+
+| Documento | Contenuto | Pagine |
+|---|---|---|
+| [Paper finale](Paper-finale.pdf) | L'elaborato nel formato richiesto dal corso: contesto, principi, proposte | 4 |
+| [Paper completo](Paper-completo.pdf) | La trattazione estesa: ricerca, metodo, esempio, fasi, indicatori, limiti e bibliografia | 18 |
+| [Presentazione](Presentazione.pdf) | Le slide della proposta | 22 |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="immagini/firme-scuro.png">
-  <img src="immagini/firme-chiaro.png" width="100%" alt="Le firme di Anna, il Pilota, e di Marco, il Garante, unite da un sigillo. Il Pilota risponde di come è stata usata l'AI, il Garante risponde del giudizio davanti al cliente.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/immagini/firme-scuro.png">
+  <img src="docs/immagini/firme-chiaro.png" width="100%" alt="Le firme di Anna, il Pilota, e di Marco, il Garante, unite da un sigillo. Il Pilota risponde di come è stata usata l'AI, il Garante risponde del giudizio davanti al cliente.">
 </picture>
 
 ## Che cosa si può fare nell'applicazione
@@ -21,11 +27,11 @@
 - **Consegnare al cliente**: una pagina stampabile riporta il documento, il contributo dell'AI e il responsabile.
 - **Riutilizzare le correzioni**: quelle confermate diventano regole comuni e correggono le bozze successive.
 
-<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><img src="immagini/schermata-app.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco."></a>
+<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><img src="docs/immagini/schermata-app.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco."></a>
 
 ## Il metodo
 
-<img src="immagini/schema-metodo.png" width="100%" alt="Le cinque fasi: richiesta, bozza dell'AI, prima firma del Pilota, seconda firma del Garante, consegna al cliente. Le correzioni confermate in Officina diventano regole comuni e migliorano le bozze successive.">
+<img src="docs/immagini/schema-metodo.png" width="100%" alt="Le cinque fasi: richiesta, bozza dell'AI, prima firma del Pilota, seconda firma del Garante, consegna al cliente. Le correzioni confermate in Officina diventano regole comuni e migliorano le bozze successive.">
 
 | Ruolo | Responsabilità |
 |---|---|
@@ -54,7 +60,7 @@ La barra in alto guida ogni passaggio. Per ricominciare: Impostazioni, «Riporta
 
 ## Esecuzione locale
 
-L'applicazione non ha dipendenze: è sufficiente scaricare la repository e aprire `index.html`.
+L'applicazione non ha dipendenze: il codice si trova nella cartella `docs`. È sufficiente scaricare la repository e aprire `docs/index.html`.
 
 ## Versioni
 
@@ -62,4 +68,5 @@ Le versioni seguono lo schema `principale.secondaria.correzione` e corrispondono
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.1.0 | 27 dicembre 2026 | Paper finale nel formato del corso, presentazione in PDF, codice dell'applicazione in una cartella dedicata |
 | 1.0.0 | 27 dicembre 2026 | Prima versione completa: applicazione, paper finale e paper completo |
