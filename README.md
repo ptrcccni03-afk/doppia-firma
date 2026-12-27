@@ -1,19 +1,27 @@
 # Doppia Firma
 
-**Un metodo per l'uso responsabile dell'intelligenza artificiale in una società di consulenza.**
+**Che cos'è.** Un'applicazione web dimostrativa che gestisce la revisione dei documenti preparati con l'intelligenza artificiale in una società di consulenza.
 
-I testi prodotti dall'AI risultano convincenti anche quando contengono errori. Il metodo Doppia Firma stabilisce quindi che ogni documento preparato con l'AI, se il cliente lo userà per prendere una decisione, venga consegnato soltanto con due firme: una sull'uso dello strumento, l'altra sul giudizio professionale.
+**Come funziona.** L'AI prepara la bozza. Chi l'ha usata controlla richiesta, dati e fonti, e firma; un esperto corregge o conferma il contenuto, e firma. Senza le due firme il documento non può essere consegnato al cliente.
 
-**[Apri l'applicazione dimostrativa](https://ptrcccni03-afk.github.io/doppia-firma/)** (da computer o da telefono, senza installazione)
+**A che cosa serve.** A individuare gli errori dell'AI prima della consegna, a sapere sempre chi risponde del documento e a riutilizzare le correzioni nei lavori successivi.
 
-<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><img src="immagini/schermata-app.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco, unite da un sigillo."></a>
+**[Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)** · [Paper finale, 4 pagine](Paper-finale.pdf) · [Paper completo, 18 pagine](Paper-completo.pdf)
 
-## Documenti
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="immagini/firme-scuro.png">
+  <img src="immagini/firme-chiaro.png" width="100%" alt="Le firme di Anna, il Pilota, e di Marco, il Garante, unite da un sigillo. Il Pilota risponde di come è stata usata l'AI, il Garante risponde del giudizio davanti al cliente.">
+</picture>
 
-| Documento | Contenuto | Pagine |
-|---|---|---|
-| [Paper finale](Paper-finale.pdf) | Sintesi della proposta | 4 |
-| [Paper completo](Paper-completo.pdf) | Trattazione estesa: ricerca, metodo, esempio, fasi, indicatori e limiti | 18 |
+## Che cosa si può fare nell'applicazione
+
+- **Richiedere un documento**: lista di mercati, proposta, relazione di avanzamento, scheda opportunità o traccia per un primo incontro.
+- **Proteggere i dati**: importi, contatti e nomi riconosciuti vengono tolti dalla richiesta; contratti, stipendi e dati riservati bloccano l'uso dell'AI.
+- **Rivedere e firmare**: l'applicazione segnala il punto più dubbio e registra ogni correzione, con il nome di chi l'ha fatta.
+- **Consegnare al cliente**: una pagina stampabile riporta il documento, il contributo dell'AI e il responsabile.
+- **Riutilizzare le correzioni**: quelle confermate diventano regole comuni e correggono le bozze successive.
+
+<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><img src="immagini/schermata-app.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco."></a>
 
 ## Il metodo
 
@@ -47,3 +55,11 @@ La barra in alto guida ogni passaggio. Per ricominciare: Impostazioni, «Riporta
 ## Esecuzione locale
 
 L'applicazione non ha dipendenze: è sufficiente scaricare la repository e aprire `index.html`.
+
+## Versioni
+
+Le versioni seguono lo schema `principale.secondaria.correzione` e corrispondono ai [tag della repository](https://github.com/ptrcccni03-afk/doppia-firma/tags).
+
+| Versione | Data | Contenuto |
+|---|---|---|
+| 1.0.0 | 27 dicembre 2026 | Prima versione completa: applicazione, paper finale e paper completo |
