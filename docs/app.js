@@ -292,7 +292,7 @@ function crea({ tipo, cl, chiesto, tolti = {}, idea, entro }) {
   if (r) { l.regola = r.k; r.usi++; segna(l, null, `Una regola di ${nome(r.da)} corregge la bozza`); }
   for (const b of doc.blocchi) for (const x of [b, ...(b.li || [])]) if (x.regola && regola(x.regola) && inUso(regola(x.regola))) regola(x.regola).usi++;
   S.lavori.unshift(l); S.visto = true;
-  if (S.giro.passo === 0 && !T.interno) S.giro = { passo: 1, lavoro: l.id };
+  if (S.giro.passo === 0 && !S.giro.chiuso && !T.interno) S.giro = { passo: 1, lavoro: l.id };
   if (S.giro.passo === 6 && l.regola) S.giro.passo = 7;
   return l;
 }
@@ -446,8 +446,11 @@ const larghezza = () => document.documentElement.clientWidth;
 const calmo = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const guardaCome = (k, testo) => `<button class="btn demo" data-a="chi" data-v="${k}">${testo || `Guarda come ${nome(k)}`}</button>`;
 
+/* I dettagli non stanno mai in mezzo: una «i» che si legge passandoci sopra o toccandola, oppure una voce che si apre. */
+const info = (html, che = 'Spiegazione') => `<span class="info"><button type="button" data-a="info" aria-label="${che}">i</button><span class="nuvola" role="note">${html}</span></span>`;
+const piega = (t, html, aperta) => `<details class="piega"${aperta ? ' open' : ''}><summary>${t}${icona('giu', 16)}</summary><div>${html}</div></details>`;
 function glossa(r, coda = '') {
-  return `<div class="glossa"><q>${h(r.t)}</q><p><b>${nome(r.da)}</b>, regola per ${h(ambito(r))}.${r.perche ? ` ${h(r.perche)}` : ''}</p>${coda}</div>`;
+  return `<div class="glossa"><q>${h(r.t)}</q><p><b>${nome(r.da)}</b>, regola per ${h(ambito(r))}${r.perche ? info(h(r.perche), 'Perché questa regola') : ''}</p>${coda}</div>`;
 }
 /* Il margine destro: tutto ciò che riguarda il giudizio, accanto alla riga a cui si riferisce. */
 function noteDi(l, doc, b) {
@@ -458,7 +461,7 @@ function noteDi(l, doc, b) {
     else if (r) n.push(glossa(r, l.scelta === 'tieni' ? `<p>${nome(l.g)}: per ${CLIENTI[l.cl].n} non vale.</p>` : ''));
     else if (aperto) {
       const simile = regolePer(d, l.cl).proponi;
-      n.push(dubbio(l.st === 'garante' && l.g === S.io && !regola(d.k) ? `<p class="nasce">Se ${h(d.se)}, proponi una regola: «${h(LEZIONI[d.k].t)}» Se no, ${CLIENTI[l.cl].n} leggerà il dubbio.</p>` : ''));
+      n.push(dubbio(l.st === 'garante' && l.g === S.io && !regola(d.k) ? `<p class="nasce">Che cosa succede dopo ${info(`Se ${h(d.se)}, proponi una regola: «${h(LEZIONI[d.k].t)}» Se no, ${CLIENTI[l.cl].n} leggerà il dubbio.`, 'Che cosa succede dopo la scelta')}</p>` : ''));
       if (simile) n.push(glossa(simile, `<p><b>Non applicata:</b> ${CLIENTI[l.cl].n} è di un altro settore. È solo un suggerimento.</p>`));
     } else if (l.scelta === 'togli') {
       /* Finché la regola aspetta l’Officina, chi ha corretto può scrivere il perché con parole sue. */
@@ -478,9 +481,9 @@ const pensato = (chi, scritto, pronto) => `<dt>${chi}${scritto == null ? ' <smal
 function margineGiudizio(l, doc) {
   const G = nome(l.g), C = CLIENTI[l.cl].n, punti = 1 + (doc.note || []).length, sup = supplente(l);
   const attesa = `<dl>${pensato(`Prima di leggere ${l.g === S.io ? 'ti aspettavi' : 'si aspettava'}`, l.attesa, doc.attesa)}</dl>`;
-  if (l.g === S.io && l.st === 'garante') return `<h2 class="g">${G}, Garante</h2>
-    <p>Rispondi del giudizio, davanti a ${C}. L’AI segnala ${quanti(punti, 'punto', 'punti')}, ma può sbagliare altrove. <b>Tocca una frase per correggerla.</b></p>${attesa}`;
-  return `<h2 class="g">${G}, Garante</h2><p>${l.st === 'pronto' ? 'Risponde' : 'Risponderà'} del giudizio, anche davanti a ${C}. ${G} ${perche(l.g, l.tipo, l.cl)}.</p>${l.st === 'pronto' ? attesa : ''}${l.st === 'garante' ? `<p>Ha tempo fino a ${quando(l.scade)}${sup ? `, poi passa a ${nome(sup)}` : ''}.</p>${sup ? `<button class="link" data-a="tempo" data-id="${l.id}">Demo: fai passare un giorno</button>` : ''}` : ''}`;
+  if (l.g === S.io && l.st === 'garante') return `<h2 class="g">${G}, Garante ${info(`Rispondi del giudizio, davanti a ${C}. L’AI segnala ${quanti(punti, 'punto', 'punti')}, ma può sbagliare altrove.`)}</h2>
+    <p>Tocca una frase per correggerla.</p>${attesa}`;
+  return `<h2 class="g">${G}, Garante ${info(`${l.st === 'pronto' ? 'Risponde' : 'Risponderà'} del giudizio, anche davanti a ${C}. ${G} ${perche(l.g, l.tipo, l.cl)}.`)}</h2>${l.st === 'pronto' ? attesa : ''}${l.st === 'garante' ? `<p>Firma entro ${quando(l.scade)}${sup ? `, poi passa a ${nome(sup)}` : ''}.</p>${sup ? `<button class="link" data-a="tempo" data-id="${l.id}">Demo: fai passare un giorno</button>` : ''}` : ''}`;
 }
 /* Il margine sinistro: come è stata usata l’AI. */
 function margineAI(l, doc) {
@@ -492,17 +495,17 @@ function margineAI(l, doc) {
       <div class="fila"><button class="btn p">Tieni</button><button type="button" class="link" data-a="chiudi">Annulla</button></div></form>`
     : `«${h(l.chiesto)}» <span class="fila">${mia ? '<button class="link" data-a="cambiaRichiesta">Correggila</button>' : ''}<button class="link" data-a="richiesta" data-id="${l.id}">Testo per l’AI</button></span>`;
   return `<a class="torna" href="#/lavori">${icona('indietro', 16)} Lavori</a>
-    <div class="uso"><h2 class="p">${nome(l.p)}, Pilota</h2>
-      <p>${mia ? 'Rispondi' : 'Risponde'} di come è stata usata l’AI: richiesta, dati, fonti.${mia ? ' <b>Tocca una frase per riscriverla.</b>' : ''}</p>
-      <dl><dt>Richiesta</dt><dd>${chiesto}</dd>
-      <dt>Tolto prima dell’AI</dt><dd>${tolti ? `${maiuscola(tolti)}.${mia ? ' Rileggi: qualcosa può sfuggire.' : ''}` : mia ? 'Non ho trovato dati da togliere. Rileggi la richiesta.' : 'Niente'}</dd></dl></div>
-    <div class="resto"><dl>${l.g ? pensato(`Prima dell’AI ${l.p === S.io ? 'pensavi' : 'pensava'}`, l.idea, doc.idea) : ''}
-      <dt class="solo-largo">Fonti</dt><dd class="solo-largo"><ol class="fonti">${doc.fonti.map(f => `<li>${h(f)}</li>`).join('')}</ol></dd>
-      ${altre.length ? `<dt>Regole non applicate</dt><dd>${altre.map(r => `«${h(r.t)}» Vale per ${h(ambito(r))}.`).join('<br>')}</dd>` : ''}
-      ${l.st === 'interno' ? '' : `<dt><label for="consegna">Consegna a ${CLIENTI[l.cl].n}</label></dt><dd>${l.st === 'pronto' ? data(l.consegna) : `<input type="date" id="consegna" data-id="${l.id}" value="${giorno}">`}</dd>`}</dl>
-      <h3>Storia</h3><ol class="storia">${l.storia.map(e => `<li>${e.chi ? `<b>${nome(e.chi)}</b> ` : ''}${h(e.t)}<span>${quando(e.q)}</span></li>`).join('')}</ol>
-      ${mia && l.st === 'bozza' && !l.rimando ? `<button class="link" data-a="butta" data-id="${l.id}">Butta la bozza</button>` : ''}
-      <p class="simulata">Bozza simulata: in questa demo nessuna AI è collegata.</p></div>`;
+    <div class="uso"><h2 class="p">${nome(l.p)}, Pilota ${info(`${mia ? 'Rispondi' : 'Risponde'} di come è stata usata l’AI: richiesta, dati, fonti.`)}</h2>
+      ${mia ? '<p>Tocca una frase per riscriverla.</p>' : ''}
+      <dl><dt>Richiesta</dt><dd>${chiesto}</dd>${tolti ? `<dt>Tolto prima dell’AI</dt><dd>${maiuscola(tolti)}.${mia ? ' Rileggi: qualcosa può sfuggire.' : ''}</dd>` : ''}
+      ${l.g ? pensato(`Prima dell’AI ${l.p === S.io ? 'pensavi' : 'pensava'}`, l.idea, doc.idea) : ''}</dl></div>
+    <div class="resto"><div class="solo-largo">${piega(`Fonti <i>${doc.fonti.length}</i>`, `<ol class="fonti">${doc.fonti.map(f => `<li>${h(f)}</li>`).join('')}</ol>`)}</div>
+      ${tolti ? '' : piega('Dati tolti <i>0</i>', `<p>Non ho trovato dati da togliere.${mia ? ' Rileggi la richiesta: qualcosa può sfuggire.' : ''}</p>`)}
+      ${altre.length ? piega(`Regole non applicate <i>${altre.length}</i>`, `<p>${altre.map(r => `«${h(r.t)}» Vale per ${h(ambito(r))}.`).join('<br>')}</p>`) : ''}
+      ${l.st === 'interno' ? '' : piega(`Consegna <i>${quando(l.consegna, false)}</i>`, l.st === 'pronto' ? `<p>${data(l.consegna)}</p>` : `<label for="consegna">Consegna a ${CLIENTI[l.cl].n}</label><input type="date" id="consegna" data-id="${l.id}" value="${giorno}">`)}
+      ${piega(`Storia <i>${l.storia.length}</i>`, `<ol class="storia">${l.storia.map(e => `<li>${e.chi ? `<b>${nome(e.chi)}</b> ` : ''}${h(e.t)}<span>${quando(e.q)}</span></li>`).join('')}</ol>`)}
+      <p class="simulata">Bozza simulata: nessuna AI è collegata.</p>
+      ${mia && l.st === 'bozza' && !l.rimando ? `<button class="link" data-a="butta" data-id="${l.id}">Butta la bozza</button>` : ''}</div>`;
 }
 function paginaLavoro(id) {
   const l = lavoro(id);
@@ -514,7 +517,7 @@ function paginaLavoro(id) {
   return `<article class="tavola${anima ? ' anima' : ''}${l.st === 'bozza' && l.p === S.io ? ' tocca-pilota' : ''}" style="--n:${n}" aria-label="${h(titolo(l))}">
     <header class="foglio capo"><p>${l.st === 'interno' ? 'Uso interno' : `Per ${C.n}`} <span>${l.id}, ${data(l.nato)}</span></p><h1>${h(doc.titolo)}</h1>
       <p class="sotto">${h(doc.sotto)}</p></header>
-    <aside class="margine g" style="grid-row:1">${l.g ? margineGiudizio(l, doc) : '<h2>Nessuna firma</h2><p>Appunti, mail e bozze interne restano in azienda. Il cliente non li usa per decidere.</p>'}</aside>
+    <aside class="margine g" style="grid-row:1"><div class="nota">${l.g ? margineGiudizio(l, doc) : '<h2>Nessuna firma</h2><p>Appunti, mail e bozze interne restano in azienda. Il cliente non li usa per decidere.</p>'}</div></aside>
     ${righe.map(([testo, nota, tab, punto], i) => `<div class="foglio${punto ? ' punto' : ''}" style="grid-row:${i + 2}">${testo}</div>${nota ? `<aside class="margine g${tab ? ' basso' : ''}" style="grid-row:${i + 2}">${nota}</aside>` : ''}`).join('')}
     <div class="foglio piede" style="grid-row:${n}"><h2 class="solo-stretto">Fonti</h2>
       <ol class="fonti solo-stretto">${doc.fonti.map(f => `<li>${h(f)}</li>`).join('')}</ol></div>
@@ -534,9 +537,9 @@ function rigaFirme(l) {
   const ritira = ora && prima ? '<button class="link" data-a="annulla">Annulla la firma</button>' : '';
   let sx = '', dx = '', sotto = '';
   if (l.st === 'bozza') {
-    sx = mia ? `${l.rimando ? `<p><b class="g">${nome(l.rimando.da)}:</b> «${h(l.rimando.t)}»</p>` : nota ? `<p><b>Da guardare prima.</b> ${h(nota.t)}</p>` : ''}<button class="btn p alto" data-a="firmaP" data-id="${l.id}">Firma e ${l.rimando ? 'rimanda' : 'manda'} ${ad(G)}</button><p>Firmi che richiesta, dati e fonti sono in ordine.</p>`
+    sx = mia ? `${l.rimando ? `<p><b class="g">${nome(l.rimando.da)}:</b> «${h(l.rimando.t)}»</p>` : nota ? `<p><b>Da guardare prima.</b> ${h(nota.t)}</p>` : ''}<div class="fila"><button class="btn p alto" data-a="firmaP" data-id="${l.id}">Firma e ${l.rimando ? 'rimanda' : 'manda'} ${ad(G)}</button>${info('Firmando dici che richiesta, dati e fonti sono in ordine.', 'Che cosa firmi')}</div>`
       : `<p><b>Aspetta la firma di ${P}.</b></p>${guardaCome(l.p)}`;
-    dx = `<p>Poi tocca a <b class="g">${G}</b>: ha ${giorniFirma() > 1 ? 'due giorni lavorativi' : 'un giorno lavorativo'}.${sup ? ` Se non può, firma ${nome(sup)}.` : ''}</p>`;
+    dx = `<p>Poi tocca a <b class="g">${G}</b> ${info(`Ha ${giorniFirma() > 1 ? 'due giorni lavorativi' : 'un giorno lavorativo'}.${sup ? ` Se non può, firma ${nome(sup)}.` : ''}`, 'Quanto tempo ha')}</p>`;
   } else if (l.st === 'garante') {
     sx = largo ? `<p class="didascalia">${P} ha firmato ${quando(l.firmaP)}</p>` : '';
     dx = mia ? scelta(l) : `<div class="testo">${piccolo}<p><b>Ora tocca a <span class="g">${G}</span>.</b> Risponde entro ${quando(l.scade)}.</p></div>
@@ -597,12 +600,14 @@ const sezione = (t, html, extra = '') => `<section class="blocco"><div class="te
 function inizio() {
   const W = Math.min(larghezza() - 40, 1160), f = Math.min(1, W / 1000);
   const segno = larghezza() > 760 ? { W, H: 286 * f, R: 132 * f, cy: 140 * f, bordo: 26 * f, scala: 1.24 * f, base: 176 * f } : { W, H: 168, R: W * .185, cy: W * .2, bordo: 0, scala: W / 700, base: W * .4 };
+  const aMeta = S.giro.passo > 0 && S.giro.passo < 7 && !S.giro.chiuso;
   return `<section class="inizio"><h1>L’AI scrive bene anche quando sbaglia.</h1>
-    <p class="guida">Un documento fatto con l’AI, se il cliente lo userà per decidere, parte solo con due firme. E ogni correzione resta, per le bozze successive.</p>
+    <p class="guida">Per questo un documento con cui un cliente decide parte solo con due firme.</p>
     ${rigaSvg(42, { ...segno, p: 'anna', g: 'marco', anima: 'anima-pg' })}
-    <div class="ruoli"><p><b class="p">Il Pilota</b> chiede la bozza all’AI e risponde di come l’ha usata: richiesta, dati, fonti.</p>
-      <div class="avvio"><button class="btn alto" data-a="comincia">Prova: chiedi una lista di mercati</button><button class="link" data-a="salta">Guardo da solo</button></div>
-      <p><b class="g">Il Garante</b> conosce il cliente e risponde del giudizio: corregge o conferma, e così firma.</p></div></section>`;
+    <div class="ruoli"><p><b class="p">Il Pilota</b> usa l’AI e risponde di richiesta, dati e fonti.</p>
+      <div class="avvio"><button class="btn alto" data-a="comincia">Comincia la demo guidata</button><button class="link" data-a="salta">${aMeta ? 'Riprendi da dove eri' : 'Esplora da solo'}</button></div>
+      <p><b class="g">Il Garante</b> conosce il cliente e risponde del giudizio.</p></div>
+    <p class="nota-demo">Sei passi, circa un minuto. Persone e dati sono inventati.</p></section>`;
 }
 
 /* La frase sotto il campo: l’app dice che cosa ha capito prima di fare qualsiasi cosa. */
@@ -610,7 +615,7 @@ function lettura(r) {
   const tolti = dettoTolti(r.tolti), scelte = (a, v) => `<div class="fila">${v.map(([k, t]) => chip(a, k, t)).join('')}</div>`;
   const TUTTI = Object.entries(TIPI).map(([k, t]) => [k, t.n]), CHI = (r.clienti?.length ? r.clienti : Object.keys(CLIENTI)).map(k => [k, CLIENTI[k].n]);
   let via = tolti ? `<p>Prima di usare l’AI tolgo <b>${tolti}</b>.</p>` : '';
-  if (!r.testo) return `<p>Oppure parti da una richiesta già scritta:</p>${scelte('pronto', PRONTI.map((p, i) => [i, `${TIPI[p.tipo].n} per ${CLIENTI[p.cl].n}`, p]).filter(x => !S.lavori.some(l => l.tipo === x[2].tipo && l.cl === x[2].cl)).slice(0, 3))}`;
+  if (!r.testo) return `<p>Oppure prova con:</p>${scelte('pronto', PRONTI.map((p, i) => [i, `${TIPI[p.tipo].n} per ${CLIENTI[p.cl].n}`, p]).filter(x => !S.lavori.some(l => l.tipo === x[2].tipo && l.cl === x[2].cl)).slice(0, 3))}`;
   if (r.rosso === 'dati') return '<p class="rosso"><b>Rosso: l’AI si ferma.</b> Contratti, stipendi, password, salute, curriculum e dati riservati non entrano nell’AI. Togli quella parte, oppure fai questo lavoro a mano.</p>';
   if (r.rosso) return '<p class="rosso"><b>Rosso: l’AI si ferma.</b> Le decisioni su persone e clienti le prende una persona. L’AI può preparare il documento che aiuta a decidere.</p>';
   if (r.tipo && r.cl) {
@@ -651,10 +656,10 @@ function oggi() {
   const corso = S.lavori.filter(l => l.p === S.io && l.st === 'garante'), pronti = S.lavori.filter(l => l.st === 'pronto' && (l.p === S.io || l.g === S.io)).slice(0, 3);
   const corretti = S.lavori.filter(l => l.p === S.io && l.st === 'pronto' && ((l.scelta === 'togli' && !l.regola) || Object.values(l.mod).some(m => m.da === l.g))).slice(0, 2);
   const lezione = l => { const d = documento(l).dubbio, L = l.scelta === 'togli' && !l.regola && LEZIONI[d.k], m = Object.values(l.mod).find(x => x.da === l.g);
-    return `<li><a class="lezione" href="#/lavori/${l.id}"><q>${h(L ? L.t : m.perche || 'Ha riscritto un punto.')}</q><small><b>${nome(l.g)}</b>, correggendo ${titolo(l)}${L ? `. ${h(L.perche)}` : ''}</small></a></li>`; };
+    return `<li><a class="lezione" href="#/lavori/${l.id}"><q>${h(L ? L.t : m.perche || 'Ha riscritto un punto.')}</q><small><b>${nome(l.g)}</b>, correggendo ${titolo(l)}</small></a></li>`; };
   /* Chi corregge vede la sua esperienza al lavoro: è il riconoscimento, non un conteggio delle firme. */
   const mie = S.regole.filter(r => r.da === S.io && inUso(r) && r.usi).sort((a, b) => !!b.nata - !!a.nata || b.usi - a.usi).slice(0, 2);
-  const servita = r => `<li><a class="lezione" href="#/regole"><q>${h(r.t)}</q><small>Ha già corretto <b>${quanti(r.usi, 'bozza', 'bozze')}</b> dei colleghi. Vale per ${h(ambito(r))}.</small></a></li>`;
+  const servita = r => `<li><a class="lezione" href="#/regole"><q>${h(r.t)}</q><small>Ha già corretto <b>${quanti(r.usi, 'bozza', 'bozze')}</b> dei colleghi</small></a></li>`;
   const primaFirma = firmare.length ? `<section class="blocco"><div class="testata"><h1>${firmare.length === 1 ? 'Un documento aspetta' : `${firmare.length} documenti aspettano`} la tua firma</h1></div>${elenco(firmare, true)}</section>` : '';
   const conf = S.regole.filter(r => r.stato === 'attesa' && mancano(r).includes(S.io));
   const daConfermare = conf.length ? `<a class="invito" href="#/officina"><span><b>${quanti(conf.length, 'correzione aspetta', 'correzioni aspettano')} la tua conferma</b><small>In Officina, ${quando(officinaIl())}</small></span>${icona('avanti')}</a>` : '';
@@ -677,7 +682,7 @@ function righeLavori() {
 }
 function lavori(id) {
   if (id) return paginaLavoro(id);
-  return `<div class="pagina"><div class="testata"><h1>Lavori</h1><p>Ogni documento, con chi ne risponde.</p></div>
+  return `<div class="pagina"><div class="testata"><h1>Lavori</h1></div>
     <div class="filtri"><div class="gruppo" role="group" aria-label="Mostra">${FILTRI.map(([k, t, f]) => `<button data-a="filtro" data-v="${k}" aria-pressed="${vista.filtro === k}">${t} <span>${S.lavori.filter(f).length}</span></button>`).join('')}</div>
       <label class="trova">${icona('cerca')}<span class="sr">Cerca fra i lavori</span><input id="trova" type="search" placeholder="Cliente, documento, persona" value="${h(vista.q)}"></label></div>
     <div class="carta" id="righe">${righeLavori()}</div></div>`;
@@ -686,24 +691,23 @@ function lavori(id) {
 function clienti(id) {
   const k = CLIENTI[id] ? id : larghezza() >= 860 ? 'faro' : null, c = CLIENTI[k];
   const lista = `<nav class="lato-clienti" aria-label="Clienti"><ul>${Object.entries(CLIENTI).map(([x, y]) => `<li><a href="#/clienti/${x}"${x === k ? ' aria-current="page"' : ''}><b>${y.n}</b><small>${y.fa}</small></a></li>`).join('')}</ul></nav>`;
-  if (!c) return `<div class="pagina"><div class="testata"><h1>Clienti</h1><p>Nomi in codice: quelli veri non entrano nell’AI.</p></div>${lista}</div>`;
+  if (!c) return `<div class="pagina"><div class="testata"><h1>Clienti ${info('Nomi in codice: quelli veri non entrano nell’AI.')}</h1></div>${lista}</div>`;
   const suoi = S.lavori.filter(l => l.cl === k), qui = S.regole.filter(r => inUso(r) && inAmbito(r, k)), esperto = garanti('mercati', k, null)[0];
-  return `<div class="pagina"><div class="testata"><h1>Clienti</h1><p>Nomi in codice: quelli veri non entrano nell’AI.</p></div><div class="due-colonne">${lista}
+  return `<div class="pagina"><div class="testata"><h1>Clienti ${info('Nomi in codice: quelli veri non entrano nell’AI.')}</h1></div><div class="due-colonne">${lista}
     <div class="carta cliente-scheda"><h2>${c.n}</h2><p>${maiuscola(c.fa)}. ${c.vuole} <b class="g">${nome(esperto)}</b> ${perche(esperto, 'mercati', k)}.</p>
       ${puoChiedere() ? `<div class="fila"><b>Prepara</b> ${Object.entries(TIPI).filter(([t]) => t !== 'opportunita').map(([t, T]) => `<button class="chip" data-a="subito" data-v="${t}" data-cl="${k}">${T.n}</button>`).join('')}</div>` : ''}
       <h3>Occasioni</h3><ul class="occasioni">${OPPORTUNITA.filter(o => o.cl === k).map(occasione).join('')}</ul>
       <h3>Lavori</h3>${suoi.length ? elenco(suoi) : '<p class="vuoto">Ancora nessun lavoro.</p>'}
-      <h3>Regole che valgono per ${c.n}</h3><ul class="brevi">${qui.map(r => `<li><q>${h(r.t)}</q> <small>${nome(r.da)}, ${h(ambito(r))}</small></li>`).join('')}</ul></div></div></div>`;
+      ${piega(`Regole che valgono per ${c.n} <i>${qui.length}</i>`, `<ul class="brevi">${qui.map(r => `<li><q>${h(r.t)}</q> <small>${nome(r.da)}, ${h(ambito(r))}</small></li>`).join('')}</ul>`)}</div></div></div>`;
 }
 
 /* ---------- regole comuni e Officina ---------- */
 function regole() {
   const attesa = S.regole.filter(r => r.stato === 'attesa'), rivedere = S.regole.filter(r => r.stato === 'rivedere');
   const origine = r => r.nata && lavoro(r.nata) ? `Nata correggendo <a href="#/lavori/${r.nata}">${titolo(lavoro(r.nata))}</a>.` : 'Scritta prima di partire.';
-  const riga = r => `<li><q>${h(r.t)}</q><p>${h(r.perche)}</p><small><b>${nome(r.da)}</b>, per ${h(ambito(r))}. ${origine(r)}${r.si?.length ? ` Confermata da ${elenca(r.si.map(nome))}.` : ''} ${r.usi ? `Usata ${quanti(r.usi, 'volta', 'volte')}` : 'Vale dalla prossima bozza'}, si rivede ${r.stato === 'rivedere' ? 'alla prossima Officina' : `a ${mese(r.rev)}`}.</small></li>`;
+  const riga = r => `<li><details class="piega regola"><summary><span><q>${h(r.t)}</q><small><b>${nome(r.da)}</b>, per ${h(ambito(r))}</small></span>${icona('giu', 16)}</summary><div><p>${h(r.perche)}</p><small>${origine(r)}${r.si?.length ? ` Confermata da ${elenca(r.si.map(nome))}.` : ''} ${r.usi ? `Usata ${quanti(r.usi, 'volta', 'volte')}` : 'Vale dalla prossima bozza'}, si rivede ${r.stato === 'rivedere' ? 'alla prossima Officina' : `a ${mese(r.rev)}`}.</small></div></details></li>`;
   const gruppi = Object.keys(TIPI).map(t => [t, S.regole.filter(r => inUso(r) && r.tipo === t)]).filter(g => g[1].length);
-  return `<div class="pagina"><div class="testata"><h1>Regole comuni</h1>
-    <p>Un Garante corregge, gli altri confermano in Officina. Da lì la correzione arriva da sola nelle nuove bozze, nel suo ambito. Per partire ogni Garante ne ha scritte cinque: qui ne vedi alcune.</p></div>
+  return `<div class="pagina"><div class="testata"><h1>Regole comuni ${info('Un Garante corregge, gli altri confermano in Officina. Da lì la correzione arriva da sola nelle nuove bozze, nel suo ambito. Per partire ogni Garante ne ha scritte cinque: qui ne vedi alcune.', 'Come nasce una regola')}</h1><p>Le correzioni che valgono per tutti.</p></div>
     <a class="invito" href="#/officina"><span><b>Prossima Officina: ${quando(officinaIl())}</b><small>${quanti(attesa.length, 'correzione da confermare', 'correzioni da confermare')}, ${quanti(rivedere.length, 'regola da rivedere', 'regole da rivedere')}</small></span>${icona('avanti')}</a>
     <div class="carta quaderno">${gruppi.map(([t, v]) => `<section><h2>${TIPI[t].n}</h2>
       <ul class="regole">${v.map(riga).join('')}</ul></section>`).join('')}</div></div>`;
@@ -731,13 +735,13 @@ function officina() {
   const nuova = r => r.k === valida ? `<li class="caso vale"><q>${h(r.t)}</q>${r.perche ? `<p>${h(r.perche)}</p>` : ''}
     <p class="ora"><b class="st-pronto">Ora è una regola comune.</b> Confermata da <b class="g">${elenca([r.da, ...(r.si || [])].map(nome))}</b>, vale per ${h(ambito(r))}.${tocca(r).length ? ` Corregge da sola le prossime bozze di ${elenca(tocca(r))}.` : ''}</p>
     <button class="link" data-a="annulla">Annulla</button></li>` : `<li class="caso"><q>${h(r.t)}</q>
-    <p>${r.perche ? h(r.perche) + ' ' : ''}Nasce da una correzione di <b>${nome(r.da)}</b>: <a href="#/lavori/${r.nata}">${lavoro(r.nata) ? titolo(lavoro(r.nata)) : r.nata}</a>.</p>${vale(r)}
+    <p>Da una correzione di <b>${nome(r.da)}</b>: <a href="#/lavori/${r.nata}">${lavoro(r.nata) ? titolo(lavoro(r.nata)) : r.nata}</a>${r.perche ? ` ${info(h(r.perche), 'Perché')}` : ''}</p>${vale(r)}
     <ul class="effetti" aria-label="Che cosa cambia nelle prossime bozze">${Object.keys(CLIENTI).map(k => { const [come, t] = effetto(r, k); return `<li class="${come}"><b>${CLIENTI[k].n}</b> ${t}</li>`; }).join('')}</ul>${conferme(r)}</li>`;
   const vecchia = r => `<li class="caso"><q>${h(r.t)}</q>
     <p>Di <b>${nome(r.da)}</b>. Usata ${quanti(r.usi, 'volta', 'volte')}.${(r.contro || []).map(x => ` <b>${nome(x.da)}</b> ha scritto che per <a href="#/lavori/${x.l}">${CLIENTI[lavoro(x.l)?.cl || 'faro'].n}</a> non vale.`).join('')}</p>
     ${luca ? `<div class="conferme" role="group" aria-label="Che cosa dicono i Garanti"><span>I Garanti dicono:</span><button class="btn sec" data-a="ancora" data-k="${r.k}">Vale ancora</button><button class="btn sec" data-a="ritira" data-k="${r.k}">Si ritira</button></div>` : ''}</li>`;
-  return `<div class="pagina"><div class="testata"><h1>Officina, ${quando(officinaIl())}</h1>
-    <p>Trenta minuti ogni due settimane. Una coppia racconta una correzione, ognuno la prova su un suo lavoro, i Garanti confermano o scartano. ${luca ? 'Tu prepari e pubblichi: non decidi da solo. Qui segni le conferme dette a voce.' : 'Poi Luca, il Referente AI, la pubblica.'} Per la demo è già aperta.</p>${luca ? '' : guardaCome('luca')}</div>
+  return `<div class="pagina"><div class="testata"><h1>Officina, ${quando(officinaIl())} ${info(`Trenta minuti ogni due settimane. Una coppia racconta una correzione, ognuno la prova su un suo lavoro, i Garanti confermano o scartano. ${luca ? 'Tu prepari e pubblichi: non decidi da solo.' : 'Poi Luca, il Referente AI, la pubblica.'} Per la demo è già aperta.`, 'Come funziona l’Officina')}</h1>
+    <p>${luca ? 'Segna le conferme dette a voce dai Garanti.' : 'I Garanti decidono quali correzioni valgono per tutti.'}</p>${luca ? '' : guardaCome('luca')}</div>
     <div class="carta casi"><h2>Diventa una regola comune?</h2>${attesa.length ? `<ul>${attesa.map(nuova).join('')}</ul>` : '<p class="vuoto">Nessuna correzione in attesa. Arrivano qui quando un Garante corregge e firma.</p>'}</div>
     ${rivedere.length ? `<div class="carta casi"><h2>Vale ancora?</h2><ul>${rivedere.map(vecchia).join('')}</ul></div>` : ''}</div>`;
 }
@@ -755,22 +759,21 @@ const quota = n => `<i class="quota" style="--n:${n ? n * 25 : 6}%"></i>`;
 function andamento() {
   const { firmati, senza, errori, tempo: t, beneficio } = TRIMESTRE, corso = inCorso(), media = beneficio.voci.reduce((a, v) => a + v[1], 0) / 3;
   const segni = (n, c) => `<i class="${c}"></i>`.repeat(n);
-  const riga = (n, d, grafico, valore, nota) => `<li><div><h2>${n}</h2><p>${d}</p></div>
-    <div class="grafico">${grafico}<p>${nota}</p></div><strong>${valore}</strong></li>`;
-  return `<div class="pagina"><div class="testata"><h1>Andamento</h1>
-    <p>Misuriamo il valore, non quante volte si usa l’AI. Si legge per gruppo e non valuta le persone. Numeri di esempio, da ${mese(-3)} a ${mese(-1)}: le firme di questa demo non li cambiano. Gli obiettivi si fissano al terzo mese, dopo la misura di partenza.</p></div>
-    <ul class="carta indicatori">
+  const riga = (n, d, grafico, valore, nota, altro) => `<li class="carta"><h2>${n} ${info(`${d} ${altro || ''}`, `Che cosa misura: ${n}`)}</h2><strong>${valore}</strong>
+    <div class="grafico">${grafico}<p>${nota}</p></div></li>`;
+  return `<div class="pagina"><div class="testata"><h1>Andamento ${info(`Si legge per gruppo e non valuta le persone. Numeri di esempio, da ${mese(-3)} a ${mese(-1)}: le firme di questa demo non li cambiano. Gli obiettivi si fissano al terzo mese, dopo la misura di partenza.`, 'Come si leggono i numeri')}</h1>
+    <p>Misuriamo il valore, non quante volte si usa l’AI. Numeri di esempio.</p></div>
+    <ul class="indicatori">
       ${riga('Copertura', 'Documenti con due firme, fra quelli per decidere fatti con l’AI.', `<div class="segnini" role="img" aria-label="${firmati} con due firme, ${senza} senza, ${corso} in corso">${segni(firmati, 'due')}${segni(senza, 'senza')}${segni(corso, 'corso')}</div>`,
-        `${Math.round(firmati / (firmati + senza) * 100)}%`, `<span class="due">${firmati} con due firme</span> <span class="senza">${senza} usciti senza</span> <span class="corso">${corso} in corso, non contano ancora</span><br>Se un documento esce senza, si cerca il motivo, non il colpevole.`)}
+        `${Math.round(firmati / (firmati + senza) * 100)}%`, `<span class="due">${firmati} con due firme</span> <span class="senza">${senza} usciti senza</span> <span class="corso">${corso} in corso</span>`, 'Quelli in corso non contano ancora. Se un documento esce senza, si cerca il motivo, non il colpevole.')}
       ${riga('Qualità dopo la firma', 'Documenti firmati senza errori scoperti dopo.', `<div class="segnini" role="img" aria-label="${firmati - errori} senza errori, ${errori} con un errore">${segni(firmati - errori, 'due')}${segni(errori, 'errore')}</div>`,
-        `${Math.round((firmati - errori) / firmati * 100)}%`, `<span class="errore">${errori} errore</span> Una data sbagliata in una relazione. Lo ha segnalato il cliente.`)}
+        `${Math.round((firmati - errori) / firmati * 100)}%`, `<span class="errore">${errori} errore</span>`, 'L’errore: una data sbagliata in una relazione. Lo ha segnalato il cliente.')}
       ${riga('Tempo netto', 'Ore risparmiate meno ore di controllo, per documento.', `<div class="barra" role="img" aria-label="${tempo(t.risparmio)} risparmiate, meno ${tempo(t.controllo)} di controllo"><i class="netto" style="flex:${t.risparmio - t.controllo}"></i><i class="costo" style="flex:${t.controllo}"></i></div>`,
-        tempo(t.risparmio - t.controllo), `${tempo(t.risparmio)} risparmiate, meno ${tempo(t.controllo)} di controllo.<br>Cronometrato su ${t.campione} documenti, qui di esempio.`)}
+        tempo(t.risparmio - t.controllo), `${tempo(t.risparmio)} risparmiate, meno ${tempo(t.controllo)} di controllo`, `Cronometrato su ${t.campione} documenti, qui di esempio.`)}
       ${riga('Beneficio percepito', 'Tre domande, da 1 a 5, senza nome.', `<dl class="scale">${beneficio.voci.map(([n, v]) => `<dt>${n}</dt><dd><i style="left:${(v - 1) / 4 * 100}%"></i></dd><dd>${decimale(v)}</dd>`).join('')}</dl>`,
-        `${decimale(media)} su 5`, `${beneficio.risposte} risposte. Il carico è il punto debole.`)}
+        `${decimale(media)} su 5`, `Il carico è il punto debole`, `${beneficio.risposte} risposte.`)}
     </ul>
-    <section class="carta uso"><h2>Dove si usa il metodo</h2>
-      <p>Serve a capire dove aiutare. I piloti partono uno per volta. Si vede il gruppo, mai la persona: sotto le cinque persone il dato non si mostra.</p>
+    <section class="carta uso"><h2>Dove si usa il metodo ${info('Serve a capire dove aiutare. I piloti partono uno per volta. Si vede il gruppo, mai la persona: sotto le cinque persone il dato non si mostra.')}</h2>
       <div class="mappa" role="table" aria-label="Quanto si usa il metodo, per area e gruppo">
         <div role="row"><span role="columnheader"></span>${GRUPPI.map(g => `<b role="columnheader">${g}</b>`).join('')}</div>
         ${USO.map(([area, pilota, v]) => `<div role="row"><b role="rowheader">${area}<em>${pilota}</em></b>${v.map((n, i) => `<span role="cell"><small>${GRUPPI[i]}</small>${quota(n)}${LIVELLI[n]}</span>`).join('')}</div>`).join('')}
@@ -783,11 +786,11 @@ function impostazioni() {
   const su = p => [['Settori', p.settori.map(s => SETTORI[s])], ['Lavori', Object.entries(p.lavori).filter(x => x[1] > 1).map(x => TIPI[x[0]].tutti.replace('tutte le ', ''))]].filter(x => x[1].length).map(x => `${x[0]}: ${elenca(x[1])}.`).join(' ');
   const persona = ([k, p]) => { const firma = Object.keys(p.lavori).length;
     return `<li><span class="cosa"><b>${p.n}</b><small>${p.r}</small></span><span>${su(p) || p.fa}</span>${firma && k !== S.io && S.io !== 'elena' ? `<span class="stato">${S.assenti[k] ? 'Assente' : 'Può firmare'}</span>` : firma ? `<label class="interruttore"><input type="checkbox" data-c="assente" data-k="${k}"${S.assenti[k] ? '' : ' checked'}><i></i>${k === S.io ? 'Posso firmare' : 'Può firmare'}</label>` : ''}</li>`; };
-  const parte = (t, corpo) => `<section><h2>${t}</h2><div>${corpo}</div></section>`;
-  return `<div class="pagina"><div class="testata"><h1>Impostazioni</h1><p>Si decidono una volta, all’inizio. Per questo poi non ci sono moduli da compilare.</p></div>
-    <div class="carta quaderno">
+  const parte = (t, corpo, aperta) => piega(t, corpo, aperta);
+  return `<div class="pagina"><div class="testata"><h1>Impostazioni</h1><p>Si decidono una volta, all’inizio.</p></div>
+    <div class="carta voci-aperte">
       ${parte('Chi può fare da Garante', `<p>Conta la competenza sul singolo lavoro, non l’età. Ogni Garante ha un supplente, scelto prima di partire: è il secondo più adatto a quel lavoro.</p>
-        <ul class="gente">${Object.entries(PERSONE).map(persona).join('')}</ul>`)}
+        <ul class="gente">${Object.entries(PERSONE).map(persona).join('')}</ul>`, true)}
       ${parte('Quante firme servono', `<p>La domanda è una sola: il cliente lo userà per decidere?</p>
         <dl class="semaforo"><dt class="verde">Verde</dt><dd>No. Appunti, mail e bozze interne: nessuna firma.</dd>
         <dt class="giallo">Giallo</dt><dd>Sì. Liste di mercati, proposte, relazioni, opportunità: due firme. Se si nomina un cliente, nel dubbio è giallo.</dd>
@@ -817,36 +820,44 @@ function finestra(classe, html) {
 const chiudiFinestra = () => { const f = $('#finestra'); if (f.open) f.close(); };
 const apriCerca = () => { finestra('cerca', `<label class="trova">${icona('cerca')}<span class="sr">Cerca</span><input id="cerca" type="search" placeholder="Cerca un lavoro, un cliente, una regola" autocomplete="off"></label>
   <div id="trovati">${trova('')}</div>`); $('#cerca').focus(); };
-const apriPersone = () => finestra('persone', `<h2>Guarda l’app come…</h2>${Object.entries(PERSONE).map(([k, p]) => `<button data-a="chi" data-v="${k}"${k === S.io ? ' aria-current="true"' : ''}><span><b>${p.n}</b><small>${p.r}</small></span>${numero(k)}</button>`).join('')}<a class="link" href="#/come">Impostazioni</a>`);
+const apriPersone = () => finestra('persone', `<h2>Guarda l’app come</h2>${Object.entries(PERSONE).map(([k, p]) => `<button data-a="chi" data-v="${k}"${k === S.io ? ' aria-current="true"' : ''}><span class="tondo">${p.n[0]}</span><span><b>${p.n}</b><small>${p.r}</small></span>${numero(k)}</button>`).join('')}<div class="fila">${S.giro.chiuso ? '<button class="link" data-a="riapriGiro">Riapri la guida</button>' : ''}<a class="link" href="#/come">Impostazioni</a></div>`);
 
 /* ==================== la demo: chi sta guardando e il giro guidato ==================== */
 const numero = k => { const n = k === 'luca' ? S.regole.filter(r => r.stato === 'attesa').length : daFare(k).length; return n ? `<span class="num" aria-label="${quanti(n, 'cosa da fare', 'cose da fare')}">${n}</span>` : ''; };
-/* Ogni passo: testo lungo, testo breve per il telefono, dove porta il pulsante «Vai». */
+/* Ogni passo: chi sei, che cosa fare, chi lo fa, dove, il pulsante che ti porta lì e il punto da mettere in luce. */
+const PASSI = 6;
 function passoGiro() {
   const g = S.giro, l = g.lavoro && lavoro(g.lavoro);
   if (g.chiuso || (g.passo && !l)) return null;
   /* Se il documento torna al Pilota o passa a un altro Garante, la guida dice a chi tocca adesso. */
   if (g.passo > 0 && g.passo < 4) g.passo = l.st === 'bozza' ? 1 : S.io === l.g ? 3 : 2;
-  const doc = `#/lavori/${l?.id}`, regolaNata = l && S.regole.find(r => r.nata === l.id && r.stato === 'attesa');
+  const doc = `#/lavori/${l?.id}`, G = l?.g ? nome(l.g) : '', P = l ? nome(l.p) : '', nata = l && S.regole.find(r => r.nata === l.id && r.stato === 'attesa');
   return [
-    ['Anna chiede una lista di mercati', 'Chiedi una lista', 'anna', '#/oggi'],
-    ['Il Pilota rilegge la bozza e firma', 'Rileggi e firma', l?.p, doc],
-    [`Passa a ${l?.g ? nome(l.g) : ''}, il Garante`, `Passa a ${l?.g ? nome(l.g) : ''}`, l?.g, doc],
-    ['Il Garante sceglie: la scelta è la firma', 'Scegli e firma', l?.g, doc],
-    ['Apri la pagina per il cliente', 'Apri la pagina', null, `#/cliente/${l?.id}`],
-    regolaNata ? [S.io === 'luca' ? `Segna le conferme degli altri Garanti: ${elenca(mancano(regolaNata).map(nome))}` : 'In Officina la correzione diventa regola: passa a Luca', S.io === 'luca' ? 'Tocca chi conferma' : 'Vai in Officina', 'luca', '#/officina'] : null,
-    ['Anna chiede la lista per Vela: arriva già corretta', 'Chiedi per Vela', 'anna', '#/oggi'],
-    [`Fatto: l’esperienza di ${l?.g ? nome(l.g) : ''} è nel lavoro di Anna`, 'Fatto', null, null]
+    ['Un minuto per capire il metodo', 'Sei passi, dalla richiesta alla regola comune', 'anna', '', 'Comincia la demo', '[data-a=comincia]'],
+    [`Sei ${P}, il Pilota`, 'L’AI ha scritto la bozza. Rileggila e firma', l?.p, doc, 'Vai alla bozza', '[data-a=firmaP]'],
+    [`${P} ha firmato`, `Ora tocca a ${G}, il Garante`, l?.g, doc, `Passa a ${G}`, ''],
+    [`Sei ${G}, il Garante`, 'Decidi sul punto dubbio: la scelta è la tua firma', l?.g, doc, 'Vai al documento', '.scelte'],
+    ['Due firme: può partire', 'Guarda che cosa riceve il cliente', null, `#/cliente/${l?.id}`, 'Apri la pagina', ''],
+    nata ? S.io === 'luca' ? ['Sei Luca, il Referente AI', `Segna le conferme: ${elenca(mancano(nata).map(nome))}`, 'luca', '#/officina', 'Vai in Officina', `[data-a=conferma][data-k="${nata.k}"][aria-pressed=false]`]
+      : ['La correzione può valere per tutti', 'In Officina la confermano gli altri Garanti', 'luca', '#/officina', 'Passa a Luca', ''] : null,
+    ['La regola è in vigore', 'Chiedi una lista per un altro cliente e guarda la bozza', 'anna', '#/oggi', 'Torna da Anna', '.campo .btn'],
+    [`L’esperienza di ${G} è già nella bozza di Anna`, 'Fine della demo', null, null, '', '']
   ][g.passo];
 }
+const arrivato = p => (p[3] === indirizzo() || (S.io === 'luca' && p[2] === 'luca' && dove()[0] === 'oggi')) && (!p[2] || p[2] === S.io);
 function guida() {
-  const p = passoGiro(); if (!p) return '';
-  const n = S.giro.passo, qui = (p[3] === indirizzo() || (S.io === 'luca' && p[2] === 'luca' && dove()[0] === 'oggi')) && (!p[2] || p[2] === S.io) && !(n === 0 && !S.visto);
-  return `<div class="giro"><span class="num-giro">${n < 7 ? n + 1 : ''}</span><span class="lungo">${p[0]}</span><span class="breve">${p[1]}</span>${!qui && p[3] ? '<button data-a="vai">Vai</button>' : ''}<button data-a="chiudiGiro" aria-label="Chiudi il giro guidato">${icona('chiudi', 16)}</button></div>`;
+  const p = S.visto && dove()[0] !== 'inizio' && passoGiro(); if (!p) return '';
+  const n = S.giro.passo, fine = n > PASSI;
+  return `<div class="giro${n ? '' : ' invita'}" role="region" aria-label="Demo guidata"><ol class="tappe" aria-label="${fine ? 'Demo finita' : n ? `Passo ${n} di ${PASSI}` : 'Demo non cominciata'}">${Array.from({ length: PASSI }, (_, i) => `<li class="${i + 1 < n ? 'fatta' : i + 1 === n ? 'ora' : ''}"></li>`).join('')}</ol>
+    <p>${n && !fine ? `<span class="passo">${n} di ${PASSI}</span>` : ''}<b>${p[0]}.</b> <span class="lungo">${p[1]}.</span></p>
+    ${fine || !n ? `<button class="btn piccolo" data-a="comincia">${fine ? 'Ricomincia' : p[4]}</button>` : arrivato(p) ? '' : `<button class="btn piccolo" data-a="vai">${p[4]}</button>`}<button class="muto" data-a="chiudiGiro" aria-label="Chiudi la guida">${icona('chiudi', 16)}</button></div>`;
 }
-const striscia = () => `<a class="che" href="#/inizio"><b>Demo</b><span> Dati inventati, bozze già scritte</span></a>
-  <div class="chi" role="group" aria-label="Guarda l’app come"><span>Guarda come</span>${Object.entries(PERSONE).map(([k, p]) => `<button data-a="chi" data-v="${k}" aria-pressed="${k === S.io}">${p.n}${numero(k)}</button>`).join('')}</div>
-  <button class="chi-stretto" data-a="persone">Sei <b>${nome(S.io)}</b>${icona('giu', 16)}</button>${guida()}`;
+/* Il pulsante da premere si riconosce da solo: un contorno, sempre uno per volta. */
+function illumina() {
+  const p = S.visto && dove()[0] !== 'inizio' && passoGiro(); document.querySelectorAll('.bersaglio').forEach(x => x.classList.remove('bersaglio'));
+  if (p && p[5] && S.giro.passo && arrivato(p) && !apri) $(p[5])?.classList.add('bersaglio');
+}
+const ruolo = k => k === 'luca' ? 'Referente AI' : k === 'elena' ? 'Direzione' : k === 'anna' ? 'Pilota' : 'Garante';
 
 const MENU = [['oggi', 'Oggi'], ['lavori', 'Lavori'], ['clienti', 'Clienti'], ['regole', 'Regole'], ['andamento', 'Andamento']];
 const PAGINE = { oggi, lavori, clienti, regole, officina, andamento, inizio, cliente: paginaCliente, come: impostazioni };
@@ -867,9 +878,9 @@ function disegna() {
   const appenaArrivato = Date.now() - arrivo < 700;
   document.body.className = id && p === 'cliente' ? 'pag-documento pag-cliente' : id && p === 'lavori' ? 'pag-documento' : p === 'inizio' || (p === 'oggi' && !S.visto) ? 'pag-inizio' : `pag-${p}`;
   document.body.classList.toggle('arrivo', appenaArrivato);
-  $('#demo').innerHTML = striscia();
-  $('#testa').innerHTML = `${id && p === 'lavori' ? `<a class="indietro" href="#/lavori">${icona('indietro')} Lavori</a>` : ''}<a class="logo" href="#/oggi">${sigillo(42, true, true, 34)}<span>Doppia Firma</span></a><nav aria-label="Sezioni">${voci()}</nav>
-    <button class="apri-cerca" data-a="cerca">${icona('cerca')}<span>Cerca</span><kbd>/</kbd></button><a class="impostata" href="#/come"${p === 'come' ? ' aria-current="page"' : ''}>Impostazioni</a>`;
+  $('#demo').innerHTML = guida();
+  $('#testa').innerHTML = `<div>${id && p === 'lavori' ? `<a class="indietro" href="#/lavori">${icona('indietro')} Lavori</a>` : ''}<a class="logo" href="#/inizio" title="Torna all’inizio">${sigillo(42, true, true, 30)}<span>Doppia Firma</span></a><nav aria-label="Sezioni">${voci()}</nav>
+    <button class="muto apri-cerca" data-a="cerca" aria-label="Cerca" title="Cerca (tasto /)">${icona('cerca')}</button><button class="chi-stretto" data-a="persone" aria-haspopup="dialog" title="Guarda l’app come un’altra persona"><span class="tondo">${nome(S.io)[0]}</span><span><b>${nome(S.io)}</b><small>${ruolo(S.io)}</small></span>${icona('giu', 16)}</button></div>`;
   $('#main').innerHTML = PAGINE[p](id);
   $('#basso').innerHTML = voci(true);
   document.title = `${id && lavoro(id) ? titolo(lavoro(id)) : p === 'come' ? 'Impostazioni' : p === 'officina' ? 'Officina' : MENU.find(m => m[0] === attiva)?.[1] || 'Doppia Firma'} · Doppia Firma`;
@@ -877,7 +888,7 @@ function disegna() {
   else if (nuovaPagina && mostrata !== null) { scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
   else if (fuoco) $(`[data-a="${fuoco.a}"]${fuoco.v ? `[data-v="${CSS.escape(fuoco.v)}"]` : ''}${fuoco.k ? `[data-k="${CSS.escape(fuoco.k)}"]` : ''}`)?.focus({ preventScroll: true });
   if (p === 'lavori' && id) { accosta(); inVista(); }
-  mostrata = indirizzo();
+  mostrata = indirizzo(); illumina();
 }
 /* Le note a margine non spostano mai il testo. Se due si toccano, la seconda scende quanto basta. */
 function accosta() {
@@ -934,7 +945,13 @@ function salvaAperta() {
 }
 
 const AZIONI = {
-  comincia() { S.io = 'anna'; prepara(PRONTI[0]); },
+  comincia() { S = nuovo(); S.io = 'anna'; prepara(PRONTI[0]); },
+  info(d, b) {
+    const s = b?.parentElement; if (!s) return false;
+    const su = !s.classList.contains('su');
+    document.querySelectorAll('.info.su').forEach(x => x.classList.remove('su')); s.classList.toggle('su', su); colloca(s); return false;
+  },
+  riapriGiro() { S.giro.chiuso = false; chiudiFinestra(); },
   salta() { S.visto = true; vai('#/oggi'); },
   pronto(d) { prepara(PRONTI[d.v]); },
   occasione(d) { prepara({ tipo: 'opportunita', cl: d.v }); },
@@ -1007,15 +1024,23 @@ const AZIONI = {
 addEventListener('click', e => {
   if (e.target.id === 'finestra') return chiudiFinestra();
   const b = e.target.closest('[data-a]');
+  if (!e.target.closest('.info')) document.querySelectorAll('.info.su').forEach(x => x.classList.remove('su'));
   if (!b) { if (e.target.closest('#finestra a')) chiudiFinestra(); return; }
   if (b.dataset.a === 'apri' && !getSelection().isCollapsed) return;
   if (b.dataset.a === 'apriLavoro' && e.target.closest('a')) return;
-  if (AZIONI[b.dataset.a](b.dataset) === false) return;
+  if (AZIONI[b.dataset.a](b.dataset, b) === false) return;
   salva(); disegna();
   if (b.dataset.a === 'apri') $('.corr input, .corr textarea')?.focus();
   if (b.dataset.a === 'rimanda') $('#motivo')?.focus();
   if (b.dataset.a === 'cambiaRichiesta') $('#chiesto')?.focus();
 });
+/* La nuvola della «i» resta dentro lo schermo. */
+function colloca(s) {
+  const n = s.querySelector('.nuvola'); n.style.left = ''; const q = n.getBoundingClientRect(), W = larghezza();
+  n.classList.toggle('sopra', q.bottom > innerHeight - 8 && s.getBoundingClientRect().top > q.height + 20);
+  n.style.left = `${-10 + (q.right > W - 12 ? W - 12 - q.right : q.left < 12 ? 12 - q.left : 0)}px`;
+}
+for (const t of ['pointerover', 'focusin']) addEventListener(t, e => { const s = e.target.closest?.('.info'); if (s) colloca(s); });
 addEventListener('pointermove', e => { if (Date.now() - arrivo > 700) e.target.closest?.('.scelte')?.classList.add('viva'); });
 addEventListener('submit', e => {
   const f = e.target, tipo = f.dataset.f; if (!tipo) return;
@@ -1054,6 +1079,7 @@ addEventListener('change', e => {
 addEventListener('keydown', e => {
   const scrive = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
   if ((e.key === '/' && !scrive) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); apriCerca(); }
+  if (e.key === 'Escape') document.querySelectorAll('.info').forEach(x => { x.classList.remove('su'); if (x.contains(document.activeElement)) document.activeElement.blur(); });
   if (e.key === 'Escape' && apri) { apri = null; disegna(); }
   if (/Arrow(Down|Up)/.test(e.key) && e.target.closest('.cerca')) {
     const v = [$('#cerca'), ...document.querySelectorAll('.esito-cerca')], i = v.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
@@ -1063,9 +1089,12 @@ addEventListener('keydown', e => {
 });
 addEventListener('hashchange', () => {
   if (indirizzo() === mostrata) return;
+  if (dove()[0] !== 'inizio' && indirizzo().replace(/^#\/?/, '')) S.visto = true;   /* chi si muove da solo ha già visto la prima pagina */
   chiudiFinestra(); disegna(); salva();
 });
 if (DENTRO) addEventListener('click', e => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); vai(a.getAttribute('href')); } });
 let largaPrima = larghezza();
 addEventListener('resize', () => { if (larghezza() !== largaPrima && !apri) { largaPrima = larghezza(); disegna(); } });
+/* Chi apre l’indirizzo dell’app parte sempre dalla pagina delle due firme. Chi ricarica a metà resta dov’è. */
+if (!indirizzo().replace(/^#\/?/, '')) S.visto = false;
 disegna();

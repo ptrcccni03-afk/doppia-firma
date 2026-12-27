@@ -43,13 +43,13 @@ I ruoli sono assegnati in base alla competenza, non all'anzianità. Una correzio
 
 ## Percorso dimostrativo
 
-1. Selezionare «Prova: chiedi una lista di mercati».
+1. Aprire l'applicazione e selezionare «Comincia la demo guidata»: l'AI ha già preparato una lista di mercati.
 2. Firmare come **Anna**, il Pilota, e trasmettere il documento a Marco.
 3. Passare a **Marco**, il Garante, e scegliere se mantenere o togliere il punto dubbio: la scelta è la firma.
 4. Aprire la pagina destinata al cliente, che indica il contributo dell'AI, quello delle persone e il responsabile.
 5. In Officina, registrare come **Luca** le conferme di Sara ed Elena. La lista di mercati successiva, per il cliente Vela, risulta già corretta.
 
-La barra in alto guida ogni passaggio. Per ricominciare: Impostazioni, «Riporta la demo all'inizio».
+Una guida in sei passi indica a ogni passaggio chi si sta impersonando e quale comando usare. Le spiegazioni si aprono dal simbolo «i». Per ricominciare basta tornare alla pagina iniziale con un clic sul logo.
 
 ## Avvertenze
 
@@ -68,5 +68,6 @@ Le versioni seguono lo schema `principale.secondaria.correzione` e corrispondono
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.2.0 | 27 dicembre 2026 | Applicazione: apertura dalla pagina iniziale, demo guidata, interfaccia più essenziale, modalità scura. Paper finale reimpaginato, con nuove figure |
 | 1.1.0 | 27 dicembre 2026 | Paper finale nel formato del corso, presentazione in PDF, codice dell'applicazione in una cartella dedicata |
 | 1.0.0 | 27 dicembre 2026 | Prima versione completa: applicazione, paper finale e paper completo |
