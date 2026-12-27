@@ -6,13 +6,11 @@
 
 **A che cosa serve.** A individuare gli errori dell'AI prima della consegna, a sapere sempre chi risponde del documento e a riutilizzare le correzioni nei lavori successivi.
 
-**[Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)** (da computer o da telefono, senza installazione)
+## [Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)
 
-| Documento | Contenuto | Pagine |
-|---|---|---|
-| [Paper finale](Paper-finale.pdf) | L'elaborato nel formato richiesto dal corso: contesto, principi, proposte | 4 |
-| [Paper completo](Paper-completo.pdf) | La trattazione estesa: ricerca, metodo, esempio, fasi, indicatori, limiti e bibliografia | 18 |
-| [Presentazione](Presentazione.pdf) | Le slide della proposta | 22 |
+Funziona da computer e da telefono, senza installazione. Una demo guidata di circa un minuto mostra l'intero percorso.
+
+<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><img src="docs/immagini/schermata-app.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco."></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/immagini/firme-scuro.png">
@@ -26,8 +24,6 @@
 - **Rivedere e firmare**: l'applicazione segnala il punto più dubbio e registra ogni correzione, con il nome di chi l'ha fatta.
 - **Consegnare al cliente**: una pagina stampabile riporta il documento, il contributo dell'AI e il responsabile.
 - **Riutilizzare le correzioni**: quelle confermate diventano regole comuni e correggono le bozze successive.
-
-<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><img src="docs/immagini/schermata-app.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco."></a>
 
 ## Il metodo
 
@@ -62,12 +58,23 @@ Una guida in sei passi indica a ogni passaggio chi si sta impersonando e quale c
 
 L'applicazione non ha dipendenze: il codice si trova nella cartella `docs`. È sufficiente scaricare la repository e aprire `docs/index.html`.
 
+## Approfondimenti
+
+Materiale facoltativo, nella cartella [`approfondimenti`](approfondimenti). Non è necessario per usare l'applicazione.
+
+| Documento | Contenuto | Pagine |
+|---|---|---|
+| [Paper finale](approfondimenti/Paper-finale.pdf) | L'elaborato nel formato richiesto dal corso: contesto, principi, proposte | 4 |
+| [Paper completo](approfondimenti/Paper-completo.pdf) | La trattazione estesa: ricerca, metodo, esempio, fasi, indicatori, limiti e bibliografia | 18 |
+| [Presentazione](approfondimenti/Presentazione.pdf) | Le slide della proposta | 22 |
+
 ## Versioni
 
 Le versioni seguono lo schema `principale.secondaria.correzione` e corrispondono ai [tag della repository](https://github.com/ptrcccni03-afk/doppia-firma/tags).
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.2.2 | 27 dicembre 2026 | Pagina iniziale centrata sull'applicazione; documenti raccolti nella cartella `approfondimenti` |
 | 1.2.1 | 27 dicembre 2026 | Paper completo: tolta una cifra non confermata sulla versione pubblicata dello studio citato |
 | 1.2.0 | 27 dicembre 2026 | Applicazione: apertura dalla pagina iniziale, demo guidata, interfaccia più essenziale, modalità scura. Paper finale reimpaginato, con nuove figure |
 | 1.1.0 | 27 dicembre 2026 | Paper finale nel formato del corso, presentazione in PDF, codice dell'applicazione in una cartella dedicata |
