@@ -1,37 +1,49 @@
-# ✍️ Doppia Firma
+# Doppia Firma
 
-**Un modo semplice per usare l'AI al lavoro senza perdere la fiducia dei clienti.**
+**Un metodo per l'uso responsabile dell'intelligenza artificiale in una società di consulenza.**
 
-L'AI scrive bene, anche quando sbaglia. Per questo i documenti importanti partono solo con due firme: quella di chi ha usato l'AI e quella di chi conosce il cliente.
+I testi prodotti dall'AI risultano convincenti anche quando contengono errori. Il metodo Doppia Firma stabilisce quindi che ogni documento preparato con l'AI, se il cliente lo userà per prendere una decisione, venga consegnato soltanto con due firme: una sull'uso dello strumento, l'altra sul giudizio professionale.
 
-### 👉 [Prova l'app](https://ptrcccni03-afk.github.io/doppia-firma/)
+**[Apri l'applicazione dimostrativa](https://ptrcccni03-afk.github.io/doppia-firma/)** (da computer o da telefono, senza installazione)
 
-Si apre subito, da computer o da telefono. Non devi installare niente.
+<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><img src="immagini/schermata-app.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco, unite da un sigillo."></a>
 
-[![La schermata della firma](immagini/app.png)](https://ptrcccni03-afk.github.io/doppia-firma/)
+## Documenti
 
-## Come funziona
+| Documento | Contenuto | Pagine |
+|---|---|---|
+| [Paper finale](Paper-finale.pdf) | Sintesi della proposta | 4 |
+| [Paper completo](Paper-completo.pdf) | Trattazione estesa: ricerca, metodo, esempio, fasi, indicatori e limiti | 18 |
 
-![Chiedi, l'AI scrive la bozza, firma chi ha usato l'AI, firma chi conosce il cliente, il cliente sa chi ne risponde. Una correzione confermata diventa una regola e migliora le bozze successive.](immagini/come-funziona.png)
+## Il metodo
 
-- **La prima firma è del Pilota.** Ha usato l'AI e garantisce che dati e fonti siano a posto.
-- **La seconda firma è del Garante.** Conosce il cliente e decide se il documento va bene. Se qualcosa non lo convince, lo corregge.
-- **La correzione non si perde.** Se i colleghi la confermano, vale anche per i lavori dopo. Così chi comincia impara da chi ha più esperienza.
+<img src="immagini/schema-metodo.png" width="100%" alt="Le cinque fasi: richiesta, bozza dell'AI, prima firma del Pilota, seconda firma del Garante, consegna al cliente. Le correzioni confermate in Officina diventano regole comuni e migliorano le bozze successive.">
 
-## Prova in un minuto
+| Ruolo | Responsabilità |
+|---|---|
+| **Pilota** | Prepara la bozza con l'AI e risponde di come è stata usata: richiesta, dati e fonti. |
+| **Garante** | Risponde del giudizio davanti al cliente. Per firmare deve prendere posizione: correggere oppure confermare. |
+| **Referente AI** | Prepara l'Officina, l'incontro periodico sulle correzioni, e pubblica le regole confermate. Non decide da solo. |
 
-1. Tocca **«Prova: chiedi una lista di mercati»**.
-2. Firma come **Anna**, che ha usato l'AI.
-3. Passa a **Marco**, che conosce il cliente, e scegli se tenere o togliere il punto dubbio.
-4. Guarda la pagina che riceve il cliente.
+I ruoli sono assegnati in base alla competenza, non all'anzianità. Una correzione confermata dagli altri Garanti diventa una regola comune e si applica alle bozze successive, entro il proprio ambito.
 
-Segui la striscia scura in alto: ti accompagna passo per passo.
+## Percorso dimostrativo
 
-## Per saperne di più
+1. Selezionare «Prova: chiedi una lista di mercati».
+2. Firmare come **Anna**, il Pilota, e trasmettere il documento a Marco.
+3. Passare a **Marco**, il Garante, e scegliere se mantenere o togliere il punto dubbio: la scelta è la firma.
+4. Aprire la pagina destinata al cliente, che indica il contributo dell'AI, quello delle persone e il responsabile.
+5. In Officina, registrare come **Luca** le conferme di Sara ed Elena. La lista di mercati successiva, per il cliente Vela, risulta già corretta.
 
-- 📄 **[Paper finale](Paper-finale.pdf)**: la proposta in 4 pagine.
-- 📚 **[Paper completo](Paper-completo.pdf)**: tutto il ragionamento in 18 pagine, con ricerca, esempio, tempi, indicatori e limiti.
+La barra in alto guida ogni passaggio. Per ricominciare: Impostazioni, «Riporta la demo all'inizio».
 
-## Buono a sapersi
+## Avvertenze
 
-È un progetto di un gruppo di studenti universitari. L'app è una dimostrazione: nessuna AI è collegata, e persone, clienti e numeri sono inventati. Non inserire dati veri.
+- Il progetto è un prototipo didattico realizzato da un gruppo di studenti universitari.
+- Nessun sistema di AI è collegato: le bozze sono predisposte. Persone, clienti, dati e fonti dell'applicazione sono inventati.
+- Le firme hanno valore dimostrativo e non legale.
+- I dati restano nel browser. Si raccomanda di non inserire informazioni reali.
+
+## Esecuzione locale
+
+L'applicazione non ha dipendenze: è sufficiente scaricare la repository e aprire `index.html`.
