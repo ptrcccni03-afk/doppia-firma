@@ -68,6 +68,7 @@ Le versioni seguono lo schema `principale.secondaria.correzione` e corrispondono
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.2.1 | 27 dicembre 2026 | Paper completo: tolta una cifra non confermata sulla versione pubblicata dello studio citato |
 | 1.2.0 | 27 dicembre 2026 | Applicazione: apertura dalla pagina iniziale, demo guidata, interfaccia più essenziale, modalità scura. Paper finale reimpaginato, con nuove figure |
 | 1.1.0 | 27 dicembre 2026 | Paper finale nel formato del corso, presentazione in PDF, codice dell'applicazione in una cartella dedicata |
 | 1.0.0 | 27 dicembre 2026 | Prima versione completa: applicazione, paper finale e paper completo |
