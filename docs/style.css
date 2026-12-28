@@ -189,6 +189,9 @@ q { quotes: none }
   .muto:not(.vetro):hover { background: var(--solco) }
 }
 .muto.vetro { width: 36px; height: 36px; background: var(--vetro) }
+/* Chiaro e scuro: il mezzo disco si gira dalla parte della notte. */
+.tema .ico { transition: rotate .45s var(--molla) }
+.tema[aria-pressed=true] .ico { rotate: 180deg }
 .chi-stretto {
   position: relative; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 11px 3px 4px; border: 0; border-radius: 99px;
   text-align: left; line-height: 1.15; transition: scale .35s var(--molla);
@@ -997,7 +1000,7 @@ dialog.per-ai pre {
   #testa>div { display: flex; justify-content: space-between; width: calc(100% - 24px); height: 52px }
   .logo { padding-left: 4px }
   .logo span { display: inline }
-  .chi-stretto small,.pag-inizio #testa :is(.muto,.chi-stretto) { display: none }
+  .chi-stretto small,.pag-inizio #testa :is(.apri-cerca,.chi-stretto),body:not(.pag-inizio) .tema { display: none }   /* nelle altre pagine l’aspetto si sceglie dal menu della persona */
   #testa nav { display: none }
   .indietro {
     position: relative; display: flex; align-items: center; gap: 3px; min-height: 36px; padding: 0 16px 0 10px; border-radius: 99px; color: var(--ink); font-size: var(--f-s); font-weight: 600; text-decoration: none;

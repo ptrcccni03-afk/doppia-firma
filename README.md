@@ -8,7 +8,7 @@
 
 ## [Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)
 
-Funziona da computer e da telefono, senza installazione. Una demo guidata di circa un minuto mostra l'intero percorso.
+Funziona da computer e da telefono, in chiaro e in scuro, senza installazione. Una demo guidata di circa un minuto mostra l'intero percorso.
 
 <p>
   <a href="https://ptrcccni03-afk.github.io/doppia-firma/">
@@ -84,6 +84,7 @@ Lo schema è `principale.secondaria.correzione`; ogni versione ha il suo [tag](h
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.3.0 | 28 dicembre 2026 | Applicazione: un pulsante in alto passa dal tema chiaro a quello scuro, anche dalla pagina iniziale sul telefono |
 | 1.2.9 | 28 dicembre 2026 | Paper completo: corretto un dato (19 punti percentuali, non 19%) |
 | 1.2.8 | 28 dicembre 2026 | Pagina iniziale: l'immagine apre l'applicazione e segue il tema chiaro o scuro |
 | 1.2.7 | 28 dicembre 2026 | Applicazione: aspetto nuovo in chiaro e in scuro, comandi più leggeri, uso più comodo dal telefono, si aggiunge alla schermata Home. Slide rifatte. Documenti e immagini aggiornati |

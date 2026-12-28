@@ -874,9 +874,15 @@ const apriCerca = () => { finestra('cerca', `<label class="trova">${icona('cerca
   <div id="trovati">${trova('')}</div>`); $('#cerca').focus(); };
 /* Chiaro, scuro o come il dispositivo: lo sceglie chi guarda, e resta anche quando la demo riparte. */
 const ASPETTO = 'doppia-firma-aspetto', ASPETTI = [['', 'Auto'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']];
+const notte = matchMedia('(prefers-color-scheme:dark)'), scuro = () => { const v = document.documentElement.dataset.tema; return v ? v === 'scuro' : notte.matches; };
+const tastoTema = () => `<button class="muto vetro tema" data-a="tema" aria-label="Tema scuro" aria-pressed="${scuro()}" title="Passa al tema ${scuro() ? 'chiaro' : 'scuro'}"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>`;
+const segnaTema = () => document.querySelectorAll('[data-a=tema]').forEach(b => { b.setAttribute('aria-pressed', scuro()); b.title = `Passa al tema ${scuro() ? 'chiaro' : 'scuro'}`; });
+const ricordaTema = v => { try { if (v) localStorage.setItem(ASPETTO, v); else localStorage.removeItem(ASPETTO); } catch { /* navigazione privata */ } };
+notte.addEventListener('change', segnaTema);
 function aspetto(v) {
   const d = document.documentElement; if (v) d.dataset.tema = v; else delete d.dataset.tema;
   document.querySelectorAll('[name=theme-color]').forEach((m, i) => { m.content = ['#f0efeb', '#262624'][v ? +(v === 'scuro') : i]; });
+  segnaTema();
 }
 const apriPersone = () => finestra('persone', `<h2>Guarda l’app come</h2>${Object.entries(PERSONE).map(([k, p]) => `<button data-a="chi" data-v="${k}"${k === S.io ? ' aria-current="true"' : ''}><span class="tondo">${p.n[0]}</span><span><b>${p.n}</b><small>${p.r}</small></span>${numero(k)}</button>`).join('')}
   <div class="aspetto"><span id="aspetto">Aspetto</span><div class="gruppo" role="group" aria-labelledby="aspetto">${ASPETTI.map(([k, x]) => `<button data-a="aspetto" data-v="${k}" aria-pressed="${k === (document.documentElement.dataset.tema || '')}">${x}</button>`).join('')}</div></div>
@@ -961,7 +967,7 @@ function disegna() {
   document.body.className = id && p === 'cliente' ? 'pag-documento pag-cliente' : id && p === 'lavori' ? 'pag-documento' : p === 'inizio' || (p === 'oggi' && !S.visto) ? 'pag-inizio' : `pag-${p}`;
   document.body.classList.toggle('arrivo', appenaArrivato);
   $('#testa').innerHTML = `<div>${id && p === 'lavori' ? `<a class="indietro vetro" href="#/lavori">${icona('indietro', 18)} Lavori</a>` : ''}<a class="logo" href="#/inizio" title="Torna all’inizio">${sigillo(42, true, true, 24)}<span>Doppia Firma</span></a><nav class="vetro" aria-label="Sezioni">${voci()}</nav>
-    <div class="destra"><button class="muto vetro apri-cerca" data-a="cerca" aria-label="Cerca" title="Cerca (tasto /)">${icona('cerca')}</button><button class="chi-stretto vetro" data-a="persone" aria-haspopup="dialog" title="Guarda l’app come un’altra persona"><span class="tondo">${nome(S.io)[0]}</span><span><b>${nome(S.io)}</b><small>${ruolo(S.io)}</small></span>${icona('giu', 16)}</button></div></div>`;
+    <div class="destra">${tastoTema()}<button class="muto vetro apri-cerca" data-a="cerca" aria-label="Cerca" title="Cerca (tasto /)">${icona('cerca')}</button><button class="chi-stretto vetro" data-a="persone" aria-haspopup="dialog" title="Guarda l’app come un’altra persona"><span class="tondo">${nome(S.io)[0]}</span><span><b>${nome(S.io)}</b><small>${ruolo(S.io)}</small></span>${icona('giu', 16)}</button></div></div>`;
   $('#main').innerHTML = PAGINE[p](id);
   if ($('#q')?.value) leggiCampo();
   $('#demo').innerHTML = guida();
@@ -1104,7 +1110,8 @@ const AZIONI = {
     if (p === 'lavori' && l && toccaA(l) === S.io) scrollTo(0, 0); else if (p !== 'andamento' && p !== 'come') vai('#/oggi');
   },
   persone() { apriPersone(); return false; },
-  aspetto(d) { try { if (d.v) localStorage.setItem(ASPETTO, d.v); else localStorage.removeItem(ASPETTO); } catch { /* navigazione privata */ } muta(() => { aspetto(d.v); apriPersone(); $(`.aspetto [data-v="${d.v}"]`).focus(); }, true); return false; },
+  tema() { const v = scuro() ? 'chiaro' : 'scuro'; ricordaTema(v); muta(() => aspetto(v), true); return false; },
+  aspetto(d) { ricordaTema(d.v); muta(() => { aspetto(d.v); apriPersone(); $(`.aspetto [data-v="${d.v}"]`).focus(); }, true); return false; },
   cerca() { apriCerca(); return false; },
   filtro(d) { vista.filtro = d.v; },
   copia(d) { return copia(testoPiano(lavoro(d.id)), 'Testo copiato'); },
