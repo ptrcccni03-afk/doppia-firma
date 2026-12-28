@@ -84,6 +84,7 @@ Lo schema è `principale.secondaria.correzione`; ogni versione ha il suo [tag](h
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.2.9 | 28 dicembre 2026 | Paper completo: corretto un dato (19 punti percentuali, non 19%) |
 | 1.2.8 | 28 dicembre 2026 | Pagina iniziale: l'immagine apre l'applicazione e segue il tema chiaro o scuro |
 | 1.2.7 | 28 dicembre 2026 | Applicazione: aspetto nuovo in chiaro e in scuro, comandi più leggeri, uso più comodo dal telefono, si aggiunge alla schermata Home. Slide rifatte. Documenti e immagini aggiornati |
 | 1.2.6 | 28 dicembre 2026 | Documenti: fasi di introduzione, apprendimento reciproco, raccolta degli indicatori |
