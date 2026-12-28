@@ -32,7 +32,7 @@ const TIPI = {
 
 /* Richieste che la demo riconosce ma non prepara: lo dice, invece di scambiarle per un altro lavoro. */
 const FUORI = [
-  { re: /\b(e-?mail|mail|messaggi\w*|whatsapp|letter[ae]|post)\b/i, t: 'Mail, lettere e messaggi qui non li preparo. Se il cliente li userà per decidere, servono due firme anche lì.' },
+  { re: /\b(e-?mail|mail|messaggi\w*|whatsapp|letter[ae]|post|linkedin|social)\b/i, t: 'Mail, lettere e post qui non li preparo. Se il cliente li userà per decidere, servono due firme anche lì.' },
   { re: /\b(appunti|verbal\w*|riassu\w*|promemoria|not[ae]|ordine del giorno)\b/i, t: 'Appunti e verbali restano in azienda, senza firme. Qui però non li preparo.' },
   { re: /\b(preventiv\w*|fattur\w*|listin\w*)\b/i, t: 'Preventivi e fatture si fanno a parte, senza AI.' },
   { re: /\b(presentazion\w*|slide|traduc\w*|translat\w*|traduzion\w*|brochure|competitor|concorren\w*)\b/i, t: 'Questo non lo so ancora preparare.' }
@@ -47,6 +47,9 @@ const PRONTI = [
   { tipo: 'proposta', cl: 'faro' },
   { tipo: 'mercati', cl: 'vela' }
 ];
+
+/* La richiesta con cui comincia la demo: ha dentro un importo e un nome, così si vede che l’app li toglie. */
+const DEMO = 'Lista di mercati per Faro. Budget 40.000 euro, me l’ha chiesta Paolo Riva.';
 
 /* ---------- correzioni che possono diventare regole ----------
    t la regola · perche la ragione · amb dove vale */
@@ -77,7 +80,8 @@ const REGOLE = [
      regola  chiave della regola comune che ha portato lì quel testo · prima  testo che la regola sostituisce
    dubbio: dove l’AI è meno sicura (b blocco, r riga), la domanda, le due risposte. cliente: come lo si dice al cliente. se: «se lo togli…».
    idea: che cosa pensava il Pilota prima di usare l’AI · attesa: che cosa si aspetta il Garante prima di leggere.
-   note: altri punti da guardare. Se un dato è una stima, il documento lo scrive, così lo sa anche il cliente. d(n) e m(n) danno il giorno e il mese a partire dalla bozza, il(n) aggiunge l’articolo, chiude(n) conta da oggi. */
+   resta: il perché di chi lascia il testo com’è, usato come esempio se nella demo non lo scrive nessuno.
+   note: altri punti da controllare; stima dice quale cella è un numero dell’AI senza fonte. Se un dato è una stima, il documento lo scrive, così lo sa anche il cliente. d(n) e m(n) danno il giorno e il mese a partire dalla bozza, il(n) aggiunge l’articolo, chiude(n) conta da oggi. */
 const ASSISTENZA = 'Contano tre cose: quanto cresce la domanda, quanto è difficile entrare e chi installa e ripara le macchine sul posto.';
 
 const mercati = o => ({
@@ -111,7 +115,7 @@ const proposta = o => ({
   ],
   fonti: [...o.fonti, 'Progetti simili seguiti da noi, ultimi due anni'],
   dubbio: {
-    b: 4, chiede: o.chiede, t: 'La bozza promette un risultato che non dipende solo da noi.', no: 'Correggila e firma', si: 'Lasciala e firma', k: 'promessa', se: 'la correggi',
+    b: 4, chiede: o.chiede, t: 'La bozza promette un risultato che non dipende solo da noi.', no: 'Correggila e firma', si: 'Lasciala e firma', k: 'promessa', se: 'la correggi', resta: 'I primi contatti hanno già detto di sì a voce.',
     fatto: 'ha corretto la promessa sul risultato', tenuto: 'ha confermato la promessa sul risultato',
     cliente: { togli: 'ha corretto la bozza dell’AI, che prometteva un risultato: quello non dipende solo da noi.', tieni: 'ha confermato la promessa sul risultato, sapendo che non dipende solo da noi.' }
   },
@@ -133,7 +137,7 @@ const relazione = o => ({ d, m, il }) => ({
   ],
   fonti: [`Piano delle attività, ${d(-1)}`, `${o.mail[0]}, ${d(o.mail[1])}`, `${o.verbale[0]}, ${d(o.verbale[1])}`],
   dubbio: {
-    b: 4, chiede: 'Il ritardo resta scritto così?', t: o.dubbio, no: 'Correggilo e firma', si: 'Lascialo e firma', k: 'ritardo', se: 'lo correggi',
+    b: 4, chiede: 'Il ritardo resta scritto così?', t: o.dubbio, no: 'Correggilo e firma', si: 'Lascialo e firma', k: 'ritardo', se: 'lo correggi', resta: 'Ho già chiamato il cliente: il ritardo lo conosce.',
     fatto: 'ha scritto il ritardo fra i rischi', tenuto: 'ha lasciato il testo della bozza',
     cliente: { togli: 'ha scritto chiaro il rischio, che la bozza dell’AI lasciava in ombra.', tieni: `ha lasciato il testo della bozza, sapendo che ${o.ma}.` }
   },
@@ -156,7 +160,7 @@ const opportunita = o => ({ m, chiude }) => ({
   ],
   fonti: o.fonti,
   dubbio: {
-    b: 8, chiede: 'Il primo passo resta questo?', t: 'Una mail a freddo a chi non ci conosce può bruciare l’occasione.', no: 'Cambialo e firma', si: 'Tienilo e firma', k: 'sede', se: 'lo cambi',
+    b: 8, chiede: 'Il primo passo resta questo?', t: 'Una mail a freddo a chi non ci conosce può bruciare l’occasione.', no: 'Cambialo e firma', si: 'Tienilo e firma', k: 'sede', se: 'lo cambi', resta: 'Chi riceve la mail ci conosce già, e il tempo è poco.',
     fatto: 'ha cambiato il primo passo: prima si sente la sede più vicina', tenuto: 'ha confermato il primo passo',
     cliente: { togli: 'ha cambiato il primo passo: chi è sul posto conosce le persone, quindi sentiamo prima la nostra sede.', tieni: 'ha confermato il primo passo: scriviamo subito, senza sentire prima la nostra sede.' }
   },
@@ -181,9 +185,9 @@ const DOCUMENTI = {
       come: ASSISTENZA,
       passi: ['Polonia: incontrare due distributori entro due mesi.', 'Marocco: chiedere tempi e costi della certificazione.', 'Canada: scegliere una provincia da cui partire.', 'Vietnam: cercare un agente e un’officina.'],
       fonti: ['Flussi commerciali, macchine per imballaggio, ultimi tre anni', 'Elenco dei centri di assistenza, ricevuto da Faro', 'Schede paese su norme e certificazioni'],
-      dubbio: { chiede: 'Il Vietnam resta nella lista?', t: 'Il Vietnam ha domanda alta, ma nessuna assistenza sul posto.', se: 'lo togli', k: 'assistenza', fatto: 'ha tolto il Vietnam dalla prima lista', tenuto: 'ha lasciato il Vietnam nella lista',
+      dubbio: { chiede: 'Il Vietnam resta nella lista?', t: 'Il Vietnam ha domanda alta, ma nessuna assistenza sul posto.', se: 'lo togli', k: 'assistenza', resta: 'È una lista di paesi da studiare: in tre mesi vediamo se si può formare un’officina.', fatto: 'ha tolto il Vietnam dalla prima lista', tenuto: 'ha lasciato il Vietnam nella lista',
         cliente: { togli: 'ha tolto il Vietnam dalla prima lista, anche se cresce più degli altri: sul posto nessuno può riparare le macchine.', tieni: 'ha lasciato il Vietnam nella lista, sapendo che sul posto nessuno può ancora riparare le macchine.' } },
-      note: [{ b: 2, r: 1, t: 'Marocco: la crescita è una stima dell’AI, non un dato.' }]
+      note: [{ b: 2, r: 1, stima: 1, t: 'Marocco: la crescita è una stima dell’AI, non un dato.' }]
     }),
     vela: mercati({
       sotto: 'Prima lista di paesi per le linee di imbottigliamento',
@@ -200,7 +204,7 @@ const DOCUMENTI = {
       come: ASSISTENZA,
       passi: ['Grecia: visitare tre cantine entro due mesi.', 'Cile: fissare con il partner i tempi di intervento.', 'Romania: chiedere garanzie sui pagamenti.', 'Perù: cercare un importatore e un tecnico.'],
       fonti: ['Flussi commerciali, linee di imbottigliamento, ultimi tre anni', 'Elenco dei tecnici formati, ricevuto da Vela', 'Schede paese su dogane e pagamenti'],
-      dubbio: { chiede: 'Il Perù resta nella lista?', t: 'Il Perù ha domanda alta, ma nessuna assistenza sul posto.', se: 'lo togli', k: 'assistenza', fatto: 'ha tolto il Perù dalla prima lista', tenuto: 'ha lasciato il Perù nella lista',
+      dubbio: { chiede: 'Il Perù resta nella lista?', t: 'Il Perù ha domanda alta, ma nessuna assistenza sul posto.', se: 'lo togli', k: 'assistenza', resta: 'Il passo successivo è proprio cercare un tecnico: in tre mesi sapremo se c’è.', fatto: 'ha tolto il Perù dalla prima lista', tenuto: 'ha lasciato il Perù nella lista',
         cliente: { togli: 'ha tolto il Perù dalla prima lista, anche se cresce più degli altri: sul posto nessuno può riparare le linee.', tieni: 'ha lasciato il Perù nella lista, sapendo che sul posto nessuno può ancora riparare le linee.' } },
       note: [{ b: 2, r: 2, t: 'Romania: i pagamenti lenti vengono da due soli casi.' }]
     }),
@@ -219,7 +223,7 @@ const DOCUMENTI = {
       come: 'Contano tre cose: quanto cresce la domanda, quanto è difficile entrare e se il prodotto può partire così com’è.',
       passi: ['Germania: contattare cinque negozi specializzati entro un mese.', 'Canada: preparare l’etichetta in due lingue.', 'Svezia: scegliere un importatore.', 'Giappone: far analizzare le due ricette.'],
       fonti: ['Flussi commerciali, conserve vegetali, ultimi tre anni', 'Ricette ed etichette, ricevute da Olmo', 'Schede paese su etichette e controlli'],
-      dubbio: { chiede: 'Il Giappone resta nella lista?', t: 'Il Giappone cresce molto, ma obbliga a cambiare due ricette.', se: 'lo togli', k: 'ricetta', fatto: 'ha tolto il Giappone dalla prima lista', tenuto: 'ha lasciato il Giappone nella lista',
+      dubbio: { chiede: 'Il Giappone resta nella lista?', t: 'Il Giappone cresce molto, ma obbliga a cambiare due ricette.', se: 'lo togli', k: 'ricetta', resta: 'Olmo è disposta a cambiare due ricette, se gli ordini ci sono.', fatto: 'ha tolto il Giappone dalla prima lista', tenuto: 'ha lasciato il Giappone nella lista',
         cliente: { togli: 'ha tolto il Giappone dalla prima lista, anche se cresce più degli altri: obbliga a cambiare due ricette.', tieni: 'ha lasciato il Giappone nella lista, sapendo che obbliga a cambiare due ricette.' } },
       note: [{ b: 2, r: 0, t: 'Germania: i prezzi vengono da un solo listino.' }]
     }),
@@ -238,7 +242,7 @@ const DOCUMENTI = {
       come: 'Contano tre cose: quanto cresce la domanda, quanto è difficile entrare e chi posa il materiale sul posto.',
       passi: ['Austria: incontrare due imprese di costruzione entro un mese.', 'Francia: capire dove i produttori locali sono più deboli.', 'Canada: calcolare il costo del trasporto.', 'Emirati: cercare un’impresa di posa.'],
       fonti: ['Flussi commerciali, piastrelle e rivestimenti, ultimi tre anni', 'Elenco dei posatori formati, ricevuto da Quarzo', 'Schede paese su gare e trasporti'],
-      dubbio: { chiede: 'Gli Emirati restano nella lista?', t: 'Gli Emirati hanno domanda alta, ma nessuno che posi il materiale.', no: 'Toglili e firma', si: 'Tienili e firma', se: 'li togli', k: 'posa', simile: 'assistenza', fatto: 'ha tolto gli Emirati dalla prima lista', tenuto: 'ha lasciato gli Emirati nella lista',
+      dubbio: { chiede: 'Gli Emirati restano nella lista?', t: 'Gli Emirati hanno domanda alta, ma nessuno che posi il materiale.', no: 'Toglili e firma', si: 'Tienili e firma', se: 'li togli', k: 'posa', simile: 'assistenza', resta: 'Un’impresa di posa si può formare: prima vediamo quanto vale il mercato.', fatto: 'ha tolto gli Emirati dalla prima lista', tenuto: 'ha lasciato gli Emirati nella lista',
         cliente: { togli: 'ha tolto gli Emirati dalla prima lista, anche se crescono più degli altri: sul posto nessuno può posare il materiale.', tieni: 'ha lasciato gli Emirati nella lista, sapendo che sul posto nessuno può ancora posare il materiale.' } },
       note: [{ b: 2, r: 2, t: 'Canada: l’AI non ha trovato il costo del trasporto.' }]
     })
@@ -410,17 +414,22 @@ const LAVORI = [
    I quattro indicatori sono quelli del metodo, su tre mesi già chiusi: una firma messa in fretta oggi non li fa salire.
    Gli obiettivi si fissano dopo la misura di partenza. */
 const TRIMESTRE = {
-  firmati: 22, senza: 2, errori: 1,
+  firmati: 22, senza: 2, errori: 1, ritorni: 1,
   tempo: { risparmio: 115, controllo: 35, campione: 12 },
   beneficio: { risposte: 19, voci: [['Utilità', 4.3], ['Carico sostenibile', 3.4], ['Apprendimento', 4.0]] }
 };
-/* Dove si usa il metodo, per area e per gruppo: 0 quasi nessuno, 1 pochi, 2 circa metà, 3 molti, 4 quasi tutti. I piloti partono uno per volta. */
+/* Dove si usa il metodo, per area e per gruppo: 0 quasi nessuno, 1 pochi, 2 circa metà, 3 molti, 4 quasi tutti. Le prove partono una per volta. */
 const GRUPPI = ['Junior', 'Senior', 'Sedi estere', 'Collegati'];
 const LIVELLI = ['Quasi nessuno', 'Pochi', 'Circa metà', 'Molti', 'Quasi tutti'];
 const USO = [
-  ['Opportunità all’estero', 'Primo pilota', [3, 2, 2, 1]],
-  ['Vendita', 'Secondo pilota', [2, 2, 1, 1]],
-  ['Relazioni', 'Terzo pilota, appena partito', [1, 1, 0, 0]]
+  ['Opportunità all’estero', 'Prima prova', [3, 2, 2, 1]],
+  ['Promozione e vendita', 'Seconda prova', [2, 2, 1, 1]],
+  ['Relazioni', 'Terza prova, appena partita', [1, 1, 0, 0]]
+];
+/* Domande e dubbi raccolti in Officina: non si salva chi li ha scritti. Il Referente AI risponde entro l’incontro successivo. */
+const DUBBI = [
+  { id: 'd1', t: 'Per un mio cliente il paese giusto è proprio quello che una regola toglie. Che cosa faccio?' },
+  { id: 'd2', t: 'Un cliente chiede se usiamo l’AI. Che cosa rispondo?', r: 'Sì. In fondo al documento c’è scritto che cosa ha fatto l’AI, che cosa abbiamo fatto noi e chi ne risponde.' }
 ];
 /* Le decisioni della direzione. Questa cambia davvero le scadenze. */
 const DECISIONI = [

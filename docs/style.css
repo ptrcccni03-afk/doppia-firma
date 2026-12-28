@@ -1,46 +1,73 @@
-/* Doppia Firma. Ogni contenuto sta in un riquadro, su uno sfondo neutro. I colori sono due inchiostri: blu il Pilota, prugna il Garante.
-   Il testo in Charter è del documento, il testo in Avenir è dello strumento e delle persone. Chiaro o scuro, come il dispositivo. */
+/* Doppia Firma. Tre materiali: il tavolo, la carta, il vetro.
+   La carta porta i testi ed è sempre piena. Il vetro porta i comandi e galleggia sopra la carta.
+   I colori sono due inchiostri, blu il Pilota e prugna il Garante; tutto il resto è grigio caldo.
+   Il testo in Charter è del documento, il testo in Avenir è dello strumento e delle persone. */
 :root {
-  --tavolo: #f1f3f7; --tavolo-2: #e5e9f0; --piega: #dde2eb; --bordo: #858fa6; --foglio: #fff; --velo: #f6f8fb; --ink: #141b33; --ink-2: #2b365e;
-  --soft: #4f5a74; --su-ink: #fff; --pil: #2546d8; --pil-2: #1b37b4; --pil-b: #edf1fe; --gar: #8a2468; --gar-2: #6d1a51; --gar-b: #faeef5;
-  --verde: #17674a; --verde-b: #dcefe5; --giallo: #7a5200; --rosso: #a3271a; --alone: #2546d82e; --scelta: #cfd8fb;
-  --tasto-p: #2546d8; --tasto-g: #8a2468; --serif: Charter,"Bitstream Charter","Sitka Text",Cambria,"Noto Serif",serif;
-  --sans: "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-  --ombra: 0 1px 2px #141b330d; --alta: 0 14px 40px -12px #141b3345,0 2px 6px #141b3314; --r: 12px; color-scheme: light; accent-color: var(--pil);
+  color-scheme: light dark;
+  --tavolo: light-dark(#f0efeb,#262624); --tavolo-buio: light-dark(#cac9c6,#151514); --foglio: light-dark(#ffffff,#30302d); --velo: light-dark(#f8f7f4,#393835); --piega: light-dark(#e0ddd6,#44433e); --riga: light-dark(#1f1e1b12,#ffffff12);
+  --bordo: light-dark(#8a867b,#918e85); --solco: light-dark(#1f1e1b12,#ffffff14); --solco-2: light-dark(#1f1e1b1f,#ffffff24); --pollice: light-dark(#ffffff,#5a5852);
+  --ink: light-dark(#1f1e1b,#f0eee6); --ink-2: light-dark(#3b3934,#ffffff); --soft: light-dark(#5d5a52,#b8b5ab); --soft-2: light-dark(#5d5a52,#d3d0c7); --cenno: light-dark(#5d5a52,#f0eee6); --su-ink: light-dark(#ffffff,#1f1e1b);
+  --pil: light-dark(#2546d8,#a3b6ff); --pil-b: light-dark(#ecf0fd,#363b52); --tasto-p: light-dark(#2546d8,#3f5ee8); --tasto-p2: light-dark(#1b37b4,#5270f2);
+  --gar: light-dark(#8a2468,#f0a5d0); --gar-b: light-dark(#f8ecf3,#4a3342); --tasto-g: light-dark(#8a2468,#a8408a); --tasto-g2: light-dark(#6d1a51,#bb519d);
+  --verde: light-dark(#17674a,#8fd6ae); --verde-b: light-dark(#dcefe5,#2a4035); --giallo: light-dark(#7a5200,#e7c274); --giallo-b: light-dark(#fbf0d4,#453b22); --acceso: light-dark(#17674a,#3f8f68);
+  --rosso: light-dark(#a3271a,#f5a093); --rosso-b: light-dark(#fbe6e2,#4a2c27); --alone: light-dark(#2546d82e,#a3b6ff40); --scelta: light-dark(#cfd8fb,#4a5688); --buio: light-dark(#1f1e1b2e,#00000070); --penombra: .84;
+  /* il vetro: un velo, la sfocatura di ciò che passa sotto, la luce sul bordo, l’ombra */
+  --vetro: light-dark(#ffffffc4,#4c4b46b3); --vetro-2: light-dark(#fffffff2,#3a3935f2); --vetro-3: light-dark(#ffffffdb,#3a3935d6); --contro: light-dark(#2b2a26eb,#f0eee6f2); --contro-2: light-dark(#ffffff2e,#1f1e1b1f); --luce: light-dark(#ffffff,#ffffff40); --luce-2: light-dark(#ffffffa6,#ffffff1f);
+  --filo: light-dark(#1f1e1b26,#00000080); --om-1: light-dark(#1f1e1b14,#00000059); --om-2: light-dark(#1f1e1b38,#000000b8); --sfoca: blur(18px) saturate(1.8);
+  --orlo: inset 0 1px 0 var(--luce),inset 0 -1px 0 var(--luce-2),inset 0 0 0 .5px var(--luce-2),0 0 0 .5px var(--filo); --sospeso: 0 1px 2px var(--om-1),0 10px 28px -10px var(--om-2);
+  --lucido: inset 0 1px 0 #ffffff3d,inset 0 -1px 0 #00000024;
+  /* otto grandezze di carattere, tre raggi, una molla */
+  --f-xs: 12px; --f-s: 13.5px; --f-m: 15px; --f-doc: 16.5px; --f-l: 17px; --f-xl: 20px; --f-2xl: 28px; --f-3xl: 48px;
+  --r-s: 14px; --r-m: 18px; --r: 22px; --molla: linear(0,.012 1.4%,.05 3%,.21 6.8%,.614 14.8%,.79 19.4%,.913 24.4%,.978 29%,1.017 34.6%,1.029 41%,1.022 50%,1.004 66%,1);
+  --serif: Charter,"Bitstream Charter","Sitka Text",Cambria,"Noto Serif",serif; --sans: "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  accent-color: var(--pil); interpolate-size: allow-keywords;
 }
-@media screen and (prefers-color-scheme:dark) {
+:root[data-tema=chiaro] { color-scheme: light }
+:root[data-tema=scuro] { color-scheme: dark; --penombra: .56 }
+@media(prefers-color-scheme:dark) {
+  :root:not([data-tema=chiaro]) { --penombra: .56 }
+}
+/* Browser di prima del 2024: restano i colori chiari. */
+@supports not (color:light-dark(#000,#fff)) {
   :root {
-    --tavolo: #10141e; --tavolo-2: #252d3f; --piega: #2d3649; --bordo: #75809b; --foglio: #191f2d; --velo: #20283a; --ink: #e9edf7; --ink-2: #fff;
-    --soft: #aab3c8; --su-ink: #141b33; --pil: #93a9ff; --pil-2: #3a5cf0; --pil-b: #222c50; --gar: #eb9acd; --gar-2: #b8408f; --gar-b: #3a2034;
-    --verde: #74d3a9; --verde-b: #1c3c31; --giallo: #e6bd62; --rosso: #ff9f92; --alone: #93a9ff40; --scelta: #34437c; --tasto-p: #3152e0; --tasto-g: #a1337d;
-    --ombra: 0 1px 2px #0006; --alta: 0 18px 50px -12px #000c,0 2px 6px #0006; color-scheme: dark;
+    --tavolo: #f0efeb; --tavolo-buio: #cac9c6; --foglio: #fff; --velo: #f8f7f4; --piega: #e0ddd6; --riga: #1f1e1b12; --bordo: #8a867b; --solco: #1f1e1b12; --solco-2: #1f1e1b1f; --pollice: #fff; --ink: #1f1e1b; --ink-2: #3b3934;
+    --soft: #5d5a52; --soft-2: #5d5a52; --cenno: #5d5a52; --su-ink: #fff; --pil: #2546d8; --pil-b: #ecf0fd; --tasto-p: #2546d8; --tasto-p2: #1b37b4; --gar: #8a2468; --gar-b: #f8ecf3; --tasto-g: #8a2468; --tasto-g2: #6d1a51; --verde: #17674a;
+    --verde-b: #dcefe5; --giallo: #7a5200; --giallo-b: #fbf0d4; --acceso: #17674a; --rosso: #a3271a; --rosso-b: #fbe6e2; --alone: #2546d82e; --scelta: #cfd8fb; --buio: #1f1e1b2e; --vetro: #ffffffc4;
+    --vetro-2: #fffffff2; --vetro-3: #ffffffdb; --contro: #2b2a26eb; --contro-2: #ffffff2e; --luce: #fff; --luce-2: #ffffffa6; --filo: #1f1e1b26; --om-1: #1f1e1b14; --om-2: #1f1e1b38; color-scheme: light;
   }
-  .inch.g { mix-blend-mode: screen!important }
+}
+/* Chi chiede meno trasparenza, o più contrasto, ha barre piene. */
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  :root { --vetro: var(--vetro-2); --vetro-3: var(--vetro-2); --filo: var(--bordo) }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :root { --vetro: var(--vetro-2); --vetro-3: var(--vetro-2) }
 }
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--bordo) transparent }
 body {
-  margin: 0; background: var(--tavolo); color: var(--ink); font: 16px/1.5 var(--sans); min-height: 100dvh; display: flex;
-  flex-direction: column; caret-color: var(--pil);
+  margin: 0; background: var(--tavolo); color: var(--ink); font: var(--f-m)/1.5 var(--sans); min-height: 100dvh; display: flex;
+  flex-direction: column; caret-color: var(--pil); -webkit-tap-highlight-color: transparent;
 }
 ::selection { background: var(--scelta) }
 button,input,textarea { font: inherit; color: inherit }
 button { cursor: pointer }
 button:disabled { cursor: default }
 a { color: var(--pil); text-underline-offset: 3px; text-decoration-thickness: 1px }
-:focus-visible { outline: 3px solid var(--pil); outline-offset: 2px; border-radius: 6px }
+:focus-visible { outline: 3px solid var(--pil); outline-offset: 2px }
+:is(a,summary):focus-visible { border-radius: 8px }
 main { flex: 1; display: flex; flex-direction: column; overflow-x: clip }
-main:focus,.firme:focus { outline: 0 }
+main:focus,.firme:focus,dialog:focus { outline: 0 }
 h1,h2,h3,p,ul,ol,dl,dd { margin: 0 }
 ul,ol { padding: 0 }
-h1 { font: 700 34px/1.15 var(--serif); letter-spacing: -.012em; text-wrap: balance }
-h2 { font: 700 20px/1.25 var(--serif); letter-spacing: -.005em }
-h3 { font-size: 15px; font-weight: 700; line-height: 1.3 }
-small { font-size: 14px; color: var(--soft); line-height: 1.4 }
+h1 { font: 700 var(--f-2xl)/1.16 var(--serif); letter-spacing: -.016em; text-wrap: balance }
+h2 { font: 700 var(--f-l)/1.3 var(--serif); letter-spacing: -.006em }
+h3 { font-size: var(--f-s); font-weight: 700; line-height: 1.3 }
+small { font-size: var(--f-s); color: var(--soft); line-height: 1.4 }
 q { quotes: none }
 .sr,.salta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .salta:focus {
-  clip-path: none; width: auto; height: auto; left: 12px; top: 52px; min-height: 44px; background: var(--foglio); padding: 10px 14px;
+  clip-path: none; width: auto; height: auto; left: 12px; top: 58px; min-height: 36px; background: var(--foglio); padding: 10px 16px; border-radius: 99px;
   z-index: 9;
 }
 .p { color: var(--pil) }
@@ -48,142 +75,220 @@ q { quotes: none }
 .ico { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .fila { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
 
-/* ---------- pulsanti ---------- */
+/* ---------- il vetro ----------
+   Solo ciò che comanda è di vetro: barre, menu, finestre, avvisi. Mai un vetro sopra un altro vetro, mai un testo da leggere. */
+.vetro,.giro,#avviso,dialog {
+  background: var(--vetro); -webkit-backdrop-filter: var(--sfoca); backdrop-filter: var(--sfoca); box-shadow: var(--orlo),var(--sospeso);
+}
+
+/* ---------- comandi ----------
+   Una misura sola: 32 px col mouse, 36 col dito, con attorno lo spazio per toccare senza sbagliare.
+   Fa eccezione la firma (.alto): è il gesto della pagina, e deve sembrarlo. */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px;
-  border: 1px solid transparent; border-radius: 9px; background: var(--ink); color: var(--su-ink); font-weight: 600; line-height: 1.2;
-  text-align: center; text-decoration: none; transition: background .15s;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; padding: 4px 16px;
+  border: 0; border-radius: 99px; background: var(--ink); color: var(--su-ink); font-size: var(--f-s); font-weight: 600; line-height: 1.2;
+  text-align: center; text-decoration: none; box-shadow: var(--lucido); transition: background .15s,scale .35s var(--molla);
 }
-.btn:hover { background: var(--ink-2) }
+@media(hover:hover) {
+  .btn:hover { background: var(--ink-2) }
+}
 .btn.p { background: var(--tasto-p); color: #fff }
-.btn.p:hover { background: var(--pil-2) }
+@media(hover:hover) {
+  .btn.p:hover { background: var(--tasto-p2) }
+}
 .btn.g { background: var(--tasto-g); color: #fff }
-.btn.g:hover { background: var(--gar-2) }
-.btn.alto { min-height: 46px }
-.btn.piccolo { min-height: 36px; padding: 6px 14px; font-size: 14.5px; border-radius: 8px; white-space: nowrap }
-.btn.sec,.btn.demo { background: transparent; color: var(--ink); border-color: var(--bordo) }
-.btn.sec:hover,.btn.demo:hover { background: var(--velo) }
-.btn:active { transform: translateY(1px) }
+@media(hover:hover) {
+  .btn.g:hover { background: var(--tasto-g2) }
+}
+.btn.alto { min-height: 48px; padding: 8px 26px; font-size: var(--f-m) }
+.btn.medio { min-height: 38px; padding: 6px 20px; font-size: var(--f-m) }
+.btn.piccolo { min-height: 28px; padding: 2px 13px; white-space: nowrap }
+.btn:is(.sec,.demo,.piano) { background: var(--solco); color: var(--ink); box-shadow: none }
+.btn.piano { background: none }
+@media(hover:hover) {
+  .btn:is(.sec,.demo,.piano):hover { background: var(--solco-2) }
+}
+:is(.btn,.chip,.muto,.chi-stretto,.gruppo button):active { scale: .96 }
 .link {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none;
-  color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--bordo);
+  position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 2px; border: 0; background: none;
+  color: var(--ink); font-size: var(--f-s); font-weight: 600; text-decoration: underline; text-decoration-color: var(--bordo); text-underline-offset: 4px;
 }
-.link:hover { text-decoration-color: currentColor }
+@media(hover:hover) {
+  .link:hover { text-decoration-color: currentColor }
+}
 .chip {
-  min-height: 38px; padding: 0 14px; border: 1px solid var(--bordo); border-radius: 22px; background: var(--foglio); font-weight: 550; font-size: 15px;
+  position: relative; min-height: 30px; padding: 0 14px; border: 0; border-radius: 99px; background: var(--solco); font-weight: 600; font-size: var(--f-s);
+  transition: background .15s,scale .35s var(--molla);
 }
-.chip:hover { background: var(--velo); border-color: var(--ink) }
-.gruppo { display: inline-flex; flex-wrap: wrap; background: var(--tavolo-2); border-radius: 10px; padding: 3px }
+@media(hover:hover) {
+  .chip:hover { background: var(--solco-2) }
+}
+.gruppo { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--solco) }
 .gruppo button {
-  min-height: 36px; padding: 0 13px; border: 0; border-radius: 7px; background: none; font-size: 15px; font-weight: 550; color: var(--soft);
+  position: relative; min-height: 28px; padding: 0 13px; border: 0; border-radius: 99px; background: none; font-size: var(--f-s); font-weight: 600; color: var(--soft);
+  white-space: nowrap; transition: color .15s,scale .35s var(--molla);
+}
+@media(hover:hover) {
+  .gruppo button:hover { color: var(--ink) }
 }
 .gruppo button span { font-weight: 500; font-variant-numeric: tabular-nums }
 .gruppo button:disabled { color: var(--soft) }
 .gruppo button:disabled:not([aria-pressed=true]) { display: none }
-.gruppo button[aria-pressed=true] { background: var(--foglio); color: var(--ink); box-shadow: 0 1px 2px #141b3333 }
+.gruppo button[aria-pressed=true] { background: var(--pollice); color: var(--ink); box-shadow: 0 1px 3px #0000002b,0 0 0 .5px #0000001a }
 
-/* ---------- una barra sola: dove sei, cerca, chi sei ---------- */
-#testa { position: sticky; top: 0; z-index: 5; background: var(--foglio); border-bottom: 1px solid var(--piega) }
-#testa>div { display: flex; align-items: center; gap: 8px; min-height: 58px; width: min(1240px,100% - 40px); margin: auto }
+/* ---------- campi: una forma sola in tutta l’app ---------- */
+.campo {
+  display: block; width: 100%; min-height: 36px; padding: 6px 15px; border: 1px solid var(--bordo); border-radius: var(--r-m); background: var(--foglio);
+  font-size: var(--f-m); font-weight: 500; line-height: 1.45; resize: none; transition: border-color .15s,box-shadow .15s;
+}
+:is(textarea,input)::placeholder { color: var(--soft); font-weight: 400; opacity: 1 }
+/* Il nome del campo sta dentro il campo: i bordi restano allineati ai pulsanti che seguono. */
+.perche,.trova {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--bordo); border-radius: 99px; background: var(--foglio);
+  transition: border-color .15s,box-shadow .15s;
+}
+.perche { font-weight: 600 }
+.trova input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; cursor: pointer; background: var(--soft);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+:is(.perche,.trova) input { flex: 1; min-width: 0; align-self: stretch; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font-weight: 500 }
+.trova { min-width: 290px; min-height: 36px; padding: 0 12px; color: var(--soft) }
+.campo:focus,.trova:focus-within { border-color: var(--pil); outline: 0; box-shadow: 0 0 0 3px var(--alone) }
+:is(.corr.g,.torna-indietro,.frase) .campo:focus,.perche:focus-within { border-color: var(--gar); outline: 0; box-shadow: 0 0 0 3px var(--alone) }
+
+/* ---------- in alto: dove sei, cerca, chi sei ----------
+   Capsule di vetro. Il foglio scorre sotto e sfuma prima di toccarle. */
+#testa { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); pointer-events: none }
+#testa::before { content: ""; position: absolute; inset: 0 0 -10px; z-index: -1; background: linear-gradient(var(--tavolo) 40%,transparent) }
+#testa>div { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 54px; width: min(1240px,100% - 40px); margin: auto }
+#testa>div>* { pointer-events: auto }
 .logo {
-  display: flex; align-items: center; gap: 9px; min-height: 44px; margin-right: 20px; font: 700 18px/1 var(--serif); color: var(--ink);
+  display: flex; align-items: center; gap: 9px; min-height: 36px; justify-self: start; font: 700 var(--f-l)/1 var(--serif); letter-spacing: -.01em; color: var(--ink);
   text-decoration: none; white-space: nowrap;
 }
-#testa nav { display: flex; gap: 2px; margin-right: auto }
+#testa nav { isolation: isolate; display: flex; padding: 3px; border-radius: 99px }
 #testa nav a {
-  display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; color: var(--soft); font-size: 15px; font-weight: 550;
-  text-decoration: none; transition: background .15s,color .15s;
+  position: relative; display: flex; align-items: center; min-height: 30px; padding: 0 15px; border-radius: 99px; color: var(--soft); font-size: var(--f-s); font-weight: 600;
+  text-decoration: none; transition: color .15s;
 }
-#testa nav a:hover { color: var(--ink); background: var(--velo) }
-#testa nav a[aria-current] { color: var(--ink); background: var(--tavolo-2) }
+@media(hover:hover) {
+  #testa nav a:hover { color: var(--ink) }
+}
+#testa nav a[aria-current] { color: var(--ink) }
+/* La capsula che segna dove sei: è un pezzo a sé, così da una voce all’altra scivola. */
+.qui { position: absolute; z-index: -1; inset: 0; border-radius: 99px; background: var(--solco-2); view-transition-name: menu }
+.destra { display: flex; gap: 8px; justify-self: end }
 .muto {
-  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--soft); flex: none;
+  position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--soft); flex: none;
+  transition: color .15s,scale .35s var(--molla);
 }
-.muto:hover { background: var(--velo); color: var(--ink) }
+@media(hover:hover) {
+  .muto:hover { color: var(--ink) }
+  .muto:not(.vetro):hover { background: var(--solco) }
+}
+.muto.vetro { width: 36px; height: 36px; background: var(--vetro) }
 .chi-stretto {
-  display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 3px 10px 3px 6px; border: 1px solid transparent; border-radius: 10px; background: none;
-  text-align: left; line-height: 1.2;
+  position: relative; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 11px 3px 4px; border: 0; border-radius: 99px;
+  text-align: left; line-height: 1.15; transition: scale .35s var(--molla);
 }
-.chi-stretto:hover { background: var(--velo); border-color: var(--piega) }
-.chi-stretto b,.chi-stretto small { display: block }
-.chi-stretto b { font-size: 14.5px }
-.chi-stretto small { font-size: 12.5px }
+.chi-stretto b,.chi-stretto small { display: block; white-space: nowrap }
+.chi-stretto b { font-size: var(--f-s) }
+.chi-stretto small { font-size: var(--f-xs); line-height: 1.15 }
 .chi-stretto .ico { color: var(--soft) }
 .tondo {
-  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--tavolo-2); color: var(--ink);
-  font: 700 15px/1 var(--serif);
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--solco-2); color: var(--ink);
+  font: 700 var(--f-s)/1 var(--serif);
 }
 .num {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--tasto-g); color: #fff;
-  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  font-size: var(--f-xs); font-weight: 700; font-variant-numeric: tabular-nums;
 }
 
 /* ---------- la guida: a che punto sei e che cosa fare adesso ---------- */
-#demo { position: sticky; top: 59px; z-index: 4; background: var(--pil-b); border-bottom: 1px solid var(--piega) }
+#demo { position: sticky; top: calc(54px + env(safe-area-inset-top)); z-index: 4; display: flex; justify-content: center; padding: 0 20px; pointer-events: none }
 #demo:empty { display: none }
-.giro { display: flex; align-items: center; gap: 8px 16px; min-height: 50px; width: min(1240px,100% - 40px); margin: auto; font-size: 15px }
-.giro p { flex: 1; min-width: 0; color: var(--soft) }
+.giro { position: relative; display: flex; align-items: center; gap: 4px 10px; min-height: 38px; max-width: 1200px; padding: 4px 5px 4px 18px; border-radius: 99px; font-size: var(--f-s); line-height: 1.35; pointer-events: auto }
+.giro:has(.anello) { padding-left: 5px }
+.giro p { min-width: 0; color: var(--soft) }
 .giro p b { color: var(--ink) }
-.passo { margin-right: 10px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--pil) }
-.tappe { display: flex; gap: 4px; list-style: none }
-.tappe li { width: 18px; height: 4px; border-radius: 2px; background: var(--bordo); opacity: .4 }
-.tappe .fatta,.tappe .ora { background: var(--pil); opacity: 1 }
-.tappe .ora { width: 30px }
-@keyframes luce {
-  50% { box-shadow: 0 0 0 7px transparent }
+.giro .muto { width: 28px; height: 28px }
+/* Sei tacche in cerchio: quelle fatte sono piene. */
+.anello { position: relative; display: grid; place-items: center; flex: none; width: 28px; height: 28px; font-size: var(--f-xs); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--pil) }
+.anello::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--pil) calc(var(--fatto)*1turn),var(--solco-2) 0);
+  -webkit-mask: radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px)),repeating-conic-gradient(from 5deg,#000 0 50deg,transparent 0 60deg); -webkit-mask-composite: source-in;
+  mask: radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px)),repeating-conic-gradient(from 5deg,#000 0 50deg,transparent 0 60deg); mask-composite: intersect;
 }
-.bersaglio { box-shadow: 0 0 0 4px var(--alone); outline: 2px solid var(--pil); outline-offset: 3px; animation: luce 1.8s ease-in-out infinite; border-radius: 9px }
+/* Il comando da premere respira appena: si riconosce senza un contorno in più. */
+@keyframes respiro {
+  50% { outline-width: 8px; outline-color: transparent }
+}
+.bersaglio:not(:focus-visible) { outline: 4px solid var(--alone); outline-offset: 0; animation: respiro 1.9s ease-in-out infinite }
 
 /* ---------- dettagli a richiesta ---------- */
-.info { position: relative; display: inline-block; vertical-align: middle; font: 400 14.5px/1.45 var(--sans); letter-spacing: 0 }
+.info { position: relative; display: inline-block; vertical-align: middle; font: 400 var(--f-s)/1.45 var(--sans); letter-spacing: 0 }
 .info button {
-  position: relative; display: grid; place-items: center; width: 18px; height: 18px; margin: 0 4px; padding: 0; border: 1px solid var(--bordo); border-radius: 50%;
-  background: none; color: var(--soft); font: italic 700 11.5px/1 var(--serif);
+  position: relative; display: grid; place-items: center; width: 17px; height: 17px; margin: 0 3px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--solco-2); color: var(--cenno); font: italic 700 11px/1 var(--serif); transition: background .15s,color .15s;
 }
 .info button::after { content: ""; position: absolute; inset: -13px }
-.info:hover button,.info.su button { background: var(--ink); border-color: var(--ink); color: var(--su-ink) }
+.info:hover button,.info.su button { background: var(--ink); color: var(--su-ink) }
 .nuvola {
-  position: absolute; z-index: 9; left: -10px; top: calc(100% + 9px); width: max-content; max-width: min(300px,calc(100vw - 24px)); padding: 11px 14px;
-  border: 1px solid var(--piega); border-radius: 10px; background: var(--foglio); color: var(--ink); box-shadow: var(--alta); text-align: left; text-wrap: pretty;
-  display: none;
+  position: absolute; z-index: 9; left: -10px; top: calc(100% + 9px); width: max-content; max-width: min(310px,calc(100vw - 24px)); padding: 12px 16px;
+  border-radius: var(--r-m); background: var(--vetro-2); color: var(--ink); box-shadow: var(--orlo),0 18px 44px -14px var(--om-2),0 2px 8px var(--om-1); text-align: left; text-wrap: pretty;
+  transform-origin: 18px 0; opacity: 0; scale: .92; display: none; transition: opacity .16s,scale .3s var(--molla),display .16s allow-discrete;
 }
 .nuvola::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px }
-.nuvola.sopra { top: auto; bottom: calc(100% + 9px) }
+.nuvola.sopra { top: auto; bottom: calc(100% + 9px); transform-origin: 18px 100% }
 .nuvola.sopra::before { inset: auto 0 -12px }
-.info.su .nuvola,.info:has(button:focus-visible) .nuvola { display: block }
+.info.su .nuvola,.info:has(button:focus-visible) .nuvola { display: block; opacity: 1; scale: 1 }
 @media(hover:hover) {
-  .info:hover .nuvola { display: block }
+  .info:hover .nuvola { display: block; opacity: 1; scale: 1 }
+}
+@starting-style {
+  .info:is(.su,:hover,:has(button:focus-visible)) .nuvola { opacity: 0; scale: .92 }
 }
 .piega { border-top: 1px solid var(--piega) }
 .piega summary {
-  display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; color: var(--ink); font-weight: 600;
+  display: flex; align-items: center; gap: 7px; min-height: 36px; cursor: pointer; list-style: none; color: var(--ink); font-weight: 600;
 }
 .piega summary::-webkit-details-marker { display: none }
-.piega summary i { font-style: normal; font-weight: 500; color: var(--soft) }
-.piega summary .ico { margin-left: auto; color: var(--soft); transition: transform .15s }
+.piega summary i { font-style: normal; font-weight: 500; color: var(--soft); white-space: nowrap }
+.piega summary .ico { margin-left: auto; color: var(--soft); transition: transform .3s var(--molla) }
 .piega[open]>summary .ico { transform: rotate(180deg) }
-.piega summary:hover { color: var(--pil) }
 .piega>div { padding: 0 0 14px }
+.piega::details-content { height: 0; overflow: clip; transition: height .32s var(--molla),content-visibility .32s allow-discrete }
+.piega[open]::details-content { height: auto; overflow: visible; transition: height .32s var(--molla),content-visibility .32s allow-discrete,overflow 0s .32s allow-discrete }
 
 #basso,.indietro { display: none }
 
 /* ---------- segni ---------- */
-.sig,.segni { display: block; flex: none; overflow: visible; fill: none }
+/* I due inchiostri si mescolano fra loro e non con ciò che sta dietro: senza questo il vetro smette di sfocare. */
+.sig,.segni { display: block; flex: none; overflow: visible; fill: none; isolation: isolate }
 .inch.p { stroke: var(--pil) }
 .inch.g { stroke: var(--gar); mix-blend-mode: multiply }
+@media screen and (prefers-color-scheme:dark) {
+  :root:not([data-tema=chiaro]) .inch.g { mix-blend-mode: screen }
+}
+@media screen {
+  :root[data-tema=scuro] .inch.g { mix-blend-mode: screen }
+}
 .inch.manca { opacity: .17 }
 .segni .penna { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
 .segni .trama { stroke-width: .8 }
-.fondo { fill: var(--foglio) }
+.fondo { fill: none }
+/* La punta è tonda: partendo da 1 esatto resterebbe un puntino prima della firma. */
 @keyframes penna {
-  from { stroke-dashoffset: 1 }
+  from { stroke-dashoffset: 1.02 }
   to { stroke-dashoffset: 0 }
 }
 @keyframes timbro {
   45% { transform: scale(1.045) }
 }
 .anima-p .inch.p path,.anima-g .inch.g path,.anima-pg path {
-  stroke-dasharray: 1 1; animation: penna 1s cubic-bezier(.5,.05,.25,1) both;
+  stroke-dasharray: 1 2; animation: penna 1s cubic-bezier(.5,.05,.25,1) both;
 }
 .anima-p .inch.p .trama path,.anima-g .inch.g .trama path,.anima-pg .inch.p .trama path {
   animation-duration: 1.1s; animation-delay: calc(.85s + var(--i)*40ms);
@@ -194,114 +299,112 @@ q { quotes: none }
 
 /* ---------- la prima volta ---------- */
 .inizio {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  padding: 20px 20px 44px; text-align: center;
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 12px 20px 52px; text-align: center;
 }
-.inizio h1 { font-size: 50px; line-height: 1.06; letter-spacing: -.022em; max-width: 18ch }
-.inizio .guida { font-size: 19px; max-width: 44ch; color: var(--soft); text-wrap: balance }
-.inizio .segni { margin: 6px 0 0 }
-.inizio .fondo { fill: none }
+.inizio h1 { font-size: var(--f-3xl); line-height: 1.05; letter-spacing: -.026em; max-width: 18ch }
+.inizio .guida { font-size: var(--f-l); line-height: 1.45; max-width: 44ch; color: var(--soft); text-wrap: balance }
+.inizio .segni { margin: 8px 0 0 }
 .inizio .penna { stroke-width: 3 }
 .ruoli {
   display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 0 40px; width: min(1120px,100%); margin-top: -34px;
 }
-.ruoli p { font-size: 16.5px; text-align: left; max-width: 27ch; color: var(--soft) }
-.nota-demo { margin-top: 22px; font-size: 14.5px; color: var(--soft) }
+.ruoli p { text-align: left; max-width: 28ch; color: var(--soft); text-wrap: pretty }
+.nota-demo { margin-top: 20px; font-size: var(--f-s); color: var(--soft); text-wrap: balance }
 .ruoli p:last-child { text-align: right; justify-self: end }
-.ruoli p b { display: block; font: 700 22px/1.3 var(--serif) }
+.ruoli p b { display: block; font: 700 var(--f-xl)/1.35 var(--serif); letter-spacing: -.01em }
 .avvio { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 46px }
 
 /* ---------- il foglio a due margini ---------- */
 .tavola {
-  flex: 1; display: grid; align-content: start;
+  position: relative; isolation: isolate; flex: 1; display: grid; align-content: start;
   grid-template: repeat(var(--n),auto) 1fr/minmax(0,1fr) minmax(0,690px) minmax(0,1fr); column-gap: 28px;
-  width: min(1240px,100% - 40px); margin: 0 auto; background: linear-gradient(var(--foglio),var(--foglio)) center/min(690px,100%) 100% no-repeat;
-  margin-top: 20px;
+  width: min(1240px,100% - 40px); margin: 12px auto 0;
 }
-.foglio { grid-column: 2; padding: 0 46px; font: 17px/1.55 var(--serif); min-width: 0; overflow-wrap: break-word }
-.capo { padding-top: 34px; padding-bottom: 6px }
+.tavola::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 max(0px,50% - 345px) -60px; border-radius: 14px 14px 0 0; background: var(--foglio); box-shadow: 0 0 0 1px var(--riga);
+}
+.foglio { grid-column: 2; padding: 0 46px; font: var(--f-doc)/1.55 var(--serif); min-width: 0; overflow-wrap: break-word }
+.capo { padding-top: 28px; padding-bottom: 4px }
 .capo>p:first-child {
-  display: flex; justify-content: space-between; gap: 16px; font: 600 14px/1.4 var(--sans); color: var(--soft);
+  display: flex; justify-content: space-between; gap: 16px; font: 600 var(--f-s)/1.4 var(--sans); color: var(--soft);
 }
 .capo span { font-weight: 500 }
-.capo h1 { font-size: 32px; margin-top: 12px }
-.sotto { color: var(--soft); font-size: 18px; margin-top: 3px }
-.foglio h2 { font-size: 19px; padding-top: 20px }
+.capo h1 { margin-top: 8px }
+.sotto { color: var(--soft); font-size: var(--f-doc); margin-top: 3px }
+.foglio h2 { padding-top: 20px }
 .foglio>p,.foglio>div>p { padding: 6px 0 }
 .foglio ol:not(.fonti),.foglio ul { padding: 4px 0 4px 24px }
 .foglio li { padding: 3px 0 3px 2px }
 .foglio li::marker { color: var(--soft); font-size: .92em }
 .rif { white-space: nowrap; font: 600 11px/1 var(--sans); color: var(--pil); margin-left: 4px }
-.foglio table { width: calc(100% + 24px); margin: 6px -12px 0; border-collapse: collapse; font-size: 16px; line-height: 1.35 }
-.foglio th,.foglio td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--piega); vertical-align: top }
-.foglio thead th { font: 600 13px/1.3 var(--sans); color: var(--soft); padding-bottom: 7px }
+.foglio table { width: calc(100% + 24px); margin: 6px -12px 0; border-collapse: collapse; font-size: var(--f-m); line-height: 1.35 }
+.foglio th,.foglio td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--piega); vertical-align: top }
+.foglio thead th { font: 600 var(--f-s)/1.3 var(--sans); color: var(--soft); padding-bottom: 7px }
 :is(.foglio,.cliente) td:nth-child(2) { white-space: nowrap }
-.fonti-tab { font: 14px/1.4 var(--sans); color: var(--soft) }
-.piede { padding-bottom: 64px }
+.fonti-tab { font: var(--f-s)/1.4 var(--sans); color: var(--soft) }
+.piede { padding-bottom: 60px }
 .solo-stretto { display: none }
-.margine { grid-column: 3; font-size: 14.5px; line-height: 1.45; color: var(--soft); min-width: 0 }
-.margine h2 { font: 700 17px/1.3 var(--sans); letter-spacing: 0 }
+.margine { grid-column: 3; font-size: var(--f-s); line-height: 1.45; color: var(--soft); min-width: 0 }
+.margine h2 { font: 700 var(--f-m)/1.3 var(--sans); letter-spacing: 0 }
 .margine h2:not(.p,.g) { color: var(--ink) }
 .margine b { color: var(--ink) }
 .margine b.g { color: var(--gar) }
 .margine b.p { color: var(--pil) }
 .margine.g { color: var(--soft); padding-top: 8px }
-.capo+.margine.g { padding-top: 34px }
+.capo+.margine.g { padding-top: 26px }
 .margine.g { height: 0 }
 .margine.g>* { position: relative }
 .margine.basso { align-self: end; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 26px }
 .basso>:last-child { margin-bottom: 0 }
 .margine>p+p { margin-top: 8px }
 .margine.p {
-  grid-column: 1; grid-row: 1/-1; color: var(--soft); align-self: start; margin-bottom: 40px; padding: 18px 18px 8px; border: 1px solid var(--piega); border-radius: var(--r);
-  background: var(--foglio);
+  grid-column: 1; grid-row: 1/-1; color: var(--soft); align-self: start; margin-bottom: 40px; padding: 14px 18px 6px; border-radius: var(--r);
+  background: var(--foglio); box-shadow: 0 0 0 1px var(--riga);
 }
-.margine.p .resto { margin-top: 14px }
-.margine .piega label { display: block; margin-bottom: 4px }
+.margine.p .resto { margin-top: 12px }
+.margine .piega label { display: block; margin-bottom: 6px }
 .torna {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; margin: -8px 0 4px -4px; color: var(--soft);
+  display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin: -6px 0 2px -4px; color: var(--soft);
   font-weight: 600; text-decoration: none;
 }
-.torna:hover { color: var(--ink); text-decoration: underline }
+@media(hover:hover) {
+  .torna:hover { color: var(--ink) }
+}
 .margine dl { margin-top: 4px }
-.margine dt { font-weight: 600; font-size: 13.5px; color: var(--soft); margin-top: 10px }
+.margine dt { font-weight: 600; color: var(--soft); margin-top: 10px }
+.aiuto { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--piega) }
 .margine dd { color: var(--ink) }
 .margine.g dl { margin-top: 0 }
-ol.fonti { list-style: none; counter-reset: f; font: 14.5px/1.4 var(--sans) }
+ol.fonti { list-style: none; counter-reset: f; font: var(--f-s)/1.4 var(--sans) }
 ol.fonti li { counter-increment: f; padding: 3px 0 3px 18px; position: relative }
 ol.fonti li::before { content: counter(f); position: absolute; left: 0; font-weight: 700; color: var(--pil) }
-.margine dd .fila { gap: 0 16px; margin: -4px 0 0 }
-.margine .link { padding: 0; font-size: 14.5px }
-.margine input[type=date] {
-  min-height: 44px; border: 1px solid var(--piega); border-radius: 8px; background: var(--foglio); padding: 0 10px; color: var(--ink);
-  max-width: 100%;
-}
+.margine dd .fila { gap: 0 16px; margin: -2px 0 0 }
+.margine .link { padding: 0 }
 .margine h3 { margin-top: 22px; color: var(--ink) }
 .storia { list-style: none; margin-top: 4px }
 .storia li { padding: 6px 0; border-top: 1px solid var(--piega) }
 .storia li:first-child { border: 0 }
-.storia span { display: block; font-size: 13.5px }
-.simulata { padding-top: 12px; border-top: 1px solid var(--piega); font-size: 13.5px }
-.nota,.glossa {
-  position: relative; margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--piega); border-left: 3px solid var(--piega); border-radius: 8px; background: var(--foglio);
-}
-.nota.dubbio,.glossa { border-left-color: var(--gar) }
+.storia span { display: block }
+.simulata { padding-top: 10px; border-top: 1px solid var(--piega) }
+.resto>.simulata:last-child { padding-bottom: 8px }
+/* Le note a margine. Quella del punto dubbio è colorata, e un filo la lega alla riga del foglio. */
+.nota,.glossa { position: relative; margin-bottom: 10px; padding: 12px 16px; border-radius: var(--r-m); background: var(--foglio); box-shadow: 0 0 0 1px var(--riga) }
+.nota.dubbio,.glossa { background: var(--gar-b); box-shadow: none }
 .nota.dubbio { color: var(--ink) }
 .nota.dubbio b { color: var(--gar) }
-.nasce { margin-top: 6px; font-size: 14.5px; color: var(--soft) }
+.motivo { margin-top: 5px; color: var(--ink) }
+.nasce { margin-top: 4px; color: var(--soft) }
 .nota.dubbio::before,.glossa::before {
-  content: ""; position: absolute; left: -28px; top: 20px; width: 25px; height: 1.5px; background: var(--gar);
+  content: ""; position: absolute; left: -29px; top: 20px; width: 29px; height: 5px;
+  background: radial-gradient(circle at 2.5px 2.5px,var(--gar) 2.4px,transparent 2.9px) 0 0/5px 5px no-repeat,linear-gradient(var(--gar),var(--gar)) 4px 2px/25px 1.25px no-repeat;
 }
 .basso>:last-child::before { top: auto; bottom: 20px }
-.glossa q { display: block; font: italic 17px/1.35 var(--serif); color: var(--gar) }
+.glossa q { display: block; font: italic var(--f-doc)/1.35 var(--serif); color: var(--gar) }
 .glossa p { margin-top: 4px }
-.frase { display: block; margin-top: 6px }
+.frase { display: block; margin-top: 8px }
 .frase span { display: block; font-weight: 600; color: var(--ink) }
-.frase textarea {
-  display: block; width: calc(100% + 16px); margin: 3px -8px 0; padding: 6px 8px; border: 1.5px dashed var(--gar); border-radius: 8px;
-  background: var(--foglio); font: italic 16px/1.35 var(--serif); color: var(--gar); resize: vertical; field-sizing: content;
-}
-.frase textarea:focus { border: 1px solid var(--gar); outline: 0; box-shadow: 0 0 0 3px var(--alone) }
+.frase .campo { width: calc(100% + 16px); margin: 6px -8px -4px; padding: 9px 12px; border-color: var(--gar); border-radius: var(--r-s); font: italic var(--f-m)/1.4 var(--serif); color: var(--gar); field-sizing: content }
 
 /* pezzi, dubbi e correzioni */
 .dubbio:not(.nota) { background: var(--gar-b) }
@@ -316,7 +419,7 @@ p.dubbio,li.dubbio { box-shadow: -10px 0 var(--gar-b),10px 0 var(--gar-b) }
 }
 .matita {
   position: absolute; right: -42px; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
-  border: 0; background: none; color: var(--pil); opacity: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--pil); opacity: 0;
 }
 .matita:focus-visible { opacity: 1 }
 @keyframes tratto {
@@ -327,8 +430,8 @@ p.dubbio,li.dubbio { box-shadow: -10px 0 var(--gar-b),10px 0 var(--gar-b) }
 }
 .anima :is(del,tr.via>*,li.via) { animation: tratto .5s .15s both }
 .anima ins { animation: inserto .6s .45s both }
-.diventa { margin: 4px 0 6px; padding: 2px 0 2px 14px; border-left: 2px dashed var(--gar); font-size: 15.5px; color: var(--soft) }
-.diventa b { font: 600 14px/1.4 var(--sans); color: var(--gar) }
+.foglio .diventa { margin: 6px 0 8px; padding: 10px 14px; border-radius: var(--r-s); background: var(--velo); font-size: var(--f-m); color: var(--soft) }
+.diventa b { font: 600 var(--f-s)/1.4 var(--sans); color: var(--gar) }
 del { color: var(--soft); text-decoration-color: var(--gar); text-decoration-thickness: 1.5px }
 ins { text-decoration-color: var(--gar); text-decoration-thickness: 1.5px; text-underline-offset: 3px; background: var(--gar-b) }
 tr.via>*,li.via {
@@ -349,31 +452,52 @@ main:has(:is(.viva [data-v=tieni]:hover,.scelte [data-v=tieni]:focus-visible)) .
   background: var(--verde-b); box-shadow: none;
 }
 .corr {
-  font: 15px/1.4 var(--sans); background: var(--foglio); border: 1px solid var(--gar); border-radius: 10px; padding: 14px; margin: 4px 0;
+  font: var(--f-s)/1.4 var(--sans); background: var(--gar-b); border-radius: var(--r-m); padding: 14px; margin: 4px -14px;
   display: grid; gap: 10px;
 }
-.corr.p { border-color: var(--pil); color: var(--ink) }
+.corr.p { background: var(--pil-b); color: var(--ink) }
 .corr label { display: block; font-weight: 600 }
 .corr small { font-weight: 500 }
-.corr input,.corr textarea {
-  display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--piega);
-  border-radius: 8px; background: var(--foglio); font-weight: 500;
-}
-.corr textarea { font: 17px/1.5 var(--serif); resize: vertical }
+.corr .campo { margin-top: 5px }
+.corr textarea { padding: 10px 14px; font: var(--f-doc)/1.5 var(--serif); field-sizing: content }
 .celle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.margine .corr { margin: 4px -8px }
+.margine .corr textarea { font: 500 var(--f-s)/1.45 var(--sans) }
 
-/* ---------- la riga delle firme ---------- */
-.firme {
-  position: sticky; bottom: 0; z-index: 3; background: var(--foglio);
-  border-top: 1px solid var(--piega); box-shadow: 0 -10px 30px -18px #141b3340;
+/* ---------- la riga delle firme ----------
+   Una lastra di vetro sola, che si alza attorno al sigillo. La forma la calcola app.js, quando l’altezza è nota. */
+.firme { position: relative; z-index: 3 }
+main>.firme { position: sticky; bottom: 12px; width: calc(100% - 24px); margin: 0 auto 12px }
+main>.firme:not(.larga) { width: min(640px,100% - 64px); border-radius: 30px; background: var(--vetro-3); -webkit-backdrop-filter: var(--sfoca); backdrop-filter: var(--sfoca); box-shadow: var(--orlo),var(--sospeso) }
+main>.firme.interna { width: fit-content; border-radius: 99px }
+.pag-documento:has(.corr) main>.firme { position: relative; bottom: 0 }
+/* Il foglio sfuma prima del bordo dello schermo: sotto la lastra non spunta mezza riga di testo. */
+.firme.larga::after { content: ""; position: absolute; z-index: -3; inset: auto -12px -12px; height: 56px; background: linear-gradient(transparent,var(--tavolo) 72%); pointer-events: none }
+@media screen and (min-width:761px) and (min-height:481px) {
+  .pag-documento main:has(>.firme:not(.larga))::after { content: ""; position: fixed; z-index: 2; inset: auto 0 0; height: 44px; background: linear-gradient(transparent,var(--tavolo) 78%); pointer-events: none }
 }
-.pag-documento:has(.corr) .firme { position: static }
+.lastra,.orlo { position: absolute; left: 0; top: -44px; width: 100%; height: calc(100% + 44px); pointer-events: none }
+.lastra { z-index: -2; background: var(--vetro-3); -webkit-backdrop-filter: var(--sfoca); backdrop-filter: var(--sfoca) }
+.orlo { z-index: -1; overflow: visible; fill: none }
+.orlo .ombra { fill: var(--om-2) }
+.orlo .filo { stroke: var(--filo); stroke-width: 1 }
+.orlo .luce { stroke: url(#riflesso); stroke-width: 1.5 }
+.orlo #riflesso stop { stop-color: var(--luce) }
+/* Con la seconda firma i due inchiostri corrono sul bordo del vetro, da un nome all’altro. */
+.orlo #inchiostri stop { stop-color: var(--gar) }
+.orlo #inchiostri stop:first-child { stop-color: var(--pil) }
+.orlo .corsa { stroke: url(#inchiostri); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .14 1; stroke-dashoffset: .14; opacity: 0 }
+@keyframes corsa {
+  12%,80% { opacity: 1 }
+  to { stroke-dashoffset: -.44; opacity: 0 }
+}
+.firme:has(.anima-g) .corsa { animation: corsa 1.5s 1.5s cubic-bezier(.45,.05,.35,1) }
 .firme .segni { position: absolute; left: 0; top: 0; pointer-events: none }
 .posto {
-  position: relative; display: grid; grid-template-columns: 1fr 236px 1fr; width: min(1180px,100% - 72px); min-height: 148px;
+  position: relative; display: grid; grid-template-columns: 1fr 236px 1fr; width: min(1156px,100% - 72px); min-height: 148px;
   margin: auto;
 }
-.lato { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 12px 0 }
+.lato { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 14px 0 }
 .lato.sx { grid-column: 1; align-items: flex-start }
 .lato.dx { grid-column: 3; padding-left: 16px }
 .lato p { color: var(--soft) }
@@ -381,188 +505,200 @@ main:has(:is(.viva [data-v=tieni]:hover,.scelte [data-v=tieni]:focus-visible)) .
 .lato p b.g,.lato p .g { color: var(--gar) }
 .lato .info { margin-left: 2px }
 .lato:has(.didascalia) { justify-content: flex-start }
-.firme .didascalia { margin-top: 102px; font-size: 14.5px }
+.firme .didascalia { margin-top: 100px; font-size: var(--f-s) }
+.dici { font-size: var(--f-s) }
 .lato.dx .didascalia { align-self: flex-end }
+/* Il giudizio: la domanda, il punto, il perché, le due risposte. Tutto parte dallo stesso margine. */
 .testo { display: flex; gap: 12px; align-items: center }
-.testo h2 { font-size: 21px }
-.testo p { font-size: 15px; line-height: 1.4 }
+.testo h2 { font-size: var(--f-xl); line-height: 1.25; letter-spacing: -.012em }
+.testo p { font-size: var(--f-s); line-height: 1.45 }
+.testo h2+p { margin-top: 3px }
+.intero { margin-top: -8px; font-size: var(--f-s); line-height: 1.45 }
+.stretto { display: none }
+:is(.perche,.scelte,.altrimenti,.torna-indietro) { max-width: 440px }
 @keyframes arrivo {
   from { opacity: .3 }
 }
 .arrivo .scelte { animation: arrivo .7s ease-in both }
-.vedi { display: none }
-.scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 440px }
+.vedi { position: relative; padding: 0; border: 0; background: none; color: var(--pil); font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-radius: 99px }
 .scelte .btn { padding: 6px 10px }
-.lato .link { font-size: 15px; min-height: 44px; margin: -6px 0; padding-right: 10px }
-.st-garante .lato.dx { gap: 8px }
+.altrimenti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: -4px }
+.altrimenti .btn { min-width: 0; padding: 4px 8px; color: var(--soft); white-space: nowrap }
+@media(hover:hover) {
+  .altrimenti .btn:hover { color: var(--ink) }
+}
+.altrimenti:not(:has(.btn+.btn)) { grid-template-columns: 1fr }
+.st-garante .lato.dx { padding-bottom: 8px }
 .esito {
   position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 20px;
-  padding: 6px 20px 14px;
+  padding: 6px 20px 16px;
 }
-.stretta { padding-bottom: env(safe-area-inset-bottom) }
-.stretta .segni { position: static; margin: auto }
+.stretta .segni { position: static; margin: 10px auto 0 }
+.stretta .lato.sx>.fila { align-self: stretch }
+.stretta .lato.sx>.fila .btn.p { flex: 1 }
 .stretta .posto { display: block; width: min(600px,100%); min-height: 0 }
-.stretta .lato { padding: 10px 16px 12px }
+.stretta .lato { padding: 18px 20px 20px }
 .stretta .lato:empty { display: none }
 .stretta .lato:not(:empty)+.lato { padding-top: 0 }
-.stretta .lato.sx .btn.p+* { margin: 0 }
-.stretta .lato>.btn,.stretta .esito .btn { width: 100% }
-.stretta .testo h2 { font-size: 19px }
-.stretta .scelte { max-width: none }
-.stretta .scelte .btn { padding: 6px 2px; font-size: 16px }
-.stretta.st-garante .fila { justify-content: space-between }
-.stretta .vedi {
-  display: inline-block; min-height: 44px; margin: -11px 0; padding: 0; border: 0; background: none; color: var(--pil);
-  font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
-}
+.stretta .lato:has(+.lato:not(:empty)) { padding-bottom: 12px }
+.firme.stretta .didascalia { margin: 0 }
+.stretta .testo p { font-size: var(--f-m) }
+.stretta .stretto { display: block }
+.stretta .intero { order: 1; margin: 0; text-align: center; text-wrap: balance }
+.stretta .altrimenti { order: 2 }
+.stretta :is(.perche,.scelte,.altrimenti,.torna-indietro) { max-width: none }
 .stretta .esito {
-  flex-direction: column; align-items: stretch; gap: 6px; width: min(600px,100%); margin: auto; padding: 8px 16px 12px;
+  flex-direction: column; align-items: center; gap: 10px; width: min(600px,100%); margin: auto; padding: 8px 20px 18px;
   text-align: center;
 }
 .stretta .esito .fila { justify-content: center }
 .stretta .esito .sig { margin: 2px auto 0 }
-.interna { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 20px; padding: 14px 20px }
-.torna-indietro { display: grid; gap: 7px }
-.torna-indietro input {
-  flex: 1; min-width: 120px; min-height: 44px; border: 1px solid var(--bordo); border-radius: 9px; padding: 0 12px;
-}
-.torna-indietro .chip { padding: 0 12px; font-size: 14.5px }
+.interna { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 18px; padding: 10px 12px 10px 22px }
+.torna-indietro { display: grid; gap: 10px }
+.torna-indietro .fila:first-of-type { flex-wrap: nowrap }
+.torna-indietro .campo { flex: 1; min-width: 0 }
 
 /* ---------- pagine ---------- */
-.pagina { width: min(1120px,100% - 40px); margin: 26px auto 72px }
-.testata { margin-bottom: 18px }
-.testata p { color: var(--soft); max-width: 72ch; margin-top: 4px }
+.pagina { width: min(1040px,100% - 40px); margin: 18px auto 72px }
+.testata { margin-bottom: 14px }
+.testata p { color: var(--soft); max-width: 72ch; margin-top: 3px }
 .testata .btn { margin-top: 12px }
-.carta { background: var(--foglio); border: 1px solid var(--piega); box-shadow: var(--ombra); border-radius: var(--r); padding: 24px 28px; list-style: none }
-.carta+.carta { margin-top: 20px }
-.blocco { margin-top: 20px; padding: 18px 22px 10px; border: 1px solid var(--piega); border-radius: var(--r); background: var(--foglio); box-shadow: var(--ombra) }
-.blocco h1 { font-size: 26px }
-.blocco h2 { font-size: 17px }
+.carta,.blocco,.chiedi,.invito,.lato-clienti { border-radius: var(--r); background: var(--foglio); box-shadow: 0 0 0 1px var(--riga) }
+.carta { padding: 18px 22px; list-style: none }
+.carta+.carta { margin-top: 14px }
+.blocco { margin-top: 14px; padding: 16px 22px 8px }
+.blocco h1,.chiedi h1 { font-size: var(--f-xl) }
 .blocco:first-child { margin-top: 0 }
-.blocco .testata { margin-bottom: 8px }
+.blocco .testata { margin-bottom: 4px }
 .cosa { display: block; min-width: 0 }
 .cosa b,.cosa small,.cosa em { display: block }
-.cosa i { font: 500 14px var(--sans); color: var(--soft) }
-.vuoto { color: var(--soft); padding: 12px 0 }
-.oggi { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 20px; align-items: start }
-.chiedi { background: var(--foglio); border: 1px solid var(--piega); box-shadow: var(--ombra); border-radius: var(--r); padding: 24px 28px 22px }
-.chiedi h1 { font-size: 28px }
-.blocco+:is(.chiedi,.invito) { margin-top: 20px }
-.campo { display: flex; gap: 8px; margin: 14px 0 12px; padding: 4px; border: 1px solid var(--bordo); border-radius: 11px }
-.campo:focus-within { border-color: var(--pil); box-shadow: 0 0 0 3px var(--alone) }
-.campo input {
-  flex: 1; min-width: 0; min-height: 40px; border: 0; background: none; padding: 0 12px; font-size: 16.5px; outline: 0;
-}
-.campo input::placeholder,.trova input::placeholder { color: var(--soft); opacity: 1 }
-.campo .btn { min-height: 40px; border-radius: 8px }
-#lettura { min-height: 68px; color: var(--soft) }
-#lettura p+* { margin-top: 8px }
+.cosa i { font: 500 var(--f-s) var(--sans); color: var(--soft) }
+.vuoto { color: var(--soft); padding: 10px 0 }
+.oggi { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; align-items: start }
+.chiedi { padding: 18px 22px 20px }
+.blocco+:is(.chiedi,.invito) { margin-top: 14px }
+#q { margin: 12px 0; padding: 8px 15px; overflow: hidden }
+#lettura { min-height: 36px; color: var(--soft) }
+#lettura p+* { margin-top: 10px }
 #lettura b { color: var(--ink) }
 #lettura .g { color: var(--gar) }
-#lettura .verde>b:first-child { color: var(--verde) }
-#lettura .giallo>b:first-child { color: var(--giallo) }
-#lettura .rosso>b:first-child { color: var(--rosso) }
+/* I tre colori del metodo sono sempre un’etichetta. */
+.pillola {
+  display: inline-flex; align-items: center; gap: 7px; margin-right: 6px; padding: 2px 12px 2px 10px; border-radius: 99px; font-size: var(--f-s); line-height: 21px; font-weight: 700; white-space: nowrap;
+}
+.pillola::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+#lettura .pillola.verde { background: var(--verde-b); color: var(--verde) }
+#lettura .pillola.giallo { background: var(--giallo-b); color: var(--giallo) }
+#lettura .pillola.rosso { background: var(--rosso-b); color: var(--rosso) }
+.fatti { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 4px 16px }
+.fatti dd { color: var(--ink) }
+#avanti { display: flex; align-items: flex-end; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--piega) }
+#avanti[hidden] { display: none }
+#avanti .btn { min-height: 38px; padding: 6px 20px; font-size: var(--f-m); white-space: nowrap }
 .voci,.occasioni,.lezioni,.brevi,.decisioni,.regole,.casi ul,.effetti,.gente,.lato-clienti ul { list-style: none }
 .voce {
-  display: flex; align-items: center; gap: 15px; padding: 13px 4px; border-top: 1px solid var(--piega); color: inherit;
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--piega); color: inherit;
   text-decoration: none;
 }
 .blocco .voci li:first-child .voce,.blocco li:first-child>.lezione,.blocco .occasione:first-child { border-top: 0 }
-.voce:hover { background: var(--velo) }
-.voce:hover .cosa b { text-decoration: underline }
+.voce .ico { color: var(--soft); transition: translate .3s var(--molla) }
+.voce:hover .ico,.invito:hover .ico { translate: 3px 0 }
+@media(hover:hover) {
+  .voce:hover .cosa b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+}
 .voce .cosa { flex: 1 }
-.fine { font-size: 14px; color: var(--soft); white-space: nowrap }
-.idea { display: block }
+.fine { font-size: var(--f-s); color: var(--soft); white-space: nowrap }
+.idea { flex: 1; display: block }
 .idea[hidden] { display: none }
-.idea span,.attesa span { display: block; color: var(--soft); font-size: 15px }
+.idea span,.attesa span:not(.sr) { display: block; color: var(--soft) }
 .idea b,.attesa b { color: var(--ink) }
-:is(.idea,.attesa) input {
-  display: block; width: 100%; min-height: 46px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--bordo);
-  border-radius: 9px; background: var(--foglio);
-}
-:is(.idea,.attesa) input:focus { border-color: var(--pil); outline: 0; box-shadow: 0 0 0 3px var(--alone) }
-.attesa { display: flex; align-items: flex-end; gap: 8px; padding: 0 4px 18px 63px }
+:is(.idea,.attesa) .campo { margin-top: 6px }
+.attesa .sr+.campo { margin-top: 0 }
+.idea .campo { min-height: 38px; padding: 7px 15px; overflow: hidden }
+.attesa { display: flex; align-items: flex-end; gap: 8px; padding: 0 0 12px 46px }
 .attesa label { flex: 1 }
+.attesa .btn { min-height: 36px }
 .occasione,.decisioni li {
-  display: flex; flex-direction: column; align-items: flex-start; padding: 12px 0 4px; border-top: 1px solid var(--piega);
+  display: flex; flex-direction: column; align-items: flex-start; padding: 10px 0 4px; border-top: 1px solid var(--piega);
 }
-.occasione .link { padding: 0; font-size: 15px }
-.decisioni li { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px }
+.occasione .link { padding: 0 }
+.decisioni li { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 10px }
 .decisioni .fila { flex-wrap: nowrap }
 .st-pronto:not(section) { color: var(--verde) }
-.lezione { display: block; padding: 12px 0; border-top: 1px solid var(--piega); color: inherit; text-decoration: none }
-.lezione q,.brevi q { font: italic 18px/1.35 var(--serif); color: var(--gar) }
-.lezione q { display: block; margin-bottom: 4px; font-size: 16.5px }
-.lezione:hover q { text-decoration: underline; text-decoration-thickness: 1px }
-.lezione small b { color: var(--ink) }
-.brevi li { padding: 8px 0 }
-.brevi q { font-size: 17px }
-.filtri { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 16px }
-.trova {
-  display: flex; align-items: center; gap: 8px; min-width: 280px; padding: 0 12px; border: 1px solid var(--bordo);
-  border-radius: 10px; background: var(--foglio); color: var(--soft);
+.lezione { display: block; padding: 10px 0; border-top: 1px solid var(--piega); color: inherit; text-decoration: none }
+:is(.lezione,.brevi,.regole,.caso) q { font: italic var(--f-doc)/1.38 var(--serif); color: var(--gar); text-wrap: pretty }
+.lezione q { display: block; margin-bottom: 3px }
+@media(hover:hover) {
+  .lezione:hover q { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
 }
-.trova:focus-within { border-color: var(--pil); box-shadow: 0 0 0 3px var(--alone) }
-.trova input { flex: 1; min-width: 0; min-height: 40px; font-size: 15px; border: 0; outline: 0; background: none; color: var(--ink) }
+.lezione small b { color: var(--ink) }
+.brevi li { padding: 5px 0 }
+.filtri { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px }
 .lista { width: 100%; border-collapse: collapse }
 #righe { padding: 8px 22px }
 .lista th,.lista td {
-  text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--piega); font-weight: 500; vertical-align: middle;
+  text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--piega); font-weight: 500; font-size: var(--f-m); vertical-align: middle;
 }
 .lista tbody tr:last-child>* { border: 0 }
-.lista thead th { font-size: 13.5px; color: var(--soft); font-weight: 600 }
-.lista td:first-child { width: 56px }
+.lista thead th { font-size: var(--f-s); color: var(--soft); font-weight: 600 }
+.lista td:first-child { width: 48px }
 .lista tbody tr { cursor: pointer }
-.lista tbody tr:hover { background: var(--velo) }
 .lista a { color: inherit; font-weight: 700; text-decoration: none }
-.lista tr:hover a { text-decoration: underline }
+@media(hover:hover) {
+  .lista tr:hover a { text-decoration: underline; text-decoration-thickness: 1px }
+}
 .lista small { display: block }
 .lista b.st-bozza,.lista b.st-garante { color: var(--giallo) }
 .lista b.st-interno { color: var(--soft) }
-.due-colonne { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 20px; align-items: start }
-.lato-clienti a { display: block; padding: 12px 14px; border-top: 1px solid var(--piega); color: inherit; text-decoration: none }
-.lato-clienti { border: 1px solid var(--piega); border-radius: var(--r); background: var(--foglio); overflow: hidden }
-.lato-clienti li:first-child a { border-top: 0 }
+.due-colonne { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 14px; align-items: start }
+.lato-clienti { padding: 6px }
+.lato-clienti a { display: block; padding: 9px 16px; border-radius: 16px; color: inherit; text-decoration: none }
 .lato-clienti b,.lato-clienti small { display: block }
-.lato-clienti a:hover { background: var(--velo) }
-.lato-clienti a[aria-current] { background: var(--pil-b); box-shadow: inset 3px 0 var(--pil) }
-.cliente-scheda h2 { font-size: 28px }
-.cliente-scheda>p { color: var(--soft); margin: 4px 0 14px; max-width: 62ch }
-.cliente-scheda h3 { margin: 26px 0 4px }
-.cliente-scheda .occasione { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: 12px }
+@media(hover:hover) {
+  .lato-clienti a:hover { background: var(--solco) }
+}
+.lato-clienti a[aria-current] { background: var(--solco-2) }
+/* Su un fondo già velato il testo secondario è un passo più netto. */
+:is(.lato-clienti a[aria-current],.esito-cerca,dialog.persone>button) small { color: var(--soft-2) }
+.cliente-scheda h2 { font-size: var(--f-xl) }
+.cliente-scheda>p { color: var(--soft); margin: 3px 0 12px; max-width: 62ch }
+.cliente-scheda h3 { margin: 20px 0 2px }
+.cliente-scheda .occasione { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 0 }
+.cliente-scheda>.piega { margin-top: 12px }
 .invito {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 20px; margin-bottom: 20px;
-  border: 1px solid var(--piega); border-radius: var(--r); background: var(--foglio); box-shadow: var(--ombra); color: inherit; text-decoration: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 22px; margin-bottom: 14px; color: inherit; text-decoration: none;
 }
 .invito b,.invito small { display: block }
+.invito .ico { color: var(--soft); transition: translate .3s var(--molla) }
 .margine dt small { font-weight: 500; color: var(--soft) }
-.invito:hover { background: var(--velo) }
-:is(.regole,.caso) q { display: block; font: italic 19px/1.35 var(--serif); color: var(--gar); text-wrap: pretty }
+:is(.regole,.caso) q { display: block }
 .regole li:first-child .piega { border-top: 0 }
-.regola summary { padding: 10px 0 }
+.regola summary { padding: 9px 0 }
 .regola summary small { display: block; margin-top: 2px; font-weight: 500 }
 .voci-aperte { padding-top: 6px; padding-bottom: 6px }
 .voci-aperte>.piega:first-child { border-top: 0 }
-.voci-aperte>.piega>summary { min-height: 56px; font: 700 17px/1.25 var(--serif) }
+.voci-aperte>.piega>summary { min-height: 46px; font: 700 var(--f-l)/1.25 var(--serif) }
 .voci-aperte p { color: var(--soft); max-width: 70ch }
 .regole p { margin: 3px 0 5px }
 .regole small b { color: var(--ink) }
 .regole small a { color: inherit }
-.quaderno { padding-top: 4px; padding-bottom: 4px }
+.quaderno { padding-top: 6px; padding-bottom: 6px }
 .quaderno>section {
-  display: grid; grid-template-columns: 212px minmax(0,1fr); gap: 10px 36px; padding: 26px 0; border-top: 1px solid var(--piega);
+  display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 6px 28px; padding: 14px 0; border-top: 1px solid var(--piega);
 }
 .quaderno>section:first-child { border: 0 }
-.quaderno>section>h2 { font-size: 18px }
-.caso { padding: 20px 0 24px; border-top: 1px solid var(--piega) }
-.casi li:first-child.caso { border: 0; padding-top: 12px }
-.caso p { color: var(--soft); margin: 6px 0 14px }
+.quaderno>section>h2 { padding-top: 8px }
+.caso { padding: 18px 0; border-top: 1px solid var(--piega) }
+.casi li:first-child.caso { border: 0; padding-top: 10px }
+.casi li:last-child.caso { padding-bottom: 4px }
+.caso p { color: var(--soft); margin: 3px 0 12px }
 .caso p b { color: var(--ink) }
 .ambito { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-weight: 600 }
 @keyframes vale {
   from { background: var(--gar-b) }
 }
-.vale q { font-size: 23px }
+.vale q { font-size: var(--f-xl) }
 .vale .ora { margin-bottom: 4px }
 .vale .ora .g { color: var(--gar) }
 .vale .ora .st-pronto { color: var(--verde) }
@@ -570,24 +706,34 @@ main:has(:is(.viva [data-v=tieni]:hover,.scelte [data-v=tieni]:focus-visible)) .
 .conferme { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--soft) }
 .conferme b { color: inherit }
 .conferme .firmata { color: var(--gar) }
-.conferme .chip[aria-pressed=true] { background: var(--gar); border-color: var(--gar); color: #fff }
+.conferme .chip { color: var(--ink) }
+.conferme .chip[aria-pressed=true] { background: var(--tasto-g); color: #fff }
 .conferme .link { margin-left: auto }
-.effetti {
-  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin: 16px 0 18px; font-size: 14.5px;
-  line-height: 1.35; color: var(--soft);
-}
-.effetti b { display: block; color: var(--ink); font-size: 16px }
-.effetti li { padding-top: 9px; border-top: 3px solid var(--piega) }
-.effetti .applica { border-color: var(--gar); color: var(--gar) }
-.effetti .proponi,.effetti .ricorda { border-top-style: dashed; border-color: var(--gar) }
-.indicatori { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-bottom: 20px; list-style: none }
-.indicatori>.carta { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; gap: 16px 20px; align-items: start; margin: 0 }
+/* Che cosa cambia per ogni cliente, in una riga di etichette. */
+.effetti { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; font-size: var(--f-s); line-height: 23px; color: var(--soft) }
+.effetti li { padding: 0 11px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--piega) }
+.effetti b { color: var(--ink) }
+.effetti .applica { background: var(--gar-b); color: var(--gar); box-shadow: none }
+.effetti .applica b { color: inherit }
+.indicatori { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-bottom: 14px; list-style: none }
+.indicatori>.carta { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; gap: 14px 16px; align-items: start }
+.indicatori>.carta+.carta { margin: 0 }
 .indicatori .grafico { grid-column: 1/-1; align-self: end }
-.indicatori p { color: var(--soft); font-size: 14.5px; line-height: 1.45 }
-.indicatori strong { font: 700 30px/1 var(--serif); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
-.segnini { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px }
+.indicatori p { color: var(--soft); font-size: var(--f-s); line-height: 1.45 }
+.indicatori .meta { display: block; margin-top: 2px }
+.ritorni { margin: 0 22px 14px; color: var(--soft) }
+.ritorni b { color: var(--ink) }
+.dubbi:focus { outline: 0 }
+.dubbi .domanda { color: var(--ink); font-weight: 600; margin: 0 0 3px }
+.dubbi .caso { padding: 12px 0 }
+.dubbi .caso p { margin-bottom: 0 }
+.dubbi .attesa { padding: 6px 0 0 }
+.dubbi .caso .btn { width: auto }
+.dubbi>.attesa { padding: 14px 0 4px; border-top: 1px solid var(--piega) }
+.indicatori strong { font: 700 var(--f-2xl)/1 var(--serif); letter-spacing: -.02em; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+.segnini { display: flex; flex-wrap: wrap; gap: 4px 3px; margin-bottom: 9px }
 .segnini i {
-  width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--pil); background: var(--gar);
+  width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--pil); background: var(--gar);
   box-shadow: inset 0 0 0 1.5px var(--foglio);
 }
 .segnini .senza { background: var(--foglio); box-shadow: none }
@@ -595,62 +741,63 @@ main:has(:is(.viva [data-v=tieni]:hover,.scelte [data-v=tieni]:focus-visible)) .
 .segnini .errore { border-color: var(--rosso); background: var(--foglio); box-shadow: none }
 .grafico p span { white-space: nowrap; margin-right: 12px }
 .grafico p span::before {
-  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
+  content: ""; display: inline-block; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px;
   border: 3px solid var(--pil); background: var(--gar);
 }
 .grafico p .senza::before { background: var(--foglio) }
-.grafico p .corso::before { border: 1.5px dashed var(--bordo); background: none }
+.grafico p .corso::before { border: 2px dashed var(--bordo); background: none }
 .grafico p .errore::before { border-color: var(--rosso); background: var(--foglio) }
-.barra { display: flex; gap: 2px; height: 20px; margin-bottom: 9px }
-.barra .netto { background: var(--pil) }
-.barra .costo { background: repeating-linear-gradient(135deg,var(--gar) 0 2px,var(--foglio) 2px 6px); box-shadow: inset 0 0 0 1.5px var(--gar) }
+.barra { display: flex; gap: 2px; height: 14px; margin-bottom: 9px }
+.barra .netto { background: var(--pil); border-radius: 7px 0 0 7px }
+.barra .costo { border-radius: 0 7px 7px 0; background: repeating-linear-gradient(135deg,var(--gar) 0 2px,var(--foglio) 2px 6px); box-shadow: inset 0 0 0 1.5px var(--gar) }
 .scale {
-  display: grid; grid-template-columns: 150px 1fr 34px; gap: 7px 14px; align-items: center; font-size: 14.5px; margin-bottom: 9px;
+  display: grid; grid-template-columns: 130px 1fr 30px; gap: 5px 12px; align-items: center; font-size: var(--f-s); margin-bottom: 9px;
 }
-.scale dd:nth-of-type(odd) { position: relative; height: 2px; background: var(--bordo) }
+.scale dd:nth-of-type(odd) { position: relative; height: 2px; border-radius: 1px; background: var(--bordo) }
 .scale i {
-  position: absolute; top: -6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--pil);
+  position: absolute; top: -5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--pil);
 }
 .scale dd:nth-of-type(even) { font-weight: 700; font-variant-numeric: tabular-nums }
-.uso>h2 { margin-bottom: 14px }
+.uso>h2 { margin-bottom: 8px }
 .mappa { display: grid; gap: 4px }
 .mappa>div {
-  display: grid; grid-template-columns: 190px repeat(4,minmax(0,1fr)); gap: 4px 18px; padding: 11px 0;
+  display: grid; grid-template-columns: 190px repeat(4,minmax(0,1fr)); gap: 4px 16px; padding: 9px 0;
   border-top: 1px solid var(--piega); align-items: start;
 }
-.mappa>div:first-child { border: 0; padding: 0 0 4px; font-size: 14.5px; color: var(--soft) }
-.mappa span[role=cell] { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 15px }
+.mappa>div:first-child { border: 0; padding: 0 0 3px; font-size: var(--f-s); color: var(--soft) }
+.mappa span[role=cell] { display: flex; align-items: center; gap: 4px 8px; font-size: var(--f-s); line-height: 1.3 }
+.quota { flex: none }
 .mappa small { display: none }
-.mappa em { display: block; font: 500 14px/1.35 var(--sans); color: var(--soft) }
+.mappa em { display: block; font: 500 var(--f-s)/1.35 var(--sans); color: var(--soft) }
 .quota {
-  width: 26px; height: 26px; padding: 2px; border: 2px solid var(--pil); border-radius: 50%;
+  width: 20px; height: 20px; padding: 2px; border: 2px solid var(--pil); border-radius: 50%;
   background: conic-gradient(var(--pil) var(--n),var(--foglio) 0) content-box;
 }
 .quaderno p { color: var(--soft); max-width: 70ch }
-.voci-aperte .btn { margin-top: 12px }
-.gente { margin-top: 12px }
+.voci-aperte .btn { margin-top: 10px }
+.gente { margin-top: 10px }
 .gente li {
-  display: grid; grid-template-columns: 150px minmax(0,1fr) auto; gap: 6px 24px; align-items: center; padding: 11px 0;
+  display: grid; grid-template-columns: 150px minmax(0,1fr) auto; gap: 3px 20px; align-items: center; padding: 8px 0;
   border-top: 1px solid var(--piega);
 }
-.stato { font-weight: 600; font-size: 15px; color: var(--soft) }
+.stato { font-weight: 600; font-size: var(--f-s); color: var(--soft) }
 .interruttore {
-  display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 600; font-size: 15px; cursor: pointer;
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 32px; font-weight: 600; font-size: var(--f-s); cursor: pointer;
 }
 .interruttore input { position: absolute; opacity: 0 }
 .interruttore i {
-  width: 42px; height: 24px; border-radius: 12px; background: var(--bordo); position: relative; transition: background .15s;
+  width: 44px; height: 24px; border-radius: 12px; background: var(--bordo); position: relative; transition: background .2s;
 }
 .interruttore i::after {
-  content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--foglio);
-  transition: transform .15s;
+  content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 18px; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px #0003;
+  transition: translate .35s var(--molla);
 }
-.interruttore :checked+i { background: var(--verde) }
-.interruttore :checked+i::after { transform: translateX(18px) }
+.interruttore :checked+i { background: var(--acceso) }
+.interruttore :checked+i::after { translate: 14px 0 }
 .interruttore :focus-visible+i { outline: 3px solid var(--pil); outline-offset: 2px }
-.semaforo { display: grid; grid-template-columns: 70px minmax(0,1fr); gap: 9px 16px }
+.semaforo { display: grid; grid-template-columns: 62px minmax(0,1fr); gap: 6px 14px }
 .semaforo dt { font-weight: 700 }
-p+.semaforo { margin-top: 10px }
+p+.semaforo,.semaforo+p { margin-top: 10px }
 .semaforo .verde { color: var(--verde) }
 .semaforo .giallo { color: var(--giallo) }
 .semaforo .rosso { color: var(--rosso) }
@@ -658,252 +805,376 @@ p+.semaforo { margin-top: 10px }
 
 /* ---------- la pagina per il cliente: niente menu, è già fuori dallo strumento ---------- */
 .pag-cliente #testa { display: none }
-.pag-cliente #demo { top: 0 }
+.pag-cliente #demo { top: 10px; margin-top: 10px }
 .azioni {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; width: min(794px,100% - 32px); margin: 14px auto 12px;
 }
 .cliente {
-  width: min(794px,100% - 32px); margin: 0 auto 72px; padding: 52px 64px 34px; background: var(--foglio);
-  box-shadow: var(--ombra); font: 16px/1.5 var(--serif);
+  width: min(794px,100% - 32px); margin: 0 auto 72px; padding: 56px 64px 36px; border-radius: 14px; background: var(--foglio);
+  box-shadow: 0 0 0 1px var(--riga); font: var(--f-doc)/1.52 var(--serif);
 }
 article.cliente header p:first-child {
-  display: flex; justify-content: space-between; font: 600 14px var(--sans); color: var(--soft);
+  display: flex; justify-content: space-between; font: 600 var(--f-s) var(--sans); color: var(--soft);
 }
 article.cliente h1 { margin-top: 12px }
-article.cliente h2 { font-size: 18px; padding-top: 16px }
+article.cliente h2 { padding-top: 18px }
 article.cliente>p { padding: 5px 0 }
 article.cliente>ol,article.cliente>ul { padding: 2px 0 2px 22px }
 article.cliente li { padding: 2px 0 }
-article.cliente table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.35; margin-top: 6px }
+article.cliente table { width: 100%; border-collapse: collapse; font-size: var(--f-m); line-height: 1.35; margin-top: 6px }
 article.cliente th,article.cliente td {
-  text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--piega); vertical-align: top;
+  text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--piega); vertical-align: top;
 }
-article.cliente thead th { font: 600 13px var(--sans); color: var(--soft) }
-.origine { margin-top: 22px; padding-top: 4px; border-top: 1.5px solid var(--ink); font: 14.5px/1.45 var(--sans) }
-.origine h2 { padding-top: 12px!important }
-.tre { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 22px; margin: 7px 0 10px }
-.origine ol.fonti { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 13.5px; color: var(--soft); padding: 0 }
+article.cliente thead th { font: 600 var(--f-s) var(--sans); color: var(--soft) }
+.origine { margin-top: 26px; padding-top: 4px; border-top: 1.5px solid var(--ink); font: var(--f-s)/1.5 var(--sans) }
+.origine h2 { padding-top: 14px!important }
+.tre { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 22px; margin: 8px 0 12px }
+.origine ol.fonti { display: flex; flex-wrap: wrap; gap: 0 20px; color: var(--soft); padding: 0 }
 .origine ol.fonti li { padding: 1px 0 1px 15px }
-article.cliente footer { margin-top: 10px }
+article.cliente footer { margin-top: 12px }
 article.cliente footer .segni { width: 100%; height: auto }
-.coppia { display: flex; justify-content: space-between; gap: 20px; font: 14px/1.4 var(--sans) }
+.coppia { display: flex; justify-content: space-between; gap: 20px; font: var(--f-s)/1.4 var(--sans) }
 .coppia p+p { text-align: right }
-.esempio { margin-top: 14px; font: 13px/1.4 var(--sans); color: var(--soft); text-align: center }
+.esempio { margin-top: 16px; font: var(--f-s)/1.4 var(--sans); color: var(--soft); text-align: center; text-wrap: balance }
 
-/* ---------- finestre e avvisi ---------- */
+/* ---------- finestre e avvisi: nascono da dove si è premuto ---------- */
 dialog {
-  border: 1px solid var(--piega); padding: 0; color: inherit; background: var(--foglio); border-radius: 14px; box-shadow: var(--alta);
-  width: min(620px,100% - 32px);
+  --sfoca: blur(28px) saturate(1.8); --sospeso: 0 2px 8px var(--om-1),0 30px 70px -20px var(--om-2);
+  border: 0; padding: 0; color: inherit; background: var(--vetro-3); border-radius: 28px; width: min(620px,100% - 32px);
+  opacity: 0; scale: .94; transition: opacity .18s,scale .38s var(--molla),display .18s allow-discrete,overlay .18s allow-discrete;
 }
-dialog::backdrop { background: #0a0f1c59 }
-dialog.cerca { margin-top: 11vh; padding: 12px }
-dialog .trova { border: 0; border-bottom: 1.5px solid var(--piega); border-radius: 0; box-shadow: none!important }
-dialog .trova input { min-height: 46px; font-size: 16.5px }
-#trovati { max-height: 54vh; overflow: auto; padding: 4px 2px }
-#trovati h3 { padding: 14px 10px 4px; color: var(--soft); font-size: 14px }
+dialog[open] { opacity: 1; scale: 1 }
+dialog::backdrop { background: var(--buio); opacity: 0; transition: opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete }
+dialog[open]::backdrop { opacity: 1 }
+/* Sul telefono si abbassa la luce della pagina invece di coprirla: così il buio arriva anche sotto l’ora e sotto la barra del browser. */
+@media screen and (pointer:coarse) {
+  body { transition: background-color .2s }
+  #main,#testa>div { transition: filter .2s }
+  body:has(dialog[open]) { background: var(--tavolo-buio) }
+  body:has(dialog[open]) :is(#testa>div,#main,#basso,.giro) { filter: brightness(var(--penombra)) }
+  body:has(dialog[open]) #testa::before { display: none }
+  dialog::backdrop { display: none!important }
+}
+@starting-style {
+  dialog[open] { opacity: 0; scale: .94 }
+  dialog[open]::backdrop { opacity: 0 }
+}
+dialog.cerca { margin-top: 11vh; padding: 10px; transform-origin: 50% 0 }
+dialog .trova { min-height: 44px; padding: 0 14px; border: 0; background: none; box-shadow: none!important }
+dialog .trova input { font-size: var(--f-l) }
+#trovati { max-height: 54vh; overflow: auto; padding: 0 0 2px; border-top: 1px solid var(--piega) }
+#trovati h3 { padding: 14px 14px 5px; color: var(--soft) }
 .esito-cerca {
-  display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none; color: inherit;
+  display: block; width: 100%; padding: 7px 14px; border: 0; border-radius: var(--r-m); background: none; color: inherit;
   text-align: left; text-decoration: none;
 }
 .esito-cerca b,.esito-cerca small { display: block }
-.esito-cerca:hover,.esito-cerca:focus-visible { background: var(--pil-b); outline-offset: -3px }
-dialog.persone { padding: 14px 8px 8px; width: min(330px,100% - 24px); margin: 62px max(20px,calc((100vw - 1240px)/2)) auto auto }
-dialog.persone h2 { padding: 0 12px 6px; font: 600 14px var(--sans); color: var(--soft) }
-dialog.persone button {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 5px 12px; border: 0;
-  border-radius: 9px; background: none; text-align: left;
+.esito-cerca:is(:hover,:focus-visible) { background: var(--solco-2); outline-offset: -3px; border-radius: var(--r-m) }
+dialog.persone { padding: 14px 8px 8px; border-radius: 26px; width: min(300px,100% - 24px); margin: 50px max(20px,calc((100vw - 1240px)/2)) auto auto; transform-origin: 85% 0 }
+dialog.persone h2 { padding: 0 12px 6px; font: 600 var(--f-s) var(--sans); color: var(--soft) }
+dialog.persone>button {
+  display: flex; align-items: center; gap: 11px; width: 100%; min-height: 46px; padding: 4px 12px 4px 9px; border: 0;
+  border-radius: var(--r-m); background: none; text-align: left;
 }
-dialog.persone button:hover { background: var(--velo) }
+@media(hover:hover) {
+  dialog.persone>button:hover { background: var(--solco) }
+}
+dialog.persone>button[aria-current] { background: var(--solco-2) }
 dialog.persone .num { margin-left: auto }
-dialog.persone .fila { padding: 4px 8px 0; margin-top: 6px; border-top: 1px solid var(--piega) }
-dialog.persone .fila .link { width: auto; min-height: 44px; font-size: 14.5px }
-dialog.persone button[aria-current] { background: var(--pil-b) }
+dialog.persone .tondo { width: 32px; height: 32px }
 dialog.persone b,dialog.persone small { display: block }
-dialog.per-ai { padding: 24px 26px 20px }
-dialog.per-ai p { color: var(--soft); margin: 4px 0 12px }
+.aspetto { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 10px 4px 2px 12px; border-top: 1px solid var(--piega); font-size: var(--f-s); font-weight: 600 }
+.aspetto .gruppo button { padding: 0 11px }
+dialog.persone .fila { padding: 2px 12px 0 }
+dialog.per-ai { padding: 26px 28px 22px }
+dialog.per-ai p { color: var(--soft); margin: 4px 0 14px }
 dialog.per-ai pre {
-  margin: 0 0 14px; max-height: 50vh; overflow: auto; padding: 16px 18px; border-radius: 8px; background: var(--tavolo);
-  font: 15px/1.55 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere;
+  margin: 0 0 16px; max-height: 50vh; overflow: auto; padding: 16px 18px; border-radius: var(--r-m); background: var(--solco);
+  font: var(--f-m)/1.55 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere;
 }
 #avviso {
-  position: fixed; z-index: 6; left: 50%; top: 118px; display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 24px);
-  min-height: 44px; padding: 4px 6px 4px 18px; border-radius: 11px; background: var(--ink); color: var(--su-ink); font-weight: 600;
-  width: max-content; transform: translate(-50%,-16px); opacity: 0; visibility: hidden;
-  transition: opacity .2s,transform .2s,visibility .2s;
+  position: fixed; z-index: 6; left: 50%; top: 100px; display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 24px);
+  min-height: 40px; padding: 2px 6px 2px 18px; border-radius: 99px; font-size: var(--f-s); font-weight: 600; color: var(--su-ink); background: var(--contro); box-shadow: var(--lucido),var(--sospeso);
+  width: max-content; translate: -50% -14px; scale: .92; opacity: 0; visibility: hidden;
+  transition: opacity .2s,translate .4s var(--molla),scale .4s var(--molla),visibility .2s;
 }
-#avviso.su { opacity: 1; transform: translate(-50%,0); visibility: visible }
-#avviso span { padding: 8px 12px 8px 0 }
-#avviso button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: none; text-decoration: underline; font-weight: 700 }
-#avviso :focus-visible { outline-color: currentColor }
+#avviso.su { opacity: 1; translate: -50% 0; scale: 1; visibility: visible }
+#avviso span { padding: 6px 12px 6px 0 }
+#avviso button { min-height: 30px; padding: 0 13px; border: 0; border-radius: 99px; background: var(--contro-2); font-weight: 600 }
+
+/* ---------- il passaggio da una pagina all’altra ----------
+   La pagina sfuma. Ciò che resta, la voce scelta nel menu o in una riga di scelte, scivola al suo posto. */
+:root[data-passo=dentro] { view-transition-name: none }
+.filtri .gruppo button[aria-pressed=true] { view-transition-name: filtro }
+.aspetto .gruppo button[aria-pressed=true] { view-transition-name: aspetto }
+::view-transition { pointer-events: none }
+::view-transition-group(*) { animation-duration: .36s; animation-timing-function: var(--molla) }
+::view-transition-old(menu),::view-transition-new(menu) { height: 100% }
+::view-transition-old(filtro),::view-transition-new(filtro),::view-transition-old(aspetto),::view-transition-new(aspetto) { height: 100%; object-fit: none; overflow: clip }
+::view-transition-old(root) { animation-duration: .1s }
+::view-transition-new(root) { animation-duration: .26s }
+
+/* Finestra bassa, come un portatile: la testata scorre via con il foglio e la riga delle firme si abbassa. */
+@media screen and (max-height:860px) and (min-width:761px) {
+  .pag-documento #testa { position: relative }
+  .pag-documento #demo { top: 8px }
+}
+@media screen and (max-height:760px) {
+  .larga .posto { min-height: 124px }
+  .larga .didascalia { margin-top: 86px }
+}
 
 /* ---------- schermi più stretti ---------- */
 @media screen and (max-width:1119px) {
-  .tavola { display: flex; flex-direction: column; width: min(720px,100% - 32px); background: var(--foglio); padding-bottom: 20px }
+  .tavola { display: flex; flex-direction: column; width: min(720px,100% - 32px); padding-bottom: 20px }
+  .tavola::before { inset: 0 0 -40px }
   .foglio { padding-left: 40px; padding-right: 40px }
   .margine { padding-left: 40px!important; padding-right: 40px!important }
-  .margine.g:not(.capo+.margine) { background: none }
   .nota.dubbio::before,.glossa::before { display: none }
   .margine.g { height: auto }
-  .margine.basso { display: block; padding-bottom: 0 }
-  .capo+.margine.g { padding-top: 12px; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--piega) }
+  .margine.basso { display: block; align-self: stretch; padding-bottom: 0 }
+  .capo+.margine.g { padding-top: 10px; padding-bottom: 6px }
   .margine.p { display: contents }
-  .nota,.glossa { background: var(--velo) }
+  .nota:not(.dubbio) { background: var(--velo) }
   .uso,.resto { padding: 10px 40px 0 }
-  .uso { margin-top: 22px; border-top: 1px solid var(--piega) }
+  .uso { margin-top: 18px; border-top: 1px solid var(--piega) }
   .tocca-pilota .capo { order: -2 }
-  .tocca-pilota .uso { order: -1; margin: 0 0 6px; padding-top: 12px; padding-bottom: 16px; border: 0; border-bottom: 1px solid var(--piega) }
-  .tocca-pilota .capo+.margine.g { order: 1; margin-top: 22px; border: 0; border-top: 1px solid var(--piega) }
+  .tocca-pilota .uso { order: -1; margin: 0 0 6px; padding-top: 10px; padding-bottom: 12px; border: 0; border-bottom: 1px solid var(--piega) }
+  .tocca-pilota .capo+.margine.g { order: 1; margin-top: 16px }
   .tocca-pilota .resto { order: 2 }
   .margine.p .torna { display: none }
   .solo-stretto { display: block }
   .solo-largo { display: none }
   .piede { padding-bottom: 10px }
   .piede .fonti { padding-top: 4px }
-  .nota,.glossa { margin: 8px 0 12px }
+  .nota,.glossa { margin: 8px 0 10px }
   .matita { right: -16px; width: 26px }
 }
 @media screen and (max-width:1000px) {
   .quaderno>section { grid-template-columns: minmax(0,1fr) }
-  .oggi { grid-template-columns: minmax(0,1fr); gap: 36px }
-  .logo { margin-right: 8px }
+  .oggi { grid-template-columns: minmax(0,1fr) }
   .logo span { display: none }
 }
+
+/* ---------- telefono: davanti al documento non resta fermo niente ----------
+   La testata scorre via e le firme stanno in fondo al foglio, come sulla carta.
+   In basso galleggia una capsula sola: il menu oppure, durante la demo, la guida. Quando si arriva alle firme si toglie anche quella. */
+@media screen and (max-width:760px),screen and (max-height:480px) and (max-width:1119px) {
+  #testa { position: relative }
+  #testa::before { display: none }
+  #demo { position: static }
+  #demo { padding: 0 12px }
+  .giro { flex-wrap: wrap; border-radius: 24px; padding: 9px 9px 9px 18px }
+  .giro p { flex: 1 1 calc(100% - 60px); order: -2 }
+  .giro .muto { order: -1 }
+  .giro.corrente {
+    position: fixed; inset: auto 10px calc(10px + env(safe-area-inset-bottom)); z-index: 4; flex-wrap: nowrap; min-height: 52px; padding: 6px 8px 6px 20px; border-radius: 27px;
+    line-height: 1.3; transition: translate .4s var(--molla),opacity .2s,visibility .2s,filter .2s;
+  }
+  .giro.corrente:has(.anello) { padding-left: 10px }
+  .giro.corrente p { font-size: 13.5px; text-wrap: balance }
+  .giro.corrente p { flex: 1; order: 0 }
+  .giro.corrente :is(p b,.lungo) { display: block }
+  .giro.corrente .muto { order: 0 }
+  .giro.corrente .come { display: none }
+  .giro.corrente .anello { width: 32px; height: 32px; font-size: var(--f-s) }
+  .alla-firma .giro.corrente { translate: 0 130%; opacity: 0; visibility: hidden }
+  .con-barra { padding-bottom: calc(74px + env(safe-area-inset-bottom)) }
+  .con-barra #basso { display: none!important }
+  .tavola>.capo { order: -3 }
+  .tavola>.margine.p>.uso { order: -2; margin: 0; padding-top: 0; padding-bottom: 0; border: 0 }
+  .tavola>.margine.p>.uso>summary { min-height: 44px; border-top: 1px solid var(--piega); border-bottom: 1px solid var(--piega) }
+  .tavola>.margine.p>.uso>div { padding-top: 4px; border-bottom: 1px solid var(--piega) }
+  .tavola>.capo+.margine.g { order: -1; margin: 0 }
+  .tavola.tocca-pilota>.capo+.margine.g { order: 1 }
+  .tavola>.firme { order: 2; margin: 24px 12px 0; border-radius: 26px; background: var(--velo); box-shadow: 0 0 0 1px var(--riga); scroll-margin-bottom: 14px }
+  .tavola>.margine.p>.resto { order: 3; margin-top: 14px }
+  #avviso { top: calc(54px + env(safe-area-inset-top)) }
+}
 @media screen and (max-width:760px) {
-  .extra,.st-bozza .lato.sx:has(.btn.p)+.dx { display: none }
-  .chip { padding: 0 12px; font-size: 15px }
-  body:not(.pag-documento,.pag-inizio) { padding-bottom: calc(66px + env(safe-area-inset-bottom)) }
-  h1 { font-size: 28px }
-  #testa>div { width: calc(100% - 28px); min-height: 54px }
-  .logo { margin-right: auto }
+  .extra { display: none }
+  body:not(.pag-documento,.pag-inizio,.pag-cliente,.con-barra) { padding-bottom: calc(76px + env(safe-area-inset-bottom)) }
+  #testa>div { display: flex; justify-content: space-between; width: calc(100% - 24px); height: 52px }
+  .logo { padding-left: 4px }
   .logo span { display: inline }
-  #demo { top: 55px }
-  .giro { width: calc(100% - 28px); padding: 7px 0; gap: 6px 10px; flex-wrap: wrap; font-size: 14.5px; line-height: 1.35 }
-  .tappe { order: -1; width: 100% }
-  .tappe li,.tappe .ora { flex: 1; width: auto; height: 3px }
-  .passo { display: none }
-  .invita .lungo,.invita .tappe { display: none }
-  .giro .muto { margin-right: -10px }
-  .chi-stretto { padding: 3px 4px }
-  .chi-stretto small { display: none }
+  .chi-stretto small,.pag-inizio #testa :is(.muto,.chi-stretto) { display: none }
   #testa nav { display: none }
   .indietro {
-    display: flex; align-items: center; gap: 4px; min-height: 44px; color: var(--ink); font-weight: 650; text-decoration: none;
+    position: relative; display: flex; align-items: center; gap: 3px; min-height: 36px; padding: 0 16px 0 10px; border-radius: 99px; color: var(--ink); font-size: var(--f-s); font-weight: 600; text-decoration: none;
   }
-  .indietro { margin-right: auto }
   .indietro+.logo { display: none }
   #basso {
-    position: fixed; inset: auto 0 0; z-index: 4; display: grid; grid-template-columns: repeat(5,1fr); background: var(--foglio);
-    box-shadow: 0 -1px var(--piega); padding-bottom: env(safe-area-inset-bottom);
+    position: fixed; inset: auto 12px calc(10px + env(safe-area-inset-bottom)); z-index: 4; display: grid; grid-template-columns: repeat(5,1fr); max-width: 460px; margin: auto; padding: 4px; border-radius: 99px;
+    transition: scale .45s var(--molla),translate .45s var(--molla),filter .2s;
   }
   #basso a {
-    display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 62px; color: var(--soft);
-    font-size: 12.5px; font-weight: 600; text-decoration: none;
+    position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 48px; border-radius: 99px; color: var(--soft);
+    font-size: 11px; line-height: 1.25; font-weight: 600; text-decoration: none;
   }
   #basso a[aria-current] { color: var(--ink) }
-  #basso a[aria-current] .ico { stroke-width: 2.4 }
-  :is(.pag-documento,.pag-inizio) #basso { display: none }
-  .pagina { width: calc(100% - 32px); margin-top: 12px }
-  .carta { padding: 18px 16px }
-  .blocco { padding: 16px 16px 8px }
-  .indicatori { grid-template-columns: minmax(0,1fr); gap: 14px }
-  .inizio { justify-content: flex-start; padding: 12px 20px 16px; gap: 8px }
-  .inizio h1 { font-size: min(36px,8.9vw) }
-  .inizio .guida { font-size: min(18px,4.5vw) }
-  .inizio .penna { stroke-width: 2.2 }
-  .ruoli { grid-template-columns: 1fr 1fr; gap: 16px 22px; margin-top: -4px }
-  .ruoli p { font-size: 15.5px; line-height: 1.4 }
-  .ruoli p b { font-size: 19px }
-  .avvio { grid-column: 1/-1; order: 1; padding: 0 }
-  .avvio .btn { width: 100% }
-  .attesa { padding-left: 4px }
-  .chiedi { padding: 18px 16px }
-  .campo input { font-size: 16px; padding: 0 8px }
+  #basso a[aria-current] .ico { stroke-width: 2.3 }
+  /* Mentre si legge verso il basso il menu si fa piccolo; appena si torna su, si riapre. */
+  .leggo #basso { scale: .8; translate: 0 10px }
+  :is(.pag-documento,.pag-inizio,.pag-cliente) #basso { display: none }
+  .pagina { width: calc(100% - 24px); margin: 6px auto 24px }
+  .testata { margin-bottom: 12px; padding: 0 6px }
+  .blocco .testata,.carta .testata { padding: 0 }
+  .carta,.chiedi { padding: 16px 18px }
+  .blocco { padding: 14px 18px 6px }
+  .invito { padding: 12px 18px }
+  .indicatori { grid-template-columns: minmax(0,1fr); gap: 12px; margin-bottom: 12px }
+  .oggi,.due-colonne { gap: 12px }
+  .carta+.carta,.blocco { margin-top: 12px }
+
+  /* copertina */
+  .inizio { padding: 4px 22px 24px; gap: 10px }
+  .inizio .penna { stroke-width: 2.3 }
+  .ruoli { grid-template-columns: 1fr 1fr; gap: 24px 22px; margin-top: 2px }
+  .ruoli p { font-size: var(--f-s); line-height: 1.42 }
+  .avvio { grid-column: 1/-1; order: 1; padding: 0; gap: 6px }
+  .avvio .btn { min-width: 250px; min-height: 48px }
+  .nota-demo { margin-top: 4px }
+
+  /* la richiesta */
+  .attesa { padding-left: 0 }
+  #avanti { flex-direction: column; align-items: stretch; gap: 12px }
+  .fatti { gap: 3px 14px }
+  #lettura p:has(.pillola) { display: grid; justify-items: start; gap: 6px }
   .fine { display: none }
-  .tavola { width: 100%; margin-top: 0 }
-  .foglio { padding-left: 18px; padding-right: 18px }
-  .margine { padding-left: 18px!important; padding-right: 18px!important }
-  .uso,.resto { padding-left: 18px; padding-right: 18px }
-  .capo { padding-top: 18px }
-  .capo h1 { font-size: 26px }
-  .sotto { font-size: 16.5px }
+
+  /* il foglio */
+  .tavola { width: 100%; margin-top: 0; padding-bottom: 28px }
+  .tavola::before { border-radius: 26px 26px 0 0 }
+  .foglio,.margine,.uso,.resto { padding-left: 20px!important; padding-right: 20px!important }
+  .capo { padding-top: 22px; padding-bottom: 14px }
   .foglio table { width: 100%; margin: 2px 0 0 }
   :is(.foglio,.cliente) :is(table,tbody) { display: block }
   :is(.foglio,.cliente) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   :is(.foglio,.cliente) tbody tr:not(.aperta) {
-    display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; padding: 10px 0; border-bottom: 1px solid var(--piega);
+    display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; padding: 9px 0; border-bottom: 1px solid var(--piega);
   }
   :is(.foglio,article.cliente) tbody tr:not(.aperta)>* { border: 0; padding: 0 }
-  :is(.foglio,.cliente) tbody td:nth-child(n+3) { grid-column: 1/-1; font-size: 15px; color: var(--soft) }
+  :is(.foglio,.cliente) tbody td:nth-child(n+3) { grid-column: 1/-1; font-size: var(--f-s); color: var(--soft) }
   :is(.foglio,.cliente) tbody td::before { content: attr(data-l) ": " }
   :is(.foglio,.cliente) tbody td:nth-child(2) { text-align: right }
   :is(.foglio,.cliente) tbody td:nth-child(2)::before { color: var(--soft) }
-  .foglio tr.dubbio { margin: 0 -18px; padding-left: 18px!important; padding-right: 18px!important }
+  .foglio tbody tr.dubbio:not(.aperta) { margin: 0 -10px; padding: 9px 10px; border: 0; border-radius: var(--r-s) }
   .foglio tr.dubbio td { color: var(--ink)!important }
   .foglio tr.aperta,.foglio tr.aperta td { display: block; padding: 0 }
-  .filtri .gruppo { flex-wrap: nowrap; overflow-x: auto; max-width: 100% }
-  .filtri .gruppo button { flex: 1; padding: 0 8px; white-space: nowrap }
+  .corr { margin: 4px -8px }
+
+  /* elenchi */
   .filtri .gruppo { width: 100% }
+  .filtri .gruppo button { flex: 1; padding: 0 6px }
   .trova { min-width: 100% }
-  #righe { padding: 4px 16px }
+  dialog .trova { min-width: 0 }
+  #righe { padding: 5px 18px }
   .lista,.lista tbody,.lista tr { display: block }
   .lista thead { display: none }
-  .lista tr { display: grid; grid-template-columns: 50px 1fr; padding: 12px 0; border-bottom: 1px solid var(--piega) }
+  .lista tr { display: grid; grid-template-columns: 46px 1fr; padding: 10px 0; border-bottom: 1px solid var(--piega) }
   .lista tbody tr:last-child { border: 0 }
   .lista tr>* { padding: 0!important; border: 0!important }
-  .lista td:first-child { grid-row: 1/3 }
+  .lista td:first-child { grid-row: 1/3; align-self: center }
+  .lista td:nth-child(5) { font-size: var(--f-s) }
   .lista td:nth-child(3),.lista td:nth-child(4),.lista td:nth-child(6),.lista th small { display: none }
   .due-colonne { grid-template-columns: minmax(0,1fr) }
-  .due-colonne .lato-clienti ul { display: flex; overflow-x: auto }
-  .due-colonne .lato-clienti a { border: 0; padding: 12px 14px; min-height: 44px }
+  .due-colonne .lato-clienti { padding: 4px; border-radius: 99px }
+  .due-colonne .lato-clienti ul { display: grid; grid-template-columns: repeat(4,1fr) }
+  .due-colonne .lato-clienti a { padding: 9px 4px; border-radius: 99px; text-align: center }
   .due-colonne .lato-clienti small { display: none }
-  .cliente-scheda .occasione,.decisioni li { flex-direction: column; align-items: flex-start }
-  .quaderno>section { padding: 20px 0 }
+  .cliente-scheda .occasione,.decisioni li { flex-direction: column; align-items: flex-start; gap: 2px }
+  .quaderno>section { padding: 14px 0 }
   .quaderno { padding-top: 0; padding-bottom: 0 }
-  .effetti { grid-template-columns: 1fr 1fr }
-  .caso .btn { width: 100% }
+  .quaderno>section>h2 { padding: 0 }
   .ambito .gruppo { width: 100% }
-  .ambito .gruppo button { flex: 1 1 auto }
-  .scale { grid-template-columns: 118px 1fr 30px }
+  .ambito .gruppo button { flex: 1 1 auto; padding: 0 6px }
+  /* chi ha scritto la regola sopra, chi la conferma sotto: due pulsanti uguali */
+  .conferme { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px }
+  .conferme>:is(span:first-child,span:not([class]),.btn:not(.sec)) { grid-column: 1/-1 }
+  .conferme .chip { padding: 0 6px }
+  .conferme .link { grid-column: 1/-1; justify-self: start; margin-left: 0 }
+  .ritorni { margin: 0 18px 12px }
+  .scale { grid-template-columns: 124px 1fr 28px }
   .mappa>div:first-child { display: none }
-  .mappa>div { grid-template-columns: 1fr 1fr; gap: 10px 18px }
+  .mappa>div { grid-template-columns: 1fr 1fr; gap: 8px 16px }
   .mappa b[role=rowheader] { grid-column: 1/-1 }
-  .mappa small { display: block; width: 100%; font-size: 14px; color: var(--soft) }
+  .mappa span[role=cell] { flex-wrap: wrap }
+  .mappa small { display: block; width: 100% }
   .gente li { grid-template-columns: minmax(0,1fr) }
   .semaforo { grid-template-columns: 58px minmax(0,1fr) }
-  .azioni { width: calc(100% - 32px) }
-  .azioni .fila { width: 100% }
-  .azioni .btn { flex: 1; padding: 8px 10px; font-size: 15px }
-  article.cliente { width: 100%; padding: 24px 18px }
-  .tre { grid-template-columns: minmax(0,1fr); gap: 9px }
-  dialog.persone { margin: auto 0 0; width: 100%; max-width: none; padding-bottom: 20px; border-radius: 16px 16px 0 0 }
-  dialog.cerca { margin-top: 12px }
+
+  /* la pagina per il cliente */
+  .azioni { width: calc(100% - 24px); margin: 8px auto; gap: 4px }
+  .azioni .link { width: 100% }
+  .azioni .fila { width: 100%; flex-wrap: nowrap }
+  .azioni .btn { flex: 1; padding: 4px 6px }
+  article.cliente { width: 100%; margin-bottom: 0; padding: 26px 20px; border-radius: 26px 26px 0 0 }
+  .tre { grid-template-columns: minmax(0,1fr); gap: 10px }
+
+  dialog.persone { width: calc(100% - 20px); max-width: none; margin: auto 10px calc(10px + env(safe-area-inset-bottom)); padding: 18px 10px 12px; border-radius: 34px; transform-origin: 50% 100% }
+  dialog.persone>button { min-height: 52px; border-radius: 24px }
+  dialog.cerca { width: calc(100% - 20px); margin-top: 10px }
 }
 @media screen and (max-width:380px) {
-  .inizio { padding-top: 6px; gap: 5px }
-  .inizio .guida { font-size: 15.5px }
-  .ruoli p { font-size: 14.5px }
+  .ruoli { gap: 14px 18px }
+  .scelte .btn { padding: 6px 4px; font-size: var(--f-s) }
+  .giro.corrente { gap: 4px 8px; inset-inline: 8px; padding: 6px 4px 6px 14px }
+  .giro.corrente:has(.anello) { padding-left: 8px }
+  .giro.corrente p { font-size: 13px }
+  .giro.corrente .anello { width: 28px; height: 28px }
+  .giro.corrente .btn.piccolo { padding: 2px 11px; font-size: 13.5px }
+  .giro.corrente .muto { width: 30px }
+  .filtri .gruppo button,.ambito .gruppo button { padding: 0 4px; letter-spacing: -.02em }
 }
-/* Con il dito servono bersagli più grandi che con il mouse. */
-@media screen and (pointer:coarse) {
-  .logo { min-width: 44px }
-  .btn,.btn.piccolo,.campo .btn,.chip,.link,.gruppo button,.muto,.chi-stretto,.torna,#testa nav a,:is(.campo,.trova) input { min-height: 44px }
-  .muto { width: 44px }
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after { animation: none!important; transition: none!important }
+@media screen and (max-width:350px) {
+  .chi-stretto .ico { display: none }
+  .chi-stretto { padding-right: 14px }
+  #testa>div { gap: 4px }
+  #basso a { font-size: 10px }
+  .ambito .gruppo { flex-direction: column; border-radius: 20px }
 }
 
-/* ---------- stampa: un foglio solo ---------- */
+/* ---------- con il dito ----------
+   I caratteri salgono di un passo: 16 px è anche la misura sotto cui l’iPhone ingrandisce la pagina quando si scrive.
+   I comandi crescono appena; lo spazio per toccarli senza sbagliare arriva a 44 px, ma non si vede. */
+@media screen and (pointer:coarse) {
+  :root { --f-xs: 12.5px; --f-s: 14.5px; --f-m: 16px; --f-doc: 17px; --f-l: 18px; --f-xl: 21px; --f-2xl: 26px; --f-3xl: min(38px,9.7vw) }
+  .btn,.link,.interruttore,.torna,.chi-stretto,#testa nav a { min-height: 36px }
+  .btn.piccolo { min-height: 34px }
+  .btn.alto,.avvio .btn { min-height: 48px }
+  .chip,.gruppo button { min-height: 34px }
+  .muto,.giro .muto { width: 36px; height: 36px }
+  .piega summary { min-height: 42px }
+  .info button { width: 19px; height: 19px }
+  .info button::after { inset: -13px }
+  .btn::after,.link::after,.chip::after,.muto::after,.chi-stretto::after,.interruttore::after,.torna::after,.indietro::after,.gruppo button::after,.vedi::after,.logo::after,#testa nav a::after { content: ""; position: absolute; inset: -5px -2px }
+  .lato-clienti a { min-height: 44px }
+  .muto::after { inset: -4px }
+  .vedi::after { inset: -13px 0 }
+  .torna,.logo { position: relative }
+  .logo { min-width: 40px }
+  .margine .corr textarea { font-size: var(--f-m) }
+  .campo,.trova,:is(.attesa,.torna-indietro) .btn { min-height: 40px }
+  .perche { min-height: 46px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after,::details-content,::backdrop { animation: none!important; transition: none!important }
+}
+
+/* ---------- stampa: un foglio solo, sempre chiaro ---------- */
 @page { size: A4; margin: 13mm 15mm }
 @media print {
+  :root,:root[data-tema] { color-scheme: light }
   html,body { background: var(--foglio); min-height: 0; display: block }
   #demo,#testa,#basso,#avviso,.azioni,.firme,.salta { display: none!important }
   main { display: block }
-  article.cliente { width: auto; margin: 0; padding: 0; box-shadow: none; font-size: 10.8pt; line-height: 1.42 }
+  article.cliente { width: auto; margin: 0; padding: 0; border-radius: 0; box-shadow: none; font-size: 10.8pt; line-height: 1.42 }
   article.cliente h1 { font-size: 21pt }
   article.cliente h2 { font-size: 12.4pt; padding-top: 11pt; break-after: avoid }
   article.cliente table { font-size: 10pt }
-  .origine { font-size: 9.4pt; break-inside: avoid }
+  article.cliente th,article.cliente td { padding: 6pt 9pt 6pt 0 }
+  .origine { margin-top: 16pt; font-size: 9.4pt; line-height: 1.45; break-inside: avoid }
+  .origine ol.fonti { font-size: 9.4pt }
   article.cliente footer { break-inside: avoid; margin-top: 4pt }
   article.cliente footer .segni { height: 30mm }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
