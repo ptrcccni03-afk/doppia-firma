@@ -10,10 +10,14 @@
 
 Funziona da computer e da telefono, senza installazione. Una demo guidata di circa un minuto mostra l'intero percorso.
 
-<a href="https://ptrcccni03-afk.github.io/doppia-firma/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/immagini/schermata-app-scuro.png">
-  <img src="docs/immagini/schermata-app-chiaro.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco.">
-</picture></a>
+<p>
+  <a href="https://ptrcccni03-afk.github.io/doppia-firma/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/immagini/schermata-app-scuro.png">
+      <img src="docs/immagini/schermata-app-chiaro.png" width="100%" alt="Schermata dell'applicazione: un documento con la correzione del Garante in evidenza e le due firme, di Anna e di Marco.">
+    </picture>
+  </a>
+</p>
 
 ## Il metodo
 
@@ -80,6 +84,7 @@ Lo schema è `principale.secondaria.correzione`; ogni versione ha il suo [tag](h
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.2.8 | 28 dicembre 2026 | Pagina iniziale: l'immagine apre l'applicazione e segue il tema chiaro o scuro |
 | 1.2.7 | 28 dicembre 2026 | Applicazione: aspetto nuovo in chiaro e in scuro, comandi più leggeri, uso più comodo dal telefono, si aggiunge alla schermata Home. Slide rifatte. Documenti e immagini aggiornati |
 | 1.2.6 | 28 dicembre 2026 | Documenti: fasi di introduzione, apprendimento reciproco, raccolta degli indicatori |
 | 1.2.5 | 27 dicembre 2026 | Tabella delle versioni |
