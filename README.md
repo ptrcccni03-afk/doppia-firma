@@ -1,10 +1,10 @@
 # Doppia Firma
 
-**Che cos'è.** Un'applicazione web dimostrativa per rivedere i documenti preparati con l'intelligenza artificiale in una società di consulenza.
+**Che cos'è.** Un metodo, con un'applicazione web dimostrativa, per usare bene l'intelligenza artificiale in una società di consulenza.
 
-**Come funziona.** L'AI prepara la bozza. Chi l'ha usata controlla richiesta, dati e fonti, e firma. Chi conosce il cliente corregge o conferma il contenuto, e firma. Senza le due firme il documento non parte.
+**Come funziona.** Ogni documento che il cliente userà per decidere ha due firme. Chi prepara la bozza controlla richiesta, dati e fonti, e firma. Chi conosce il cliente corregge o conferma il contenuto, e firma. La regola vale con o senza AI: conta il peso del documento, non lo strumento.
 
-**A che cosa serve.** A trovare gli errori dell'AI prima della consegna, a sapere sempre chi risponde del documento e a riutilizzare le correzioni nei lavori successivi.
+**A che cosa serve.** A trovare gli errori prima della consegna, a sapere sempre chi risponde del documento e a riutilizzare le correzioni nei lavori successivi.
 
 ## [Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)
 
@@ -23,7 +23,7 @@ Funziona da computer e da telefono, in chiaro e in scuro, senza installazione. U
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/immagini/schema-metodo-scuro.png">
-  <img src="docs/immagini/schema-metodo-chiaro.png" width="100%" alt="I cinque passi: Pilota e Garante scrivono che cosa si aspettano; l'AI prepara una bozza con le fonti e il punto più dubbio; il Pilota firma; il Garante sceglie e firma; la correzione confermata vale per i documenti successivi.">
+  <img src="docs/immagini/schema-metodo-chiaro.png" width="100%" alt="I cinque passi: Pilota e Garante scrivono che cosa si aspettano; l'AI prepara una bozza con le fonti, partendo da regole e richieste già riuscite; il Pilota firma; il Garante sceglie e firma; la correzione confermata avvisa chi prepara i documenti successivi.">
 </picture>
 
 <picture>
@@ -33,20 +33,20 @@ Funziona da computer e da telefono, in chiaro e in scuro, senza installazione. U
 
 | Ruolo | Responsabilità |
 |---|---|
-| **Pilota** | Prepara la bozza con l'AI e risponde di come è stata usata: richiesta, dati e fonti. Controlla il punto dubbio segnalato dall'AI. |
-| **Garante** | Risponde del giudizio ed è l'unico riferimento per il cliente. Per firmare prende posizione: corregge oppure conferma. |
+| **Pilota** | Scrive che cosa si aspetta, prepara la bozza e risponde di richiesta, dati e fonti. Se non è d'accordo con una correzione, può obiettare. |
+| **Garante** | Risponde del giudizio ed è l'unico riferimento per il cliente. Scrive che cosa si aspetta prima di leggere; poi corregge, conferma o rimanda, e scrive perché. |
 | **Referente AI** | Prepara l'Officina, l'incontro periodico sulle correzioni, e pubblica le regole confermate. Non decide da solo. |
 
-I ruoli seguono la competenza, non l'età. Una correzione confermata dagli altri Garanti diventa una regola comune e si applica alle bozze successive, entro il proprio ambito.
+I ruoli seguono la competenza, non l'età: con l'esperienza un Pilota diventa Garante. Una correzione confermata da altri due Garanti diventa una regola comune: avvisa, non vieta, e chi fa un'eccezione scrive perché. Regole e richieste pronte formano un assistente condiviso, che cerca e prepara ma non decide.
 
 ## La demo, in sei tappe
 
 1. Scegliere «Comincia la demo guidata». **Anna**, il Pilota, scrive che cosa si aspetta e chiede la bozza di una lista di mercati.
 2. Anna rilegge la bozza, la firma e la manda a Marco.
-3. **Marco**, il Garante, decide sul punto dubbio: toglierlo o tenerlo. La scelta è la firma.
+3. **Marco**, il Garante, decide sul punto che non coincide con ciò che si aspettava: toglierlo o tenerlo. La scelta è la firma.
 4. La pagina per il cliente dice che cosa ha fatto l'AI, che cosa hanno fatto le persone e chi è il riferimento.
 5. In Officina **Luca**, il Referente AI, segna le conferme di Sara ed Elena: la correzione diventa una regola comune.
-6. La lista successiva, per il cliente Vela, arriva già corretta.
+6. La lista successiva, per il cliente Vela, arriva con la correzione già segnata: decide sempre una persona.
 
 In alto una guida dice a ogni tappa chi si sta impersonando e che cosa fare. Le spiegazioni si aprono dal simbolo «i». Un clic sul logo riporta alla pagina iniziale.
 
@@ -54,10 +54,10 @@ In alto una guida dice a ogni tappa chi si sta impersonando e che cosa fare. Le 
 
 - **Chiedere un documento**: lista di mercati, proposta, relazione di avanzamento, scheda opportunità o traccia per un primo incontro.
 - **Proteggere i dati**: importi, contatti e nomi riconosciuti vengono tolti dalla richiesta; contratti, stipendi e dati riservati fermano l'uso dell'AI.
-- **Rivedere e firmare**: l'applicazione segnala il punto più dubbio e registra ogni correzione, con il nome di chi l'ha fatta.
+- **Rivedere e firmare**: l'applicazione mette in evidenza il punto da decidere e registra ogni correzione, con il nome di chi l'ha fatta.
 - **Consegnare al cliente**: una pagina da stampare o condividere, con il contributo dell'AI e il riferimento per il cliente.
-- **Riutilizzare le correzioni**: quelle confermate diventano regole comuni e correggono le bozze successive.
-- **Misurare il valore**: copertura, qualità, tempo netto e beneficio percepito, senza contare quante volte si usa l'AI.
+- **Riutilizzare le correzioni**: quelle confermate diventano regole comuni per le bozze successive, nel loro ambito.
+- **Misurare il valore**: copertura, qualità, tempo netto e beneficio percepito. Usare più AI non è mai un obiettivo.
 
 ## Avvertenze
 
@@ -84,6 +84,7 @@ Lo schema è `principale.secondaria.correzione`; ogni versione ha il suo [tag](h
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.4.0 | 31 dicembre 2026 | Metodo rivisto: le due firme dipendono dal peso del documento, con o senza AI; richieste pronte e assistente condiviso; percorso da Pilota a Garante; costo e condizioni per fermarsi; informazione al cliente in linea con la legge 132/2025. Applicazione, documenti e immagini aggiornati |
 | 1.3.0 | 28 dicembre 2026 | Applicazione: un pulsante in alto passa dal tema chiaro a quello scuro, anche dalla pagina iniziale sul telefono |
 | 1.2.9 | 28 dicembre 2026 | Paper completo: corretto un dato (19 punti percentuali, non 19%) |
 | 1.2.8 | 28 dicembre 2026 | Pagina iniziale: l'immagine apre l'applicazione e segue il tema chiaro o scuro |

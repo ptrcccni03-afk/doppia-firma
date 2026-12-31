@@ -443,9 +443,9 @@ function richiesta(l) {
   const doc = documento(l), C = CLIENTI[l.cl], valide = S.regole.filter(r => inUso(r) && r.tipo === l.tipo && inAmbito(r, l.cl)), pensiero = l.idea ?? doc.idea;
   return [
     `Prepara ${TIPI[l.tipo].un} per un cliente in codice: ${C.n}, ${C.fa}.`, `La richiesta: «${l.chiesto}»`, ...(l.g && pensiero ? [`La mia idea, da mettere alla prova: «${pensiero}»`] : []),
-    '', valide.length ? 'Regole comuni da rispettare:' : 'Nessuna regola comune per questo lavoro.', ...valide.map(r => `- ${r.t}${r.perche ? ` Perché: ${minuscola(r.perche)}` : ''} (${nome(r.da)}, ${ambito(r)})`),
+    '', valide.length ? 'Regole comuni. Applicale e segnala che cosa hai tolto: decide una persona.' : 'Nessuna regola comune per questo lavoro.', ...valide.map(r => `- ${r.t}${r.perche ? ` Perché: ${minuscola(r.perche)}` : ''} (${nome(r.da)}, ${ambito(r)})`),
     '', 'Usa solo queste fonti e metti il numero accanto a ogni affermazione:', ...doc.fonti.map((f, i) => `${i + 1}. ${f}`),
-    '', 'Se un dato manca, scrivi che manca. Alla fine indica il punto più dubbio e gli altri da guardare.', 'Non usare nomi di persona, importi riservati o contratti.'
+    '', 'Se un dato manca, scrivi che manca. Alla fine indica dove la bozza si allontana dalla mia idea e gli altri punti da guardare.', 'Non usare nomi di persona, importi riservati o contratti.'
   ].join('\n');
 }
 
@@ -474,7 +474,7 @@ const noteAperte = (l, doc = documento(l)) => (doc.note || []).filter(x => !l.mo
 function noteDi(l, doc, b) {
   const B = doc.blocchi[b], d = doc.dubbio, aperto = l.st === 'bozza' || l.st === 'garante', n = [];
   if (d?.b === b) {
-    const r = l.regola && regola(l.regola), gia = giaToccato(l, doc), dubbio = coda => `<div class="nota dubbio"><b>Punto dubbio</b> <small>segnalato dall’AI</small><p>${h(d.t)}</p>${coda || ''}</div>`;
+    const r = l.regola && regola(l.regola), gia = giaToccato(l, doc), dubbio = coda => `<div class="nota dubbio"><b>Punto da decidere</b> <small>${l.g === S.io ? 'confrontalo con ciò che ti aspettavi' : 'lo segnala l’AI: cercane altri'}</small><p>${h(d.t)}</p>${coda || ''}</div>`;
     if (gia) { if (aperto) n.push(dubbio()); }   /* chi l’ha già corretto lo dice la nota qui sotto */
     else if (r) n.push(glossa(r, l.scelta === 'tieni' ? `<p>${nome(l.g)}: per ${CLIENTI[l.cl].n} non vale.</p>${motivo(l)}` : ''));
     else if (aperto) {
@@ -486,7 +486,7 @@ function noteDi(l, doc, b) {
       const nata = S.regole.find(x => x.k === d.k && x.nata === l.id), R = nata || l.sua || LEZIONI[d.k];
       n.push(`<div class="glossa"><p><b>${nome(l.g)}</b> ${h(d.fatto)}.</p>${nata?.stato === 'attesa' && l.g === S.io
         ? `<label class="frase"><span>Regola proposta: cambiala pure</span><textarea class="campo" data-c="frase" data-id="${l.id}" data-k="${h(nata.k)}" rows="6">${h(`${R.t} ${R.perche}`.trim())}</textarea></label>` : `<q>${h(R.t)}</q><p>${h(R.perche)}</p>`}</div>`);
-    } else if (l.scelta === 'tieni') n.push(`<div class="nota"><p><b class="g">${nome(l.g)}</b> ${h(d.tenuto)}. Il punto dubbio era: ${h(minuscola(d.t))}</p>${motivo(l)}</div>`);
+    } else if (l.scelta === 'tieni') n.push(`<div class="nota"><p><b class="g">${nome(l.g)}</b> ${h(d.tenuto)}. Il punto da decidere era: ${h(minuscola(d.t))}</p>${motivo(l)}</div>`);
   }
   for (const x of [B, ...(B.li || [])]) if (x.regola && presente(l, x) && regola(x.regola)) n.push(glossa(regola(x.regola)));
   if (aperto) for (const x of noteAperte(l, doc)) if (x.b === b) n[B.tr ? 'unshift' : 'push'](`<div class="nota"><b>Da controllare</b><p>${h(x.t)}</p>${x.stima && l.st === 'bozza' && l.p === S.io ? `<button class="link" data-a="togliStima" data-id="${l.id}">Togli il numero</button>` : ''}</div>`);
@@ -558,7 +558,7 @@ function modella() {
 
 /* La riga delle firme resta sempre in vista. Il Garante sceglie proprio dove firma. */
 function rigaFirme(l) {
-  if (l.st === 'interno') return `<section class="firme interna" id="firme" tabindex="-1" aria-label="Firme"><p><b>Resta in azienda:</b> nessuna firma.</p><button class="btn sec" data-a="copia" data-id="${l.id}">${icona('copia')} Copia il testo</button></section>`;
+  if (l.st === 'interno') return `<section class="firme interna" id="firme" tabindex="-1" aria-label="Firme"><p><b>Resta in azienda:</b> nessuna seconda firma.</p><button class="btn sec" data-a="copia" data-id="${l.id}">${icona('copia')} Copia il testo</button></section>`;
   const W = larghezza() - 24, largo = W >= 876, foglio = telefono(), basso = innerHeight < 760, nota = noteAperte(l)[0], C = CLIENTI[l.cl].n, P = nome(l.p), G = nome(l.g), sup = supplente(l), mia = toccaA(l) === S.io;
   const ora = appena?.id === l.id ? appena.chi : null, pronto = l.st === 'pronto', p = l.st !== 'bozza';
   const svg = largo
@@ -569,7 +569,7 @@ function rigaFirme(l) {
   let sx = '', dx = '', sotto = '';
   if (l.st === 'bozza') {
     sx = mia ? `${l.rimando ? `<p><b class="g">${nome(l.rimando.da)}:</b> «${h(l.rimando.t)}»</p>` : ''}<div class="fila"><button class="btn p alto" data-a="firmaP" data-id="${l.id}">Firma e ${l.rimando ? 'rimanda' : 'manda'} ${ad(G)}</button></div>
-      <p class="dici">Firmando dici: richiesta, dati e fonti sono in ordine${nota?.stima ? ', la stima resta' : ''}. ${info(`L’AI segnala il punto su cui è meno sicura: tu controlli che sia quello giusto, ${G} decide.`, 'Che cosa controlli')}</p>`
+      <p class="dici">Firmando dici: richiesta, dati e fonti sono in ordine${nota?.stima ? ', la stima resta' : ''}. ${info(`Il punto da decidere è dove la bozza si allontana da ciò che ti aspettavi. L’AI ne segnala uno, ma non riconosce sempre i propri errori: se ne vedi un altro, correggilo. ${G} decide.`, 'Che cosa controlli')}</p>`
       : `<p><b>Aspetta la firma di ${P}.</b></p>${guardaCome(l.p)}`;
     dx = `<p>Poi tocca a <b class="g">${G}</b> ${info(`${maiuscola(perche(l.g, l.tipo, l.cl))}: risponderà del giudizio davanti a ${C}. Ha ${giorniFirma() > 1 ? 'due giorni lavorativi' : 'un giorno lavorativo'}.${sup ? ` Se non può, firma ${nome(sup)}.` : ''}`, `Perché ${G}`)}</p>`;
   } else if (l.st === 'garante') {
@@ -590,9 +590,9 @@ function scelta(l) {
   if (apri?.rimanda) return `<form class="torna-indietro" data-f="rimanda" data-id="${l.id}"><label for="motivo"><b>Che cosa deve rivedere ${nome(l.p)}?</b></label>
     <div class="fila"><input class="campo" id="motivo" name="motivo" maxlength="140" required pattern=".*[^:\\s]\\s*" title="Completa la frase, così chi riceve sa che cosa cambiare." autocomplete="off"><button class="btn g">Rimanda</button></div>
     <div class="fila">${['Manca una fonte: ', 'Rivedi i prossimi passi: ', 'Parliamone a voce'].map(t => `<button type="button" class="chip" data-a="motivo" data-v="${t}">${t.replace(': ', '')}</button>`).join('')}<button type="button" class="link" data-a="chiudi">Annulla</button></div></form>`;
-  /* Se il punto dubbio è già stato corretto a mano, la domanda è un’altra: va bene così? */
+  /* Se il punto da decidere è già stato corretto a mano, la domanda è un’altra: va bene così? */
   const gia = giaToccato(l), fatto = gia && (gia.via ? 'tolto' : 'riscritto'), mie = Object.values(l.mod).filter(m => m.da === S.io).length;
-  const domanda = gia ? `${gia.da === S.io ? 'Hai' : `${nome(gia.da)} ha`} già ${fatto} il punto dubbio. Va bene?` : !r ? d.chiede : r.da === S.io ? `La tua regola vale anche per ${C}?` : `La regola di ${nome(r.da)} vale anche per ${C}?`;
+  const domanda = gia ? `${gia.da === S.io ? 'Hai' : `${nome(gia.da)} ha`} già ${fatto} il punto da decidere. Va bene?` : !r ? d.chiede : r.da === S.io ? `La tua regola vale anche per ${C}?` : `La regola di ${nome(r.da)} vale anche per ${C}?`;
   const [no, si] = gia ? ['Va bene: firma', 'Rimetti e firma'] : r ? ['Vale: firma', 'Non vale: firma'] : [d.no, d.si];
   const b = (v, t) => `<button class="btn g alto" data-a="firmaG" data-v="${v}" data-id="${l.id}">${t}</button>`;
   return `<div class="testo"><div><h2>${h(domanda)}</h2><p class="stretto">${h(r ? r.t : d.t)} <button class="vedi" data-a="mostra">Vedi nel testo</button></p></div></div>
@@ -652,13 +652,13 @@ function lettura(r) {
   const tolti = dettoTolti(r.tolti), scelte = (a, v) => `<div class="fila">${v.map(([k, t]) => chip(a, k, t)).join('')}</div>`;
   const TUTTI = Object.entries(TIPI).map(([k, t]) => [k, t.n]), CHI = (r.clienti?.length ? r.clienti : Object.keys(CLIENTI)).map(k => [k, CLIENTI[k].n]);
   const via = tolti && ['Tolgo prima', `<b>${tolti}</b>`];
-  if (!r.testo) return `<p>Oppure prova con:</p>${scelte('pronto', PRONTI.map((p, i) => [i, `${TIPI[p.tipo].n} per ${CLIENTI[p.cl].n}`, p]).filter(x => !S.lavori.some(l => l.tipo === x[2].tipo && l.cl === x[2].cl)).slice(0, 3))}`;
+  if (!r.testo) return `<p>Oppure parti da una richiesta pronta ${info('Sono le richieste che hanno già funzionato, con il nome di chi le ha scritte. Insieme alle regole comuni formano l’assistente condiviso: cerca e prepara, non invia e non decide.', 'Che cosa sono le richieste pronte')}</p>${scelte('pronto', PRONTI.map((p, i) => [i, `${TIPI[p.tipo].n} per ${CLIENTI[p.cl].n}`, p]).filter(x => !S.lavori.some(l => l.tipo === x[2].tipo && l.cl === x[2].cl)).slice(0, 3))}`;
   if (r.rosso === 'dati') return `<p>${pillola('rosso', 'Rosso: l’AI si ferma')} Contratti, stipendi, salute, curriculum, password e dati riservati non entrano nell’AI. Togli quella parte, o fallo a mano.</p>`;
   if (r.rosso) return `<p>${pillola('rosso', 'Rosso: l’AI si ferma')} Su persone e clienti decide una persona. L’AI può preparare il documento che aiuta a decidere.</p>`;
   if (r.tipo && r.cl) {
     const T = TIPI[r.tipo], C = CLIENTI[r.cl].n, gia = giaFatto(r), g = !T.interno && garanti(r.tipo, r.cl, S.io)[0];
     const cosa = ['Preparo', `<b>${T.n}</b> per ${C}`], prima = gia && ['C’è già', `<a href="#/lavori/${gia.id}">${titolo(gia)}, ${data(gia.nato)}</a>`];
-    if (T.interno) return `<p>${pillola('verde', 'Verde: nessuna firma')} Resta in azienda.</p>${fatti([cosa, via, prima])}`;
+    if (T.interno) return `<p>${pillola('verde', 'Verde: nessuna seconda firma')} Resta in azienda, ne rispondi tu.</p>${fatti([cosa, via, prima])}`;
     return `<p>${pillola('giallo', 'Giallo: due firme')} ${r.forzato ? 'Hai scritto «interna», ma parla di un cliente: nel dubbio, due.' : `${C} la userà per decidere.`}</p>${fatti([cosa, via, ['Garante', `<b class="g">${nome(g)}</b>, ${perche(g, r.tipo, r.cl)}`],
       r.entro && ['Consegna', `<b>${quando(r.entro, false)}</b>${r.entro < lavorativo(Date.now(), giorniFirma()) + ORA ? `. Dillo ${ad(nome(g))}: di solito ha ${giorniFirma() > 1 ? 'due giorni' : 'un giorno'}` : ''}`], prima])}`;
   }
@@ -748,7 +748,7 @@ function regole() {
   const origine = r => r.nata && lavoro(r.nata) ? `Nata correggendo <a href="#/lavori/${r.nata}">${titolo(lavoro(r.nata))}</a>.` : 'Scritta prima di partire.';
   const riga = r => `<li><details class="piega regola"><summary><span><q>${h(r.t)}</q><small><b>${nome(r.da)}</b>, per ${h(ambito(r))}</small></span>${icona('giu', 16)}</summary><div><p>${h(r.perche)}</p><small>${origine(r)}${r.si?.length ? ` Confermata da ${elenca(r.si.map(nome))}.` : ''} ${r.usi ? `Usata ${quanti(r.usi, 'volta', 'volte')}` : 'Vale dalla prossima bozza'}, si rivede ${r.stato === 'rivedere' ? 'alla prossima Officina' : `a ${mese(r.rev)}`}.</small></div></details></li>`;
   const gruppi = Object.keys(TIPI).map(t => [t, S.regole.filter(r => inUso(r) && r.tipo === t)]).filter(g => g[1].length);
-  return `<div class="pagina"><div class="testata"><h1>Regole comuni ${info('Un Garante corregge, gli altri confermano in Officina. Da lì la correzione arriva da sola nelle nuove bozze, nel suo ambito. Per partire ogni Garante ne ha scritte cinque: qui ne vedi alcune.', 'Come nasce una regola')}</h1><p>Le correzioni che valgono per tutti.</p></div>
+  return `<div class="pagina"><div class="testata"><h1>Regole comuni ${info('Un Garante corregge, gli altri confermano in Officina. Da lì la correzione arriva già segnata nelle nuove bozze, nel suo ambito: decide sempre una persona. Se nessuno la riconferma, scade. Per partire ne bastano poche, scritte dai Garanti.', 'Come nasce una regola')}</h1><p>Avvisano, non vietano: chi fa un’eccezione scrive perché.</p></div>
     <a class="invito" href="#/officina"><span><b>Prossima Officina: ${quando(officinaIl())}</b><small>${quanti(attesa.length, 'correzione da confermare', 'correzioni da confermare')}, ${quanti(rivedere.length, 'regola da rivedere', 'regole da rivedere')}</small></span>${icona('avanti')}</a>
     <div class="carta quaderno">${gruppi.map(([t, v]) => `<section><h2>${TIPI[t].n}</h2>
       <ul class="regole">${v.map(riga).join('')}</ul></section>`).join('')}</div></div>`;
@@ -774,7 +774,7 @@ function officina() {
     ${luca ? `<button class="link" data-a="scarta" data-k="${r.k}">Scarta la regola</button>` : r.da === S.io ? `<button class="link" data-a="scarta" data-k="${r.k}">Non proporla</button>` : ''}</div>`;
   const tocca = r => Object.keys(CLIENTI).filter(k => effetto(r, k)[0] === 'applica').map(k => CLIENTI[k].n);
   const nuova = r => r.k === valida ? `<li class="caso vale"><q>${h(r.t)}</q>${r.perche ? `<p>${h(r.perche)}</p>` : ''}
-    <p class="ora"><b class="st-pronto">Ora è una regola comune.</b> Confermata da <b class="g">${elenca([r.da, ...(r.si || [])].map(nome))}</b>, vale per ${h(ambito(r))}.${tocca(r).length ? ` Corregge da sola le prossime bozze di ${elenca(tocca(r))}.` : ''}</p>
+    <p class="ora"><b class="st-pronto">Ora è una regola comune.</b> Confermata da <b class="g">${elenca([r.da, ...(r.si || [])].map(nome))}</b>, vale per ${h(ambito(r))}.${tocca(r).length ? ` Arriva già segnata nelle prossime bozze di ${elenca(tocca(r))}: chi fa un’eccezione scrive perché.` : ''}</p>
     <button class="link" data-a="annulla">Annulla</button></li>` : `<li class="caso"><q>${h(r.t)}</q>
     <p>Da una correzione di <b>${nome(r.da)}</b>: <a href="#/lavori/${r.nata}">${lavoro(r.nata) ? titolo(lavoro(r.nata)) : r.nata}</a>${r.perche ? ` ${info(h(r.perche), 'Perché')}` : ''}</p>${vale(r)}
     <ul class="effetti" aria-label="Che cosa cambia nelle prossime bozze">${Object.keys(CLIENTI).map(k => { const [come, t] = effetto(r, k); return `<li class="${come}"><b>${CLIENTI[k].n}</b> ${t}</li>`; }).join('')}</ul>${conferme(r)}</li>`;
@@ -783,12 +783,12 @@ function officina() {
     ${luca ? `<div class="conferme" role="group" aria-label="Che cosa dicono i Garanti"><span>I Garanti dicono:</span><button class="btn sec" data-a="ancora" data-k="${r.k}">Vale ancora</button><button class="btn sec" data-a="ritira" data-k="${r.k}">Si ritira</button></div>` : ''}</li>`;
   const aperti = [...S.dubbi].sort((a, b) => !!a.r - !!b.r);
   const dubbio = d => `<li class="caso"><p class="domanda">${h(d.t)}</p>${d.r ? `<p><b>Luca:</b> ${h(d.r)}</p>` : luca ? `<form class="attesa" data-f="rispondi" data-id="${d.id}"><label><span class="sr">Rispondi a: ${h(d.t)}</span><input class="campo" name="r" maxlength="300" placeholder="Rispondi in una riga" autocomplete="off" enterkeyhint="done" required></label><button class="btn sec">Rispondi</button></form>` : '<p>Luca risponde entro la prossima Officina.</p>'}</li>`;
-  return `<div class="pagina"><div class="testata"><h1>Officina, ${quando(officinaIl())} ${info(`Trenta minuti ogni due settimane. Una coppia racconta una correzione, ognuno la prova su un suo lavoro, i Garanti confermano o scartano. La prima volta la direzione racconta un proprio errore. ${luca ? 'Tu prepari e pubblichi: non decidi da solo.' : 'Poi Luca, il Referente AI, la pubblica.'} Per la demo è già aperta.`, 'Come funziona l’Officina')}</h1>
+  return `<div class="pagina"><div class="testata"><h1>Officina, ${quando(officinaIl())} ${info(`Trenta minuti ogni due settimane. Una coppia racconta una correzione e la richiesta usata, ognuno le prova su un suo lavoro, i Garanti confermano o scartano. La prima volta la direzione racconta un proprio errore. ${luca ? 'Tu prepari e pubblichi: non decidi da solo.' : 'Poi Luca, il Referente AI, la pubblica.'} Per la demo è già aperta.`, 'Come funziona l’Officina')}</h1>
     <p>${luca ? 'Segna le conferme dette a voce dai Garanti.' : 'I Garanti decidono quali correzioni valgono per tutti.'}</p>${luca ? '' : guardaCome('luca')}</div>
     <div class="carta casi"><h2>Diventa una regola comune?</h2>${attesa.length ? `<ul>${attesa.map(nuova).join('')}</ul>` : '<p class="vuoto">Nessuna correzione in attesa. Arrivano qui quando un Garante corregge e firma.</p>'}</div>
-    ${rivedere.length ? `<div class="carta casi"><h2>Vale ancora?</h2><ul>${rivedere.map(vecchia).join('')}</ul></div>` : ''}
+    ${rivedere.length ? `<div class="carta casi"><h2>Vale ancora? ${info('Ogni tre mesi le regole si ridiscutono partendo dagli esiti, con un Pilota che fa l’avvocato del diavolo. Chi non è riconfermata scade.', 'Come si rivede una regola')}</h2><ul>${rivedere.map(vecchia).join('')}</ul></div>` : ''}
     <div class="carta casi dubbi" id="dubbi" tabindex="-1"><h2>Domande e dubbi</h2><ul>${aperti.map(dubbio).join('')}</ul>
-      ${luca ? '' : '<form class="attesa" data-f="dubbio"><label><span><b>Hai un dubbio?</b> Il tuo nome non si salva.</span><input class="campo" name="t" maxlength="200" placeholder="Una riga basta" autocomplete="off" enterkeyhint="send" required></label><button class="btn sec">Invia</button></form>'}</div></div>`;
+      ${luca ? '' : '<form class="attesa" data-f="dubbio"><label><span><b>Hai un dubbio, o non sei d’accordo con una correzione?</b> Il tuo nome non si salva.</span><input class="campo" name="t" maxlength="200" placeholder="Una riga basta" autocomplete="off" enterkeyhint="send" required></label><button class="btn sec">Invia</button></form>'}</div></div>`;
 }
 
 /* ---------- andamento: quattro indicatori, sul valore e non sull’uso ----------
@@ -802,23 +802,23 @@ function decisioni() {
 /* Un cerchio che si riempie a quarti. */
 const quota = n => `<i class="quota" style="--n:${n ? n * 25 : 6}%"></i>`;
 function andamento() {
-  const { firmati, senza, errori, ritorni, tempo: t, beneficio } = TRIMESTRE, corso = inCorso(), media = beneficio.voci.reduce((a, v) => a + v[1], 0) / 3;
+  const { firmati, senza, conAI, errori, ritorni, tempo: t, beneficio } = TRIMESTRE, corso = inCorso(), minima = Math.min(...beneficio.voci.map(v => v[1]));
   const segni = (n, c) => `<i class="${c}"></i>`.repeat(n);
   const riga = (n, d, meta, grafico, valore, nota, altro) => `<li class="carta"><div><h2>${n} ${info(`${d} ${altro || ''}`, `Che cosa misura: ${n}`)}</h2><small class="meta">Obiettivo provvisorio: ${meta}</small></div><strong>${valore}</strong>
     <div class="grafico">${grafico}<p>${nota}</p></div></li>`;
-  return `<div class="pagina"><div class="testata"><h1>Andamento ${info(`Si legge per gruppo e non valuta le persone. Numeri di esempio, da ${mese(-3)} a ${mese(-1)}: le firme di questa demo non li cambiano. Sotto ogni nome c’è l’obiettivo iniziale: i valori definitivi si fissano al terzo mese, dopo la misura di partenza.`, 'Come si leggono i numeri')}</h1>
-    <p>Misuriamo il valore, non quante volte si usa l’AI. Numeri di esempio.</p></div>
+  return `<div class="pagina"><div class="testata"><h1>Andamento ${info(`Si legge per gruppo e non valuta le persone. Numeri di esempio, da ${mese(-3)} a ${mese(-1)}: le firme di questa demo non li cambiano. Sotto ogni nome c’è l’obiettivo iniziale: i valori definitivi si fissano al terzo mese, dopo la misura di partenza. A ogni revisione la direzione va avanti se la qualità non scende e il tempo netto è positivo; altrimenti corregge o si ferma. Se la seconda firma non trova più nulla, si torna a una.`, 'Come si leggono i numeri')}</h1>
+    <p>Misuriamo il valore, non solo l’uso. Numeri di esempio.</p></div>
     <ul class="indicatori">
-      ${riga('Copertura', 'Documenti con due firme, fra quelli per decidere fatti con l’AI. Ogni mese si parte dall’elenco di tutti i documenti usciti, con scritto se l’AI è stata usata: sì o no. Il sondaggio senza nome ha una domanda di controllo.', '100%', `<div class="segnini" role="img" aria-label="${firmati} con due firme, ${senza} senza, ${corso} in corso">${segni(firmati, 'due')}${segni(senza, 'senza')}${segni(corso, 'corso')}</div>`,
+      ${riga('Copertura', 'Documenti con due firme, fra tutti quelli per decidere, con o senza AI. Ogni mese si parte dall’elenco dei documenti usciti, con scritto per che cosa è stata usata l’AI.', '100%', `<div class="segnini" role="img" aria-label="${firmati} con due firme, ${senza} senza, ${corso} in corso">${segni(firmati, 'due')}${segni(senza, 'senza')}${segni(corso, 'corso')}</div>`,
         `${Math.round(firmati / (firmati + senza) * 100)}%`, `<span class="due">${firmati} con due firme</span> <span class="senza">${senza} usciti senza: si cerca il perché</span> <span class="corso">${corso} in corso</span>`, 'Quelli in corso non contano ancora. Se un documento esce senza, si cerca il motivo, non il colpevole.')}
-      ${riga('Qualità dopo la firma', 'Documenti firmati senza errori scoperti dopo. Si trovano con le segnalazioni e rileggendo un campione.', 'meglio della partenza', `<div class="segnini" role="img" aria-label="${firmati - errori} senza errori, ${errori} con un errore">${segni(firmati - errori, 'due')}${segni(errori, 'errore')}</div>`,
+      ${riga('Qualità dopo la firma', 'Documenti firmati senza errori scoperti dopo. Si trovano con le segnalazioni e con un campione, riletto da chi non ha firmato.', 'meglio della partenza', `<div class="segnini" role="img" aria-label="${firmati - errori} senza errori, ${errori} con un errore">${segni(firmati - errori, 'due')}${segni(errori, 'errore')}</div>`,
         `${Math.round((firmati - errori) / firmati * 100)}%`, `<span class="errore">${quanti(errori, 'errore scoperto', 'errori scoperti')} dopo</span>`, 'L’errore: una data sbagliata in una relazione. Lo ha segnalato il cliente.')}
-      ${riga('Tempo netto', 'Ore risparmiate meno ore di controllo, per documento.', 'più di zero', `<div class="barra" role="img" aria-label="${tempo(t.risparmio)} risparmiate, meno ${tempo(t.controllo)} di controllo"><i class="netto" style="flex:${t.risparmio - t.controllo}"></i><i class="costo" style="flex:${t.controllo}"></i></div>`,
-        tempo(t.risparmio - t.controllo), `${tempo(t.risparmio)} risparmiate, meno ${tempo(t.controllo)} di controllo`, `Tempi rilevati su un campione di ${t.campione} documenti, qui di esempio. Se non supera lo zero, si rivede il metodo.`)}
-      ${riga('Beneficio percepito', 'Tre domande, da 1 a 5, senza nome.', 'più di 3', `<dl class="scale">${beneficio.voci.map(([n, v]) => `<dt>${n}</dt><dd><i style="left:${(v - 1) / 4 * 100}%"></i></dd><dd>${decimale(v)}</dd>`).join('')}</dl>`,
-        `${decimale(media)} su 5`, `Il carico è il punto debole`, `${beneficio.risposte} risposte.`)}
+      ${riga('Tempo netto', 'Ore risparmiate, rispetto a documenti simili fatti senza AI, meno tutte le ore del metodo: firme, Officina e Referente AI. Per documento, e anche per ruolo.', 'più di zero', `<div class="barra" role="img" aria-label="${tempo(t.risparmio)} risparmiati, meno ${tempo(t.controllo)} per il metodo"><i class="netto" style="flex:${t.risparmio - t.controllo}"></i><i class="costo" style="flex:${t.controllo}"></i></div>`,
+        tempo(t.risparmio - t.controllo), `${tempo(t.risparmio)} risparmiati, meno ${tempo(t.controllo)} per il metodo`, `Tempi rilevati su un campione di ${t.campione} documenti, qui di esempio. Se non supera lo zero, si rivede il metodo.`)}
+      ${riga('Beneficio percepito', 'Tre domande, da 1 a 5, senza nome, lette una per una: conta la più bassa. Al cliente, alla consegna, una sola: «Le è servito per decidere?»', 'ognuna sopra 3', `<dl class="scale">${beneficio.voci.map(([n, v]) => `<dt>${n}</dt><dd><i style="left:${(v - 1) / 4 * 100}%"></i></dd><dd>${decimale(v)}</dd>`).join('')}</dl>`,
+        `${decimale(minima)} su 5`, `La voce più bassa: il carico`, `${beneficio.risposte} risposte.`)}
     </ul>
-    <p class="ritorni"><b>${quanti(ritorni, 'errore tornato', 'errori tornati')}</b> nonostante una regola ${info('Si conta senza obiettivo. Se un errore torna, la regola è scritta male o nessuno la vede: si riscrive.', 'Perché si conta')}</p>
+    <p class="ritorni"><b>${conAI} documenti su ${firmati + senza}</b> fatti con l’AI, <b>${quanti(ritorni, 'errore tornato', 'errori tornati')}</b> nonostante una regola ${info('Si contano senza obiettivo. Usare più AI non è un merito. Se un errore torna, la regola è scritta male o nessuno la vede: si riscrive.', 'Perché si contano')}</p>
     <section class="carta uso"><h2>Dove si usa il metodo ${info('Serve a capire dove aiutare. Le prove partono una per volta. Si vede il gruppo, mai la persona: sotto le cinque persone il dato non si mostra.')}</h2>
       <div class="mappa" role="table" aria-label="Quanto si usa il metodo, per area e gruppo">
         <div role="row"><span role="columnheader"></span>${GRUPPI.map(g => `<b role="columnheader">${g}</b>`).join('')}</div>
@@ -836,12 +836,12 @@ function impostazioni() {
   const parte = (t, corpo, aperta) => piega(t, corpo, aperta);
   return `<div class="pagina"><div class="testata"><h1>Impostazioni</h1><p>Si decidono una volta, all’inizio.</p></div>
     <div class="carta voci-aperte">
-      ${parte('Chi può fare da Garante', `<p>Conta la competenza sul singolo lavoro, non l’età. Ogni Garante ha un supplente, scelto prima di partire: è il secondo più adatto a quel lavoro. Chi collabora da fuori firma solo se la direzione lo autorizza.</p>
+      ${parte('Chi può fare da Garante', `<p>Conta la competenza sul singolo lavoro, non l’età. Ogni Garante ha un supplente, scelto a inizio progetto fra chi conosce il cliente: è il futuro Garante. Chi collabora da fuori firma solo se la direzione lo autorizza.</p>
         <ul class="gente">${Object.entries(PERSONE).map(persona).join('')}</ul>`, true)}
-      ${parte('Quante firme servono', `<p>La domanda è una sola: il cliente lo userà per decidere?</p>
-        <dl class="semaforo"><dt class="verde">Verde</dt><dd>No. Appunti, mail e bozze interne: nessuna firma.</dd>
-        <dt class="giallo">Giallo</dt><dd>Sì. Liste di mercati, proposte, relazioni, opportunità: due firme. Se si nomina un cliente, nel dubbio è giallo.</dd>
-        <dt class="rosso">Rosso</dt><dd>L’AI si ferma: dati riservati che non si possono togliere, decisioni su persone e clienti.</dd></dl>`)}
+      ${parte('Quante firme servono', `<p>La domanda è una sola: il cliente lo userà per decidere? Con o senza AI, la regola è la stessa.</p>
+        <dl class="semaforo"><dt class="verde">Verde</dt><dd>No. Appunti, bozze interne, post: nessuna seconda firma, ne risponde chi scrive.</dd>
+        <dt class="giallo">Giallo</dt><dd>Sì. Liste di mercati, proposte, relazioni, opportunità: due firme. Un consiglio via mail lo manda il Garante. Se si nomina un cliente, nel dubbio è giallo.</dd>
+        <dt class="rosso">Rosso</dt><dd>L’AI si ferma, lavora una persona: dati non ammessi, contratto che vieta l’AI, giudizi su persone.</dd></dl>`)}
       ${parte('Tempo per firmare', `<p>${giorniFirma() > 1 ? 'Due giorni lavorativi' : 'Un giorno lavorativo'}, poi il documento passa al supplente o alla direzione. È un esempio: il tempo giusto lo decide l’azienda.</p>`)}
       ${parte('Che cosa si toglie prima dell’AI', '<p>Email, telefoni e altri numeri lunghi, indirizzi, importi anche scritti a parole, IBAN, codici fiscali, date di nascita, targhe, nomi di persona. Qualcosa può sfuggire: rileggi sempre la richiesta.</p>')}
       ${parte('Strumenti e dati ammessi', '<dl class="semaforo"><dt>Sì</dt><dd>L’assistente AI dell’azienda, dati pubblici, dati resi anonimi.</dd><dt>No</dt><dd>Account personali, contratti, nomi veri dei clienti: qui hanno un nome in codice.</dd></dl><p>L’elenco lo tiene aggiornato il Responsabile dei dati. Se il cliente è un ente pubblico, decide sempre lui, contratto alla mano.</p>')}
@@ -911,7 +911,7 @@ function passoGiro() {
     nata ? S.io === 'luca' ? ['Sei Luca, il Referente AI', `Segna ${mancano(nata).length > 1 ? 'le conferme' : 'la conferma'} di ${elenca(mancano(nata).map(nome))}`, 'luca', '#/officina', 'Vai in Officina', `[data-a=conferma][data-k="${nata.k}"][aria-pressed=false]`]
       : ['Vale per tutti?', 'Decide l’Officina', 'luca', '#/officina', continua('Luca'), ''] : null,
     ['La regola è in vigore', 'Provala con un altro cliente', 'anna', '#/oggi', continua('Anna'), '#avanti .btn'],
-    [`La correzione di ${G} è diventata la lezione di Anna`, 'Per cominciare davvero bastano due persone e un foglio condiviso', null, null, '', ''],
+    [`La correzione di ${G} è diventata la lezione di Anna`, 'Per cominciare bastano due persone e due righe di firma', null, null, '', ''],
     /* Nessuna regola nuova: chi ha confermato ha fatto una scelta giusta quanto l’altra, e la guida lo dice. */
     l?.scelta === 'tieni' && !l.regola ? [`${G} ha confermato, e ne risponde`, 'Il cliente legge il dubbio in fondo alla pagina. Senza una correzione non nasce una regola', null, null, '', '']
       : ['Due firme, nessuna regola nuova', 'Una regola nasce quando un Garante corregge e scrive il perché', null, null, '', '']

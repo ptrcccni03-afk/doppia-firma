@@ -375,7 +375,7 @@ const DOCUMENTI = {
   }
 };
 
-/* Lavoro verde: resta in azienda, non serve nessuna firma. La regola sul budget è già applicata. */
+/* Lavoro verde: resta in azienda, non serve una seconda firma. La regola sul budget è già applicata. */
 DOCUMENTI.traccia = Object.fromEntries(Object.entries(CLIENTI).map(([k, c]) => [k, {
   titolo: 'Domande per il primo incontro', sotto: `Traccia per noi, prima di vedere ${c.n}`,
   blocchi: [
@@ -414,15 +414,15 @@ const LAVORI = [
    I quattro indicatori sono quelli del metodo, su tre mesi già chiusi: una firma messa in fretta oggi non li fa salire.
    Gli obiettivi si fissano dopo la misura di partenza. */
 const TRIMESTRE = {
-  firmati: 22, senza: 2, errori: 1, ritorni: 1,
-  tempo: { risparmio: 115, controllo: 35, campione: 12 },
+  firmati: 22, senza: 2, conAI: 18, errori: 1, ritorni: 1,
+  tempo: { risparmio: 190, controllo: 115, campione: 12 },   /* il controllo comprende firme, Officina e Referente AI */
   beneficio: { risposte: 19, voci: [['Utilità', 4.3], ['Carico sostenibile', 3.4], ['Apprendimento', 4.0]] }
 };
 /* Dove si usa il metodo, per area e per gruppo: 0 quasi nessuno, 1 pochi, 2 circa metà, 3 molti, 4 quasi tutti. Le prove partono una per volta. */
 const GRUPPI = ['Junior', 'Senior', 'Sedi estere', 'Collegati'];
 const LIVELLI = ['Quasi nessuno', 'Pochi', 'Circa metà', 'Molti', 'Quasi tutti'];
 const USO = [
-  ['Opportunità all’estero', 'Prima prova', [3, 2, 2, 1]],
+  ['Opportunità per i clienti', 'Prima prova', [3, 2, 2, 1]],
   ['Promozione e vendita', 'Seconda prova', [2, 2, 1, 1]],
   ['Relazioni', 'Terza prova, appena partita', [1, 1, 0, 0]]
 ];
