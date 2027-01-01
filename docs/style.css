@@ -8,7 +8,7 @@
   --bordo: light-dark(#8a867b,#918e85); --solco: light-dark(#1f1e1b12,#ffffff14); --solco-2: light-dark(#1f1e1b1f,#ffffff24); --pollice: light-dark(#ffffff,#5a5852);
   --ink: light-dark(#1f1e1b,#f0eee6); --ink-2: light-dark(#3b3934,#ffffff); --soft: light-dark(#5d5a52,#b8b5ab); --soft-2: light-dark(#5d5a52,#d3d0c7); --cenno: light-dark(#5d5a52,#f0eee6); --su-ink: light-dark(#ffffff,#1f1e1b);
   --pil: light-dark(#2546d8,#a3b6ff); --pil-b: light-dark(#ecf0fd,#363b52); --tasto-p: light-dark(#2546d8,#3f5ee8); --tasto-p2: light-dark(#1b37b4,#5270f2);
-  --gar: light-dark(#8a2468,#f0a5d0); --gar-b: light-dark(#f8ecf3,#4a3342); --tasto-g: light-dark(#8a2468,#a8408a); --tasto-g2: light-dark(#6d1a51,#bb519d);
+  --gar: light-dark(#8a2468,#f0a5d0); --gar-b: light-dark(#f8ecf3,#4a3342); --tasto-g: light-dark(#8a2468,#a8408a); --tasto-g2: light-dark(#6d1a51,#93306f);
   --verde: light-dark(#17674a,#8fd6ae); --verde-b: light-dark(#dcefe5,#2a4035); --giallo: light-dark(#7a5200,#e7c274); --giallo-b: light-dark(#fbf0d4,#453b22); --acceso: light-dark(#17674a,#3f8f68);
   --rosso: light-dark(#a3271a,#f5a093); --rosso-b: light-dark(#fbe6e2,#4a2c27); --alone: light-dark(#2546d82e,#a3b6ff40); --scelta: light-dark(#cfd8fb,#4a5688); --buio: light-dark(#1f1e1b2e,#00000070); --penombra: .84;
   /* il vetro: un velo, la sfocatura di ciò che passa sotto, la luce sul bordo, l’ombra */
@@ -147,13 +147,16 @@ q { quotes: none }
   display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--bordo); border-radius: 99px; background: var(--foglio);
   transition: border-color .15s,box-shadow .15s;
 }
-.perche { font-weight: 600 }
+.perche { font-weight: 600; border-radius: 20px }
+.perche:has([aria-invalid]) { border-color: var(--rosso) }
 .trova input::-webkit-search-cancel-button {
   -webkit-appearance: none; appearance: none; width: 18px; height: 18px; cursor: pointer; background: var(--soft);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-:is(.perche,.trova) input { flex: 1; min-width: 0; align-self: stretch; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font-weight: 500 }
+:is(.perche textarea,.trova input) { flex: 1; min-width: 0; align-self: stretch; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font-weight: 500 }
+.perche span { align-self: flex-start; padding: 8px 0; line-height: 1.45 }
+.perche textarea { padding: 8px 0; font-size: 14px; line-height: 1.5; resize: none; overflow: hidden }
 .trova { min-width: 290px; min-height: 36px; padding: 0 12px; color: var(--soft) }
 .campo:focus,.trova:focus-within { border-color: var(--pil); outline: 0; box-shadow: 0 0 0 3px var(--alone) }
 :is(.corr.g,.torna-indietro,.frase) .campo:focus,.perche:focus-within { border-color: var(--gar); outline: 0; box-shadow: 0 0 0 3px var(--alone) }
@@ -335,12 +338,18 @@ q { quotes: none }
 .capo span { font-weight: 500 }
 .capo h1 { margin-top: 8px }
 .sotto { color: var(--soft); font-size: var(--f-doc); margin-top: 3px }
+/* La demo dice subito che la bozza è un esempio, e se parla d’altro rispetto alla richiesta. */
+.finta { margin-top: 10px; font: var(--f-s)/1.45 var(--sans); color: var(--soft) }
+.finta.forte { padding: 9px 14px; border-radius: var(--r-s); background: var(--giallo-b); color: var(--ink) }
+.finta b { color: var(--giallo) }
 .foglio h2 { padding-top: 20px }
 .foglio>p,.foglio>div>p { padding: 6px 0 }
 .foglio ol:not(.fonti),.foglio ul { padding: 4px 0 4px 24px }
 .foglio li { padding: 3px 0 3px 2px }
 .foglio li::marker { color: var(--soft); font-size: .92em }
 .rif { white-space: nowrap; font: 600 11px/1 var(--sans); color: var(--pil); margin-left: 4px }
+.rif button { position: relative; padding: 0 2px; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px }
+.rif button::after { content: ""; position: absolute; inset: -8px -7px }
 .foglio table { width: calc(100% + 24px); margin: 6px -12px 0; border-collapse: collapse; font-size: var(--f-m); line-height: 1.35 }
 .foglio th,.foglio td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--piega); vertical-align: top }
 .foglio thead th { font: 600 var(--f-s)/1.3 var(--sans); color: var(--soft); padding-bottom: 7px }
@@ -382,6 +391,12 @@ q { quotes: none }
 ol.fonti { list-style: none; counter-reset: f; font: var(--f-s)/1.4 var(--sans) }
 ol.fonti li { counter-increment: f; padding: 3px 0 3px 18px; position: relative }
 ol.fonti li::before { content: counter(f); position: absolute; left: 0; font-weight: 700; color: var(--pil) }
+.apri-fonte { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--piega); text-underline-offset: 3px }
+.apri-fonte::after { content: ""; position: absolute; inset: -4px -4px -4px -18px }
+@media(hover:hover) {
+  .apri-fonte:hover,.rif button:hover { text-decoration-color: currentColor }
+}
+ol.fonti small { white-space: nowrap; color: var(--verde) }
 .margine dd .fila { gap: 0 16px; margin: -2px 0 0 }
 .margine .link { padding: 0 }
 .margine h3 { margin-top: 22px; color: var(--ink) }
@@ -393,16 +408,23 @@ ol.fonti li::before { content: counter(f); position: absolute; left: 0; font-wei
 .resto>.simulata:last-child { padding-bottom: 8px }
 /* Le note a margine. Quella del punto dubbio è colorata, e un filo la lega alla riga del foglio. */
 .nota,.glossa { position: relative; margin-bottom: 10px; padding: 12px 16px; border-radius: var(--r-m); background: var(--foglio); box-shadow: 0 0 0 1px var(--riga) }
-.nota.dubbio,.glossa { background: var(--gar-b); box-shadow: none }
+.nota.dubbio,.glossa { --riga-y: 22px; --nota-y: 22px; background: var(--gar-b); box-shadow: none }
 .nota.dubbio { color: var(--ink) }
 .nota.dubbio b { color: var(--gar) }
 .motivo { margin-top: 5px; color: var(--ink) }
-.nasce { margin-top: 4px; color: var(--soft) }
+.nasce { margin-top: 6px; color: var(--soft) }
+.nasce q { display: block; font: italic var(--f-m)/1.35 var(--serif); color: var(--gar) }
+.nota .fila { gap: 6px; margin-top: 8px }
+.nota .chip { padding: 0 12px; color: var(--ink) }
+.nota p .link { min-height: 0 }
+.controlla:focus { outline: 0 }
 .nota.dubbio::before,.glossa::before {
-  content: ""; position: absolute; left: -29px; top: 20px; width: 29px; height: 5px;
-  background: radial-gradient(circle at 2.5px 2.5px,var(--gar) 2.4px,transparent 2.9px) 0 0/5px 5px no-repeat,linear-gradient(var(--gar),var(--gar)) 4px 2px/25px 1.25px no-repeat;
+  --salto: max(var(--riga-y) - var(--nota-y),var(--nota-y) - var(--riga-y));
+  content: ""; position: absolute; left: -29px; top: calc(min(var(--riga-y),var(--nota-y)) - 2.5px); width: 15px; height: calc(var(--salto) + 5px);
+  background: radial-gradient(circle at 2.5px 2.5px,var(--gar) 2.4px,transparent 2.9px) 0 0/5px 5px no-repeat,linear-gradient(var(--gar),var(--gar)) 4px 2px/11px 1.25px no-repeat,linear-gradient(var(--gar),var(--gar)) 100% 2px/1.25px calc(100% - 3.75px) no-repeat;
 }
-.basso>:last-child::before { top: auto; bottom: 20px }
+.nota.dubbio::after,.glossa::after { content: ""; position: absolute; left: -15px; top: calc(var(--nota-y) - .5px); width: 15px; height: 1.25px; background: var(--gar) }
+.filo-giu::before { transform: scaleY(-1) }
 .glossa q { display: block; font: italic var(--f-doc)/1.35 var(--serif); color: var(--gar) }
 .glossa p { margin-top: 4px }
 .frase { display: block; margin-top: 8px }
@@ -509,7 +531,10 @@ main>.firme.interna { width: fit-content; border-radius: 99px }
 .lato .info { margin-left: 2px }
 .lato:has(.didascalia) { justify-content: flex-start }
 .firme .didascalia { margin-top: 100px; font-size: var(--f-s) }
-.dici { font-size: var(--f-s) }
+.lato.sx .didascalia { max-width: 34ch }
+.dici,.conto { font-size: var(--f-s) }
+.conto { margin-top: -8px }
+.conto .link { min-height: 0 }
 .lato.dx .didascalia { align-self: flex-end }
 /* Il giudizio: la domanda, il punto, il perché, le due risposte. Tutto parte dallo stesso margine. */
 .testo { display: flex; gap: 12px; align-items: center }
@@ -518,7 +543,13 @@ main>.firme.interna { width: fit-content; border-radius: 99px }
 .testo h2+p { margin-top: 3px }
 .intero { margin-top: -8px; font-size: var(--f-s); line-height: 1.45 }
 .stretto { display: none }
-:is(.perche,.scelte,.altrimenti,.torna-indietro) { max-width: 440px }
+:is(.perche,.sul-perche,.scelte,.altrimenti,.torna-indietro) { max-width: 440px }
+.lato .sul-perche { margin: -6px 0 0; padding: 0 16px; font-size: var(--f-s); line-height: 1.4 }
+.sul-perche:empty { display: none }
+.lato .sul-perche.manca { color: var(--rosso) }
+.sul-perche .link { min-height: 0 }
+/* I comandi dentro una riga di testo restano bassi, con attorno lo spazio per toccarli. */
+:is(.conto,.sul-perche,.nota p) .link::after { content: ""; position: absolute; inset: -4px -2px }
 @keyframes arrivo {
   from { opacity: .3 }
 }
@@ -545,12 +576,11 @@ main>.firme.interna { width: fit-content; border-radius: 99px }
 .stretta .lato:empty { display: none }
 .stretta .lato:not(:empty)+.lato { padding-top: 0 }
 .stretta .lato:has(+.lato:not(:empty)) { padding-bottom: 12px }
-.firme.stretta .didascalia { margin: 0 }
+.firme.stretta .didascalia { margin: 0 0 8px; max-width: none }
 .stretta .testo p { font-size: var(--f-m) }
 .stretta .stretto { display: block }
-.stretta .intero { order: 1; margin: 0; text-align: center; text-wrap: balance }
-.stretta .altrimenti { order: 2 }
-.stretta :is(.perche,.scelte,.altrimenti,.torna-indietro) { max-width: none }
+.stretta .intero { margin: 0 }
+.stretta :is(.perche,.sul-perche,.scelte,.altrimenti,.torna-indietro) { max-width: none }
 .stretta .esito {
   flex-direction: column; align-items: center; gap: 10px; width: min(600px,100%); margin: auto; padding: 8px 20px 18px;
   text-align: center;
@@ -561,6 +591,15 @@ main>.firme.interna { width: fit-content; border-radius: 99px }
 .torna-indietro { display: grid; gap: 10px }
 .torna-indietro .fila:first-of-type { flex-wrap: nowrap }
 .torna-indietro .campo { flex: 1; min-width: 0 }
+
+/* ---------- la soglia: che cosa ti aspetti, prima di vedere la bozza ---------- */
+.soglia { gap: 8px }
+.soglia>p { color: var(--soft) }
+.soglia h1 { max-width: 20ch }
+.soglia .corr { color: var(--ink); width: 100%; margin: 10px 0 6px; padding: 16px; border-radius: var(--r) }
+.soglia .corr textarea { margin: 0; font: 500 var(--f-m)/1.45 var(--sans); overflow: hidden }
+.soglia .corr p { color: var(--soft) }
+.soglia .fila { gap: 8px 18px }
 
 /* ---------- pagine ---------- */
 .pagina { width: min(1040px,100% - 40px); margin: 18px auto 72px }
@@ -618,6 +657,7 @@ main>.firme.interna { width: fit-content; border-radius: 99px }
 .idea b,.attesa b { color: var(--ink) }
 :is(.idea,.attesa) .campo { margin-top: 6px }
 .attesa .sr+.campo { margin-top: 0 }
+.idea small { display: block }
 .idea .campo { min-height: 38px; padding: 7px 15px; overflow: hidden }
 .attesa { display: flex; align-items: flex-end; gap: 8px; padding: 0 0 12px 46px }
 .attesa label { flex: 1 }
@@ -628,6 +668,8 @@ main>.firme.interna { width: fit-content; border-radius: 99px }
 .occasione .link { padding: 0 }
 .decisioni li { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 10px }
 .decisioni .fila { flex-wrap: nowrap }
+.percorso { padding: 4px 0 10px; display: grid; gap: 6px }
+.barretta { height: 6px; border-radius: 3px; background: linear-gradient(90deg,var(--tasto-p) calc(100%*var(--n)),var(--solco-2) 0) }
 .st-pronto:not(section) { color: var(--verde) }
 .lezione { display: block; padding: 10px 0; border-top: 1px solid var(--piega); color: inherit; text-decoration: none }
 :is(.lezione,.brevi,.regole,.caso) q { font: italic var(--f-doc)/1.38 var(--serif); color: var(--gar); text-wrap: pretty }
@@ -713,11 +755,13 @@ main>.firme.interna { width: fit-content; border-radius: 99px }
 .conferme .chip[aria-pressed=true] { background: var(--tasto-g); color: #fff }
 .conferme .link { margin-left: auto }
 /* Che cosa cambia per ogni cliente, in una riga di etichette. */
-.effetti { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; font-size: var(--f-s); line-height: 23px; color: var(--soft) }
+.caso .che-cambia { margin: 14px 0 6px; font-weight: 600; font-size: var(--f-s); color: var(--ink) }
+.effetti { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; font-size: var(--f-s); line-height: 23px; color: var(--soft) }
 .effetti li { padding: 0 11px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--piega) }
 .effetti b { color: var(--ink) }
 .effetti .applica { background: var(--gar-b); color: var(--gar); box-shadow: none }
 .effetti .applica b { color: inherit }
+.indicatori strong small { font: 500 var(--f-s)/1 var(--sans); letter-spacing: 0 }
 .indicatori { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-bottom: 14px; list-style: none }
 .indicatori>.carta { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; gap: 14px 16px; align-items: start }
 .indicatori>.carta+.carta { margin: 0 }
@@ -889,6 +933,17 @@ dialog.persone b,dialog.persone small { display: block }
 .aspetto { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 10px 4px 2px 12px; border-top: 1px solid var(--piega); font-size: var(--f-s); font-weight: 600 }
 .aspetto .gruppo button { padding: 0 11px }
 dialog.persone .fila { padding: 2px 12px 0 }
+dialog:is(.fonte,.livelli) { padding: 24px 28px 20px }
+dialog:is(.fonte,.livelli)>* { margin-top: 12px }
+dialog:is(.fonte,.livelli) h2 { margin: 0 }
+dialog.livelli>p { color: var(--soft) }
+dialog.livelli>p b { color: var(--ink) }
+dialog blockquote { margin-inline: 0; padding: 14px 18px; border-radius: var(--r-m); background: var(--solco); font: var(--f-doc)/1.5 var(--serif) }
+dialog.fonte .fila { justify-content: space-between }
+dialog.livelli .chip b { margin-right: 4px }
+.chip .verde { color: var(--verde) }
+.chip .giallo { color: var(--giallo) }
+.chip .rosso { color: var(--rosso) }
 dialog.per-ai { padding: 26px 28px 22px }
 dialog.per-ai p { color: var(--soft); margin: 4px 0 14px }
 dialog.per-ai pre {
@@ -933,7 +988,7 @@ dialog.per-ai pre {
   .tavola::before { inset: 0 0 -40px }
   .foglio { padding-left: 40px; padding-right: 40px }
   .margine { padding-left: 40px!important; padding-right: 40px!important }
-  .nota.dubbio::before,.glossa::before { display: none }
+  .nota.dubbio::before,.nota.dubbio::after,.glossa::before,.glossa::after { display: none }
   .margine.g { height: auto }
   .margine.basso { display: block; align-self: stretch; padding-bottom: 0 }
   .capo+.margine.g { padding-top: 10px; padding-bottom: 6px }
@@ -1026,6 +1081,8 @@ dialog.per-ai pre {
   .blocco { padding: 14px 18px 6px }
   .invito { padding: 12px 18px }
   .indicatori { grid-template-columns: minmax(0,1fr); gap: 12px; margin-bottom: 12px }
+  .soglia { width: calc(100% - 40px); margin: 5vh auto }
+  .soglia .btn { flex: 1 1 auto }
   .oggi,.due-colonne { gap: 12px }
   .carta+.carta,.blocco { margin-top: 12px }
 
@@ -1151,6 +1208,13 @@ dialog.per-ai pre {
   .info button { width: 19px; height: 19px }
   .info button::after { inset: -13px }
   .btn::after,.link::after,.chip::after,.muto::after,.chi-stretto::after,.interruttore::after,.torna::after,.indietro::after,.gruppo button::after,.vedi::after,.logo::after,#testa nav a::after { content: ""; position: absolute; inset: -5px -2px }
+  .rif button::after { inset: -17px -15px }
+  .apri-fonte::after { inset: -13px -4px -13px -18px }
+  ol.fonti li { padding-top: 9px; padding-bottom: 9px }
+  .fonte .gruppo button { min-width: 42px }
+  :is(.conto,.sul-perche,.nota p) .link::after { inset: -14px -4px }
+  #avviso button { position: relative; min-height: 34px }
+  #avviso button::after { content: ""; position: absolute; inset: -6px -4px }
   .lato-clienti a { min-height: 44px }
   .muto::after { inset: -4px }
   .vedi::after { inset: -13px 0 }
@@ -1159,6 +1223,8 @@ dialog.per-ai pre {
   .margine .corr textarea { font-size: var(--f-m) }
   .campo,.trova,:is(.attesa,.torna-indietro) .btn { min-height: 40px }
   .perche { min-height: 46px }
+  .perche :is(span,textarea) { padding: 10px 0 }
+  .perche textarea { font-size: var(--f-m); line-height: 1.45 }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after,::details-content,::backdrop { animation: none!important; transition: none!important }
@@ -1173,12 +1239,12 @@ dialog.per-ai pre {
   main { display: block }
   article.cliente { width: auto; margin: 0; padding: 0; border-radius: 0; box-shadow: none; font-size: 10.8pt; line-height: 1.42 }
   article.cliente h1 { font-size: 21pt }
-  article.cliente h2 { font-size: 12.4pt; padding-top: 11pt; break-after: avoid }
+  article.cliente h2 { font-size: 12.4pt; padding-top: 9pt; break-after: avoid }
   article.cliente table { font-size: 10pt }
   article.cliente th,article.cliente td { padding: 6pt 9pt 6pt 0 }
-  .origine { margin-top: 16pt; font-size: 9.4pt; line-height: 1.45; break-inside: avoid }
+  .origine { margin-top: 13pt; font-size: 9.4pt; line-height: 1.4; break-inside: avoid }
   .origine ol.fonti { font-size: 9.4pt }
   article.cliente footer { break-inside: avoid; margin-top: 4pt }
-  article.cliente footer .segni { height: 30mm }
+  article.cliente footer .segni { height: 27mm }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 }

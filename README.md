@@ -8,7 +8,7 @@
 
 ## [Apri l'applicazione](https://ptrcccni03-afk.github.io/doppia-firma/)
 
-Funziona da computer e da telefono, in chiaro e in scuro, senza installazione. Una demo guidata di circa un minuto mostra l'intero percorso.
+Funziona da computer e da telefono, in chiaro e in scuro, senza installazione. Una demo guidata di circa due minuti mostra l'intero percorso.
 
 <p>
   <a href="https://ptrcccni03-afk.github.io/doppia-firma/">
@@ -42,26 +42,27 @@ I ruoli seguono la competenza, non l'età: con l'esperienza un Pilota diventa Ga
 ## La demo, in sei tappe
 
 1. Scegliere «Comincia la demo guidata». **Anna**, il Pilota, scrive che cosa si aspetta e chiede la bozza di una lista di mercati.
-2. Anna rilegge la bozza, la firma e la manda a Marco.
-3. **Marco**, il Garante, decide sul punto che non coincide con ciò che si aspettava: toglierlo o tenerlo. La scelta è la firma.
+2. Anna rilegge la bozza, apre le fonti, risponde sul dato da controllare; poi firma e manda a Marco.
+3. **Marco**, il Garante, scrive che cosa si aspetta e solo dopo vede la bozza. Sul punto che non coincide decide: toglierlo o tenerlo, e perché. La scelta è la firma.
 4. La pagina per il cliente dice che cosa ha fatto l'AI, che cosa hanno fatto le persone e chi è il riferimento.
 5. In Officina **Luca**, il Referente AI, segna le conferme di Sara ed Elena: la correzione diventa una regola comune.
 6. La lista successiva, per il cliente Vela, arriva con la correzione già segnata: decide sempre una persona.
 
-In alto una guida dice a ogni tappa chi si sta impersonando e che cosa fare. Le spiegazioni si aprono dal simbolo «i». Un clic sul logo riporta alla pagina iniziale.
+Una guida dice a ogni tappa chi si sta impersonando e che cosa fare. Le spiegazioni si aprono dal simbolo «i». Un clic sul logo riporta alla pagina iniziale.
 
 ## Che cosa si può fare nell'applicazione
 
 - **Chiedere un documento**: lista di mercati, proposta, relazione di avanzamento, scheda opportunità o traccia per un primo incontro.
 - **Proteggere i dati**: importi, contatti e nomi riconosciuti vengono tolti dalla richiesta; contratti, stipendi e dati riservati fermano l'uso dell'AI.
-- **Rivedere e firmare**: l'applicazione mette in evidenza il punto da decidere e registra ogni correzione, con il nome di chi l'ha fatta.
+- **Controllare**: le fonti si aprono una per una; un dato stimato o proposto dall'AI chiede una risposta. Se resta senza, il cliente lo legge come stima o da confermare.
+- **Rivedere e firmare**: l'applicazione mette in evidenza il punto da decidere e registra ogni correzione, con il nome di chi l'ha fatta. Senza un perché la seconda firma non parte, e l'applicazione non lo scrive al posto di chi firma.
 - **Consegnare al cliente**: una pagina da stampare o condividere, con il contributo dell'AI e il riferimento per il cliente.
 - **Riutilizzare le correzioni**: quelle confermate diventano regole comuni per le bozze successive, nel loro ambito.
 - **Misurare il valore**: copertura, qualità, tempo netto e beneficio percepito. Usare più AI non è mai un obiettivo.
 
 ## Avvertenze
 
-- È un prototipo didattico. Nessun sistema di AI è collegato: le bozze sono già scritte.
+- È un prototipo didattico. Nessun sistema di AI è collegato: le bozze sono già scritte e non seguono i dettagli della richiesta. Se si nomina un altro paese, l'applicazione lo dice.
 - Persone, clienti, dati e fonti dell'applicazione sono inventati.
 - Le firme hanno valore dimostrativo e non legale.
 - Tutto resta nel browser. Meglio non inserire informazioni reali.
@@ -84,6 +85,7 @@ Lo schema è `principale.secondaria.correzione`; ogni versione ha il suo [tag](h
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.5.0 | 1 gennaio 2027 | Applicazione, dopo una prova d'uso simulata: la seconda firma vuole un perché, scritto da chi firma; prima di vedere la bozza ognuno scrive che cosa si aspetta; i dati da controllare chiedono una risposta e le fonti si aprono; un avviso se la richiesta parla di un altro paese; tre livelli, supplente, consegna vicina e scadenza delle regole in vista. Documenti e immagini aggiornati |
 | 1.4.0 | 31 dicembre 2026 | Metodo rivisto: le due firme dipendono dal peso del documento, con o senza AI; richieste pronte e assistente condiviso; percorso da Pilota a Garante; costo e condizioni per fermarsi; informazione al cliente in linea con la legge 132/2025. Applicazione, documenti e immagini aggiornati |
 | 1.3.0 | 28 dicembre 2026 | Applicazione: un pulsante in alto passa dal tema chiaro a quello scuro, anche dalla pagina iniziale sul telefono |
 | 1.2.9 | 28 dicembre 2026 | Paper completo: corretto un dato (19 punti percentuali, non 19%) |

@@ -76,12 +76,13 @@ const REGOLE = [
 /* ---------- documenti ----------
    Un documento è un elenco di blocchi:
      h  titolo · p  paragrafo · tab  tabella (th, tr) · li  elenco (num: numerato)
-     f  numeri delle fonti · poi  testo dopo la correzione · via  riga o punto che la correzione toglie
+     f  numeri delle fonti (estratti: che cosa dice ognuna, quando si apre) · poi  testo dopo la correzione · via  riga o punto che la correzione toglie
      regola  chiave della regola comune che ha portato lì quel testo · prima  testo che la regola sostituisce
    dubbio: dove l’AI è meno sicura (b blocco, r riga), la domanda, le due risposte. cliente: come lo si dice al cliente. se: «se lo togli…».
    idea: che cosa pensava il Pilota prima di usare l’AI · attesa: che cosa si aspetta il Garante prima di leggere.
-   resta: il perché di chi lascia il testo com’è, usato come esempio se nella demo non lo scrive nessuno.
-   note: altri punti da controllare; stima dice quale cella è un numero dell’AI senza fonte. Se un dato è una stima, il documento lo scrive, così lo sa anche il cliente. d(n) e m(n) danno il giorno e il mese a partire dalla bozza, il(n) aggiunge l’articolo, chiude(n) conta da oggi. */
+   resta: un perché d’esempio per chi lascia il testo com’è. Si vede nel campo prima di firmare, mai dopo.
+   note: i dati da controllare. Ognuna chiede una risposta: si lo lascia (conSi, se il testo cambia), no lo toglie (con, nella cella c). dopo: come si racconta la risposta.
+   Finché nessuno risponde il documento lo dichiara (resta: con quali parole), così lo sa anche il cliente; dillo: come glielo si spiega in fondo alla pagina. d(n) e m(n) danno il giorno e il mese a partire dalla bozza, il(n) aggiunge l’articolo, chiude(n) conta da oggi. */
 const ASSISTENZA = 'Contano tre cose: quanto cresce la domanda, quanto è difficile entrare e chi installa e ripara le macchine sul posto.';
 
 const mercati = o => ({
@@ -95,7 +96,7 @@ const mercati = o => ({
     { h: 'Prossimi passi' },
     { li: o.passi, num: true, via: 3 }
   ],
-  fonti: o.fonti,
+  fonti: o.fonti, estratti: o.estratti,
   dubbio: { b: 2, r: 3, no: 'Toglilo e firma', si: 'Tienilo e firma', ...o.dubbio },
   note: o.note, idea: o.idea, attesa: o.attesa
 });
@@ -114,12 +115,14 @@ const proposta = o => ({
     { p: 'Il preventivo vi arriva a parte, in un foglio separato.' }
   ],
   fonti: [...o.fonti, 'Progetti simili seguiti da noi, ultimi due anni'],
+  estratti: [...o.estratti, 'I primi risultati sono arrivati fra il quinto e il nono mese. Il numero di incontri cambia ogni volta.'],
   dubbio: {
     b: 4, chiede: o.chiede, t: 'La bozza promette un risultato che non dipende solo da noi.', no: 'Correggila e firma', si: 'Lasciala e firma', k: 'promessa', se: 'la correggi', resta: 'I primi contatti hanno già detto di sì a voce.',
     fatto: 'ha corretto la promessa sul risultato', tenuto: 'ha confermato la promessa sul risultato',
     cliente: { togli: 'ha corretto la bozza dell’AI, che prometteva un risultato: quello non dipende solo da noi.', tieni: 'ha confermato la promessa sul risultato, sapendo che non dipende solo da noi.' }
   },
-  note: [{ b: 2, r: 1, t: `Il numero di ${o.fasi[1][0].toLowerCase()} è una stima dell’AI: per questo c’è scritto «circa».` }],
+  note: [{ b: 2, r: 1, t: `Il numero di ${o.fasi[1][0].toLowerCase()} è una stima dell’AI: per questo c’è scritto «circa».`, si: 'Va bene', no: 'Togli il numero', c: 2, con: o.fasi[1][2].replace(/^Circa \S+ (\w)/, (_, x) => x.toUpperCase()), resta: 'circa', dillo: 'Dove leggete «circa», il numero è una sua stima, da confermare.',
+    dopo: ['ha lasciato «circa» accanto al numero', 'ha tolto il numero stimato'] }],
   idea: 'Sei mesi in tre fasi, con un risultato chiaro alla fine.', attesa: 'Che cosa facciamo e in che ordine. Nessuna promessa che non dipende da noi.'
 });
 
@@ -133,15 +136,18 @@ const relazione = o => ({ d, m, il }) => ({
     { h: 'Da tenere d’occhio' },
     { p: o.piano, poi: o.chiaro(il), f: [2] },
     { h: 'Che cosa vi chiediamo' },
-    { p: `Confermare ${o.chiediamo}. Vi proponiamo di farlo entro ${il(10)}.` }
+    { p: `Confermare ${o.chiediamo}. Vi proponiamo di farlo entro ${il(10)}, data da confermare.` }
   ],
   fonti: [`Piano delle attività, ${d(-1)}`, `${o.mail[0]}, ${d(o.mail[1])}`, `${o.verbale[0]}, ${d(o.verbale[1])}`],
+  estratti: ['Due attività finite, una in corso, una da iniziare. Le date sono quelle della tabella.', o.mail[2], `${o.verbale[2]} Di una data per la conferma non si parla.`],
   dubbio: {
     b: 4, chiede: 'Il ritardo resta scritto così?', t: o.dubbio, no: 'Correggilo e firma', si: 'Lascialo e firma', k: 'ritardo', se: 'lo correggi', resta: 'Ho già chiamato il cliente: il ritardo lo conosce.',
     fatto: 'ha scritto il ritardo fra i rischi', tenuto: 'ha lasciato il testo della bozza',
     cliente: { togli: 'ha scritto chiaro il rischio, che la bozza dell’AI lasciava in ombra.', tieni: `ha lasciato il testo della bozza, sapendo che ${o.ma}.` }
   },
-  note: [{ b: 6, t: 'La data l’ha proposta l’AI: nel verbale non c’è. Va bene?' }],
+  note: [{ b: 6, t: `La data l’ha proposta l’AI: nel ${o.verbale[0].split(' ')[0].toLowerCase()} non c’è. Va bene?`, si: 'Va bene', no: 'Togli la data', resta: 'data da confermare', dillo: 'La data da confermare è una sua proposta.',
+    conSi: `Confermare ${o.chiediamo}. Vi proponiamo di farlo entro ${il(10)}.`, con: `Confermare ${o.chiediamo}. La data la scegliamo insieme.`,
+    dopo: ['ha confermato la data proposta dall’AI', 'ha tolto la data proposta dall’AI'] }],
   idea: 'Il lavoro procede: due attività finite, una in corso.', attesa: 'Che cosa è in ritardo, e che cosa facciamo se non si sblocca.'
 });
 
@@ -158,13 +164,13 @@ const opportunita = o => ({ m, chiude }) => ({
     { h: 'Primo passo' },
     { p: o.passo, poi: o.poi }
   ],
-  fonti: o.fonti,
+  fonti: o.fonti, estratti: o.estratti,
   dubbio: {
     b: 8, chiede: 'Il primo passo resta questo?', t: 'Una mail a freddo a chi non ci conosce può bruciare l’occasione.', no: 'Cambialo e firma', si: 'Tienilo e firma', k: 'sede', se: 'lo cambi', resta: 'Chi riceve la mail ci conosce già, e il tempo è poco.',
     fatto: 'ha cambiato il primo passo: prima si sente la sede più vicina', tenuto: 'ha confermato il primo passo',
     cliente: { togli: 'ha cambiato il primo passo: chi è sul posto conosce le persone, quindi sentiamo prima la nostra sede.', tieni: 'ha confermato il primo passo: scriviamo subito, senza sentire prima la nostra sede.' }
   },
-  note: [{ b: 2, t: o.nota }],
+  note: [{ b: 2, ...o.nota }],
   idea: 'Può interessare. Chiude fra poche settimane: meglio muoversi subito.', attesa: 'Chi conosciamo già sul posto, prima di scrivere a uno sconosciuto.'
 });
 
@@ -185,9 +191,10 @@ const DOCUMENTI = {
       come: ASSISTENZA,
       passi: ['Polonia: incontrare due distributori entro due mesi.', 'Marocco: chiedere tempi e costi della certificazione.', 'Canada: scegliere una provincia da cui partire.', 'Vietnam: cercare un agente e un’officina.'],
       fonti: ['Flussi commerciali, macchine per imballaggio, ultimi tre anni', 'Elenco dei centri di assistenza, ricevuto da Faro', 'Schede paese su norme e certificazioni'],
+      estratti: ['Crescita media all’anno: Polonia 6%, Canada 4%, Vietnam 14%. Per il Marocco il dato non c’è.', 'Polonia e Canada: un’officina partner. Marocco: un tecnico. Vietnam: nessuno.', 'Polonia: molti concorrenti. Marocco: certificazione in circa quattro mesi. Canada: norme diverse fra province. Vietnam: si vince sul prezzo.'],
       dubbio: { chiede: 'Il Vietnam resta nella lista?', t: 'Il Vietnam ha domanda alta, ma nessuna assistenza sul posto.', se: 'lo togli', k: 'assistenza', resta: 'È una lista di paesi da studiare: in tre mesi vediamo se si può formare un’officina.', fatto: 'ha tolto il Vietnam dalla prima lista', tenuto: 'ha lasciato il Vietnam nella lista',
         cliente: { togli: 'ha tolto il Vietnam dalla prima lista, anche se cresce più degli altri: sul posto nessuno può riparare le macchine.', tieni: 'ha lasciato il Vietnam nella lista, sapendo che sul posto nessuno può ancora riparare le macchine.' } },
-      note: [{ b: 2, r: 1, stima: 1, t: 'Marocco: la crescita è una stima dell’AI, non un dato.' }]
+      note: [{ b: 2, r: 1, t: 'Marocco: la crescita è una stima dell’AI, non un dato.', si: 'Va bene', no: 'Togli il numero', c: 1, con: 'Da verificare', resta: 'stima', dillo: 'Dove leggete «stima», il numero è suo, da confermare.', dopo: ['ha lasciato «stima» accanto al numero', 'ha tolto il numero senza fonte'] }]
     }),
     vela: mercati({
       sotto: 'Prima lista di paesi per le linee di imbottigliamento',
@@ -204,9 +211,10 @@ const DOCUMENTI = {
       come: ASSISTENZA,
       passi: ['Grecia: visitare tre cantine entro due mesi.', 'Cile: fissare con il partner i tempi di intervento.', 'Romania: chiedere garanzie sui pagamenti.', 'Perù: cercare un importatore e un tecnico.'],
       fonti: ['Flussi commerciali, linee di imbottigliamento, ultimi tre anni', 'Elenco dei tecnici formati, ricevuto da Vela', 'Schede paese su dogane e pagamenti'],
+      estratti: ['Crescita media all’anno: Grecia 5%, Cile 8%, Romania 7%, Perù 13%.', 'Grecia: due tecnici formati. Romania: un’officina partner. Cile: un partner locale. Perù: nessuno.', 'Grecia: ordini piccoli. Cile: concorrenti già forti. Romania: pagamenti lenti, ma i casi sono solo due. Perù: tempi lunghi in dogana.'],
       dubbio: { chiede: 'Il Perù resta nella lista?', t: 'Il Perù ha domanda alta, ma nessuna assistenza sul posto.', se: 'lo togli', k: 'assistenza', resta: 'Il passo successivo è proprio cercare un tecnico: in tre mesi sapremo se c’è.', fatto: 'ha tolto il Perù dalla prima lista', tenuto: 'ha lasciato il Perù nella lista',
         cliente: { togli: 'ha tolto il Perù dalla prima lista, anche se cresce più degli altri: sul posto nessuno può riparare le linee.', tieni: 'ha lasciato il Perù nella lista, sapendo che sul posto nessuno può ancora riparare le linee.' } },
-      note: [{ b: 2, r: 2, t: 'Romania: i pagamenti lenti vengono da due soli casi.' }]
+      note: [{ b: 2, r: 2, t: 'Romania: i pagamenti lenti vengono da due soli casi.', si: 'Va bene', no: 'Togli il dato', c: 2, con: 'Da verificare', resta: 'in due casi', dopo: ['ha lasciato il dato, con scritto «in due casi»', 'ha tolto il dato sui pagamenti'] }]
     }),
     olmo: mercati({
       sotto: 'Prima lista di paesi per le conserve',
@@ -223,9 +231,10 @@ const DOCUMENTI = {
       come: 'Contano tre cose: quanto cresce la domanda, quanto è difficile entrare e se il prodotto può partire così com’è.',
       passi: ['Germania: contattare cinque negozi specializzati entro un mese.', 'Canada: preparare l’etichetta in due lingue.', 'Svezia: scegliere un importatore.', 'Giappone: far analizzare le due ricette.'],
       fonti: ['Flussi commerciali, conserve vegetali, ultimi tre anni', 'Ricette ed etichette, ricevute da Olmo', 'Schede paese su etichette e controlli'],
+      estratti: ['Crescita media all’anno: Germania 3%, Canada 6%, Svezia 4%, Giappone 10%.', 'Per la Germania va bene tutto. Per Canada e Svezia cambia solo l’etichetta. Per il Giappone vanno cambiate due ricette.', 'Germania: prezzi bassi, da un solo listino. Canada: etichette in due lingue. Svezia: pochi importatori. Giappone: controlli lunghi all’arrivo.'],
       dubbio: { chiede: 'Il Giappone resta nella lista?', t: 'Il Giappone cresce molto, ma obbliga a cambiare due ricette.', se: 'lo togli', k: 'ricetta', resta: 'Olmo è disposta a cambiare due ricette, se gli ordini ci sono.', fatto: 'ha tolto il Giappone dalla prima lista', tenuto: 'ha lasciato il Giappone nella lista',
         cliente: { togli: 'ha tolto il Giappone dalla prima lista, anche se cresce più degli altri: obbliga a cambiare due ricette.', tieni: 'ha lasciato il Giappone nella lista, sapendo che obbliga a cambiare due ricette.' } },
-      note: [{ b: 2, r: 0, t: 'Germania: i prezzi vengono da un solo listino.' }]
+      note: [{ b: 2, r: 0, t: 'Germania: i prezzi vengono da un solo listino.', si: 'Va bene', no: 'Togli il dato', c: 2, con: 'Da verificare', resta: 'da un solo listino', dopo: ['ha lasciato il dato, con scritto «da un solo listino»', 'ha tolto il dato sui prezzi'] }]
     }),
     quarzo: mercati({
       sotto: 'Prima lista di paesi per la ceramica da costruzione',
@@ -242,9 +251,10 @@ const DOCUMENTI = {
       come: 'Contano tre cose: quanto cresce la domanda, quanto è difficile entrare e chi posa il materiale sul posto.',
       passi: ['Austria: incontrare due imprese di costruzione entro un mese.', 'Francia: capire dove i produttori locali sono più deboli.', 'Canada: calcolare il costo del trasporto.', 'Emirati: cercare un’impresa di posa.'],
       fonti: ['Flussi commerciali, piastrelle e rivestimenti, ultimi tre anni', 'Elenco dei posatori formati, ricevuto da Quarzo', 'Schede paese su gare e trasporti'],
+      estratti: ['Crescita media all’anno: Austria 3%, Francia 2%, Canada 5%, Emirati 11%.', 'Austria e Francia: posatori già formati. Canada: un partner. Emirati: nessuno.', 'Austria: mercato piccolo. Francia: produttori locali forti. Emirati: gare con tempi lunghi. Canada: trasporto lungo, il costo non è indicato.'],
       dubbio: { chiede: 'Gli Emirati restano nella lista?', t: 'Gli Emirati hanno domanda alta, ma nessuno che posi il materiale.', no: 'Toglili e firma', si: 'Tienili e firma', se: 'li togli', k: 'posa', simile: 'assistenza', resta: 'Un’impresa di posa si può formare: prima vediamo quanto vale il mercato.', fatto: 'ha tolto gli Emirati dalla prima lista', tenuto: 'ha lasciato gli Emirati nella lista',
         cliente: { togli: 'ha tolto gli Emirati dalla prima lista, anche se crescono più degli altri: sul posto nessuno può posare il materiale.', tieni: 'ha lasciato gli Emirati nella lista, sapendo che sul posto nessuno può ancora posare il materiale.' } },
-      note: [{ b: 2, r: 2, t: 'Canada: l’AI non ha trovato il costo del trasporto.' }]
+      note: [{ b: 2, r: 2, t: 'Canada: l’AI non ha trovato il costo del trasporto, e lo scrive.', si: 'Va bene', resta: 'costo da calcolare', dopo: ['ha lasciato scritto «costo da calcolare»'] }]
     })
   },
 
@@ -258,7 +268,8 @@ const DOCUMENTI = {
       extra: [{ p: 'Se un distributore chiederà l’esclusiva, prima controlleremo quali zone copre davvero.', regola: 'esclusiva' }],
       serve: ['Una persona tecnica che risponda entro due giorni.', 'I manuali in inglese.', 'Una vostra persona agli incontri.'],
       chiede: 'La promessa dei due accordi resta così?',
-      fonti: ['Vendite degli ultimi tre anni, ricevute da Faro', 'Elenco degli espositori, ultima fiera di settore']
+      fonti: ['Vendite degli ultimi tre anni, ricevute da Faro', 'Elenco degli espositori, ultima fiera di settore'],
+      estratti: ['In Italia le vendite crescono. All’estero ci sono solo ordini isolati: nessun distributore.', 'Dodici distributori polacchi trattano macchine per imballaggio.']
     }),
     vela: proposta({
       titolo: 'Vendere alle cantine in Grecia', f: [1, 2],
@@ -268,7 +279,8 @@ const DOCUMENTI = {
       poi: 'Puntiamo a tre offerte entro sei mesi. L’ordine lo decide la cantina: ogni mese vi diremo a che punto siamo.',
       serve: ['Un tecnico disponibile per le visite.', 'Il catalogo in inglese.', 'I tempi di consegna aggiornati.'],
       chiede: 'La promessa dei tre ordini resta così?',
-      fonti: ['Elenco dei tecnici formati, ricevuto da Vela', 'Elenco delle cantine, associazione di settore']
+      fonti: ['Elenco dei tecnici formati, ricevuto da Vela', 'Elenco delle cantine, associazione di settore'],
+      estratti: ['Grecia: due tecnici formati.', 'Quindici cantine greche hanno in programma impianti nuovi.']
     }),
     olmo: proposta({
       titolo: 'Entrare nei negozi in Germania', f: [1],
@@ -278,7 +290,8 @@ const DOCUMENTI = {
       poi: 'Puntiamo a ordini regolari da cinque negozi entro sei mesi. La scelta spetta a loro: ogni mese vi diremo a che punto siamo.',
       serve: ['Una persona che risponda entro due giorni.', 'I listini aggiornati.', 'Dieci campioni per gli incontri.'],
       chiede: 'La promessa dei cinque negozi resta così?',
-      fonti: ['Richieste ricevute dall’estero, inviate da Olmo', 'Elenco dei negozi specializzati, ultima fiera di settore']
+      fonti: ['Richieste ricevute dall’estero, inviate da Olmo', 'Elenco dei negozi specializzati, ultima fiera di settore'],
+      estratti: ['Dalla Germania arrivano richieste tutti i mesi. Una su tre ha avuto risposta.', 'Venti negozi tedeschi specializzati, con un contatto ciascuno.']
     }),
     quarzo: proposta({
       titolo: 'Entrare nei cantieri in Austria', f: [1, 2],
@@ -288,7 +301,8 @@ const DOCUMENTI = {
       poi: 'Puntiamo al primo cantiere entro sei mesi. Le imprese hanno i loro tempi: ogni mese vi diremo a che punto siamo.',
       serve: ['Un tecnico per le domande dei progettisti.', 'Le schede dei prodotti in tedesco.', 'Un campionario per gli incontri.'],
       chiede: 'La promessa sul cantiere resta così?',
-      fonti: ['Elenco dei posatori formati, ricevuto da Quarzo', 'Permessi di costruzione in Austria, ultimi due anni']
+      fonti: ['Elenco dei posatori formati, ricevuto da Quarzo', 'Permessi di costruzione in Austria, ultimi due anni'],
+      estratti: ['Austria: posatori già formati.', 'Le ristrutturazioni aumentano da due anni. Dieci imprese seguono i lavori più grandi.']
     })
   },
 
@@ -299,7 +313,7 @@ const DOCUMENTI = {
       piano: 'Il secondo distributore risponderà a breve.',
       chiaro: il => `Rischio: il secondo distributore non risponde da quattro settimane. Se non lo fa entro ${il(14)}, passiamo al quarto dell’elenco.`,
       dubbio: 'Il distributore tace da quattro settimane. La bozza dice «risponderà a breve».',
-      chiediamo: 'chi accoglierà i distributori nella vostra sede', mail: ['Ultima mail ai distributori', -28], verbale: ['Resoconto degli incontri', -32]
+      chiediamo: 'chi accoglierà i distributori nella vostra sede', mail: ['Ultima mail ai distributori', -28, 'Al secondo distributore abbiamo scritto quattro settimane fa. Non ha risposto.'], verbale: ['Resoconto degli incontri', -32, 'Tre distributori incontrati.']
     }),
     vela: relazione({
       paese: 'Grecia', breve: 'Il lavoro con le cantine in Grecia procede', ma: 'i manuali sono in ritardo di un mese',
@@ -307,7 +321,7 @@ const DOCUMENTI = {
       piano: 'La traduzione dei manuali richiede qualche rifinitura.',
       chiaro: il => `Rischio: la traduzione dei manuali è in ritardo di un mese. Se non arriva entro ${il(20)}, la prima offerta non può partire.`,
       dubbio: 'La traduzione è in ritardo di un mese. La bozza parla di «qualche rifinitura».',
-      chiediamo: 'chi controllerà i manuali tradotti', mail: ['Mail del traduttore', -3], verbale: ['Resoconto delle visite', -8]
+      chiediamo: 'chi controllerà i manuali tradotti', mail: ['Mail del traduttore', -3, 'I manuali saranno pronti con un mese di ritardo.'], verbale: ['Resoconto delle visite', -8, 'Tre cantine visitate.']
     }),
     olmo: relazione({
       paese: 'Germania', breve: 'Il lavoro con i negozi in Germania procede', ma: 'i campioni sono in ritardo di due settimane',
@@ -315,7 +329,7 @@ const DOCUMENTI = {
       piano: 'I campioni sono quasi pronti.',
       chiaro: il => `Rischio: i campioni sono in ritardo di due settimane. Se non partono entro ${il(16)}, il primo ordine slitta di un mese.`,
       dubbio: 'I campioni sono in ritardo di due settimane. La bozza li dà per «quasi pronti».',
-      chiediamo: 'chi spedirà i campioni', mail: ['Mail dalla vostra produzione', -3], verbale: ['Resoconto degli incontri', -8]
+      chiediamo: 'chi spedirà i campioni', mail: ['Mail dalla vostra produzione', -3, 'I campioni partiranno con due settimane di ritardo.'], verbale: ['Resoconto degli incontri', -8, 'Quattro negozi incontrati.']
     }),
     quarzo: relazione({
       paese: 'Austria', breve: 'Il lavoro per entrare in Austria procede', ma: 'i certificati sono in ritardo di tre settimane',
@@ -323,7 +337,7 @@ const DOCUMENTI = {
       piano: 'Il laboratorio consegnerà i certificati con qualche giorno di margine.',
       chiaro: il => `Rischio: il laboratorio è in ritardo di tre settimane. Se i certificati non arrivano entro ${il(24)}, il cantiere di prova slitta di un mese.`,
       dubbio: 'Il laboratorio è in ritardo di tre settimane. La bozza parla di «qualche giorno di margine».',
-      chiediamo: 'chi seguirà il cantiere di prova', mail: ['Mail del laboratorio', -3], verbale: ['Verbale dell’ultimo incontro', -8]
+      chiediamo: 'chi seguirà il cantiere di prova', mail: ['Mail del laboratorio', -3, 'I certificati arriveranno con tre settimane di ritardo.'], verbale: ['Verbale dell’ultimo incontro', -8, 'Il campionario in tedesco è pronto.']
     })
   },
 
@@ -336,8 +350,9 @@ const DOCUMENTI = {
       impegno: ['Lo spazio più piccolo costa 6.000 euro, trasporto e viaggio esclusi.', 'Un tecnico in fiera per tre giorni.', { t: 'Sei incontri già fissati prima di partire.', regola: 'fiera' }],
       passo: 'Scriviamo subito all’organizzatore indicato nell’avviso.',
       poi: 'Sentiamo prima la nostra sede più vicina, che conosce l’organizzatore. Entro una settimana vi diciamo come muovervi.',
-      nota: 'Quaranta distributori: il numero viene dal catalogo, non da un controllo.',
-      fonti: ['Avviso dell’organizzatore', 'Catalogo degli espositori, ultima edizione']
+      nota: { t: 'Quaranta distributori: il numero viene dal catalogo, non da un controllo.', si: 'Va bene', no: 'Togli il numero', con: 'Cercate distributori fuori dall’Italia. All’ultima edizione c’erano distributori che trattano macchine come le vostre.', resta: 'secondo il catalogo', dopo: ['ha lasciato il numero, con scritto «secondo il catalogo»', 'ha tolto il numero dei distributori'] },
+      fonti: ['Avviso dell’organizzatore', 'Catalogo degli espositori, ultima edizione'],
+      estratti: ['Spazio per nuovi espositori a Casablanca: il più piccolo costa 6.000 euro. Servono una macchina da mostrare e il catalogo in francese.', 'Quaranta distributori di macchine per imballaggio. È l’elenco dell’edizione passata.']
     }),
     vela: opportunita({
       titolo: 'Cantine che rinnovano in Cile', giorni: 28,
@@ -347,8 +362,9 @@ const DOCUMENTI = {
       impegno: ['Una persona per due settimane, per l’offerta.', 'Un viaggio di quattro giorni, se passate la prima scelta.'],
       passo: 'Scriviamo subito al presidente del consorzio.',
       poi: 'Sentiamo prima la nostra sede più vicina, che conosce il consorzio. Entro una settimana vi diciamo come muovervi.',
-      nota: 'Le quantità sono lette dall’avviso: vanno confermate.',
-      fonti: ['Avviso del consorzio', 'Catalogo delle linee, ricevuto da Vela']
+      nota: { t: 'Le quantità sono lette dall’avviso: vanno confermate.', si: 'Va bene', no: 'Togli il confronto', con: 'Un partner può seguire le riparazioni.', resta: 'è da confermare', dopo: ['ha lasciato scritto «è da confermare»', 'ha tolto il confronto fra le linee'] },
+      fonti: ['Avviso del consorzio', 'Catalogo delle linee, ricevuto da Vela'],
+      estratti: ['Dodici linee da rinnovare. Chiedono assistenza in Cile, offerta in spagnolo, consegna in otto mesi.', 'Le linee medie vanno bene, se le quantità dell’avviso sono giuste.']
     }),
     olmo: opportunita({
       titolo: 'Negozi di qualità in Canada', giorni: 55,
@@ -358,8 +374,9 @@ const DOCUMENTI = {
       impegno: ['Una persona per una settimana, per la candidatura.', 'Il costo delle etichette nuove, da chiedere allo studio grafico.'],
       passo: 'Scriviamo subito al responsabile degli acquisti.',
       poi: 'Sentiamo prima la nostra sede più vicina, che conosce la catena. Entro una settimana vi diciamo come muovervi.',
-      nota: 'La fascia di prezzo è dedotta dal catalogo.',
-      fonti: ['Avviso della catena', 'Listino, ricevuto da Olmo']
+      nota: { t: 'La fascia di prezzo è dedotta dal loro catalogo.', si: 'Va bene', no: 'Togli la frase', con: 'Gli ordini minimi sono piccoli.', resta: 'sembra la vostra', dopo: ['ha lasciato scritto «sembra la vostra»', 'ha tolto la frase sui prezzi'] },
+      fonti: ['Avviso e catalogo della catena', 'Listino, ricevuto da Olmo'],
+      estratti: ['Conserve di fascia alta, ordini minimi piccoli. Chiedono etichette in inglese e francese, tre campioni, consegna in sei settimane.', 'I prezzi di Olmo sono di fascia alta. Quelli della catena qui non ci sono.']
     }),
     quarzo: opportunita({
       titolo: 'Scuole da ristrutturare in Austria', giorni: 47,
@@ -369,8 +386,9 @@ const DOCUMENTI = {
       impegno: ['Una persona per tre settimane, per i documenti.', 'Un posatore disponibile per il sopralluogo.'],
       passo: 'Scriviamo subito all’ufficio indicato nel bando.',
       poi: 'Sentiamo prima la nostra sede più vicina, che conosce le imprese del posto. Entro una settimana vi proponiamo il capofila.',
-      nota: 'Il bando è lungo 60 pagine: l’AI ha letto solo il riassunto.',
-      fonti: ['Testo del bando, riassunto', 'Elenco dei posatori formati, ricevuto da Quarzo']
+      nota: { t: 'Il bando è lungo 60 pagine: l’AI ha letto solo il riassunto, e lo scrive.', si: 'Va bene', resta: 'secondo il riassunto', dopo: ['ha lasciato scritto «secondo il riassunto»'] },
+      fonti: ['Testo del bando, riassunto', 'Elenco dei posatori formati, ricevuto da Quarzo'],
+      estratti: ['Dodici scuole. Servono un’impresa del posto come capofila, i certificati dei prodotti e due cantieri simili già finiti. Conta avere posatori formati.', 'Austria: posatori già formati.']
     })
   }
 };
@@ -386,7 +404,7 @@ DOCUMENTI.traccia = Object.fromEntries(Object.entries(CLIENTI).map(([k, c]) => [
     { h: 'Da ricordare' },
     { p: 'Ascoltare più che parlare, e segnare le parole che usano.' }
   ],
-  fonti: ['Sito dell’impresa', 'Notizie pubbliche']
+  fonti: ['Sito dell’impresa', 'Notizie pubbliche'], estratti: [`Di che cosa si occupa: ${c.fa}.`, 'Niente di nuovo che cambi le domande.']
 }]));
 
 /* Le opportunità con una scadenza, per la pagina Oggi e per quella dei clienti. */
@@ -398,17 +416,22 @@ const OPPORTUNITA = [
 ];
 
 /* ---------- lavori già presenti ----------
-   ore: quante ore d’ufficio fa è successo. scelta: togli o tieni, come ha deciso il Garante. */
+   ore: quante ore d’ufficio fa è successo. scelta: togli o tieni, come ha deciso il Garante.
+   risposte: il Pilota ha già risposto sui dati da controllare. aperte: le fonti che ha aperto, se non sono tutte. */
 const LAVORI = [
-  { id: 'L-041', tipo: 'relazione', cl: 'vela', p: 'sara', g: 'marco', st: 'garante', ore: 4.3, firmaP: 3.4 },
-  { id: 'L-040', tipo: 'proposta', cl: 'olmo', p: 'anna', g: 'sara', st: 'garante', ore: 6.6, firmaP: 5.8 },
-  { id: 'L-039', tipo: 'mercati', cl: 'quarzo', p: 'sara', g: 'elena', st: 'garante', ore: 12.4, firmaP: 11.6, passato: { da: 'marco', ore: 2.6 } },
+  { id: 'L-041', tipo: 'relazione', cl: 'vela', p: 'sara', g: 'marco', st: 'garante', ore: 4.3, firmaP: 3.4, aperte: [1, 2] },
+  { id: 'L-040', tipo: 'proposta', cl: 'olmo', p: 'anna', g: 'sara', st: 'garante', ore: 6.6, firmaP: 5.8, risposte: true },
+  { id: 'L-039', tipo: 'mercati', cl: 'quarzo', p: 'sara', g: 'elena', st: 'garante', ore: 12.4, firmaP: 11.6, risposte: true, passato: { da: 'marco', ore: 2.6 } },
   { id: 'L-038', tipo: 'relazione', cl: 'quarzo', p: 'sara', g: 'marco', st: 'bozza', ore: 17.2, firmaP: 16.5, rimando: { da: 'marco', t: 'La data del cantiere non torna. Sentite il laboratorio.', ore: 8.7 } },
-  { id: 'L-037', tipo: 'mercati', cl: 'olmo', p: 'anna', g: 'sara', st: 'pronto', ore: 20.8, firmaP: 20.1, firmaG: 12.9, scelta: 'togli' },
-  { id: 'L-036', tipo: 'opportunita', cl: 'vela', p: 'marco', g: 'elena', st: 'pronto', ore: 25.5, firmaP: 24.7, firmaG: 21.2, scelta: 'togli', regola: 'sede' },
-  { id: 'L-035', tipo: 'opportunita', cl: 'olmo', p: 'anna', g: 'sara', st: 'pronto', ore: 34.6, firmaP: 33.9, firmaG: 27.3, scelta: 'togli', regola: 'sede' },
+  { id: 'L-037', tipo: 'mercati', cl: 'olmo', p: 'anna', g: 'sara', st: 'pronto', ore: 20.8, firmaP: 20.1, firmaG: 12.9, scelta: 'togli', risposte: true },
+  { id: 'L-036', tipo: 'opportunita', cl: 'vela', p: 'marco', g: 'elena', st: 'pronto', ore: 25.5, firmaP: 24.7, firmaG: 21.2, scelta: 'togli', regola: 'sede', risposte: true },
+  { id: 'L-035', tipo: 'opportunita', cl: 'olmo', p: 'anna', g: 'sara', st: 'pronto', ore: 34.6, firmaP: 33.9, firmaG: 27.3, scelta: 'togli', regola: 'sede', risposte: true },
   { id: 'L-033', tipo: 'traccia', cl: 'olmo', p: 'sara', st: 'interno', ore: 43.8 }
 ];
+
+/* ---------- da Pilota a Garante ----------
+   Dieci ipotesi confermate, e il Pilota diventa supplente. La soglia è da tarare; il conto lo vedono solo lui e il suo Garante. */
+const PERCORSO = { pilota: 'anna', garante: 'marco', fatte: 6, meta: 10 };
 
 /* ---------- andamento, numeri inventati ----------
    I quattro indicatori sono quelli del metodo, su tre mesi già chiusi: una firma messa in fretta oggi non li fa salire.
