@@ -55,7 +55,7 @@ Una guida dice a ogni tappa chi si sta impersonando e che cosa fare. Le spiegazi
 - **Chiedere un documento**: lista di mercati, proposta, relazione di avanzamento, scheda opportunità o traccia per un primo incontro.
 - **Proteggere i dati**: importi, contatti e nomi riconosciuti vengono tolti dalla richiesta; contratti, stipendi e dati riservati fermano l'uso dell'AI.
 - **Controllare**: le fonti si aprono una per una; un dato stimato o proposto dall'AI chiede una risposta. Se resta senza, il cliente lo legge come stima o da confermare.
-- **Rivedere e firmare**: l'applicazione mette in evidenza il punto da decidere e registra ogni correzione, con il nome di chi l'ha fatta. Senza un perché la seconda firma non parte, e l'applicazione non lo scrive al posto di chi firma.
+- **Rivedere e firmare**: l'applicazione mette in evidenza il punto da decidere e registra ogni correzione, con il nome di chi l'ha fatta. Senza un perché la seconda firma non parte; nella demo ce n'è già uno d'esempio, e si può cambiare.
 - **Consegnare al cliente**: una pagina da stampare o condividere, con il contributo dell'AI e il riferimento per il cliente.
 - **Riutilizzare le correzioni**: quelle confermate diventano regole comuni per le bozze successive, nel loro ambito.
 - **Misurare il valore**: copertura, qualità, tempo netto e beneficio percepito. Usare più AI non è mai un obiettivo.
@@ -85,6 +85,7 @@ Lo schema è `principale.secondaria.correzione`; ogni versione ha il suo [tag](h
 
 | Versione | Data | Contenuto |
 |---|---|---|
+| 1.5.1 | 2 gennaio 2027 | Applicazione, dopo l'ultima revisione: la guida arriva in fondo anche scegliendo «Solo Faro»; al telefono «Da verificare» resta nello schermo; quattro testi più chiari. Paper finale e paper completo aggiornati |
 | 1.5.0 | 1 gennaio 2027 | Applicazione, dopo una prova d'uso simulata: la seconda firma vuole un perché, scritto da chi firma; prima di vedere la bozza ognuno scrive che cosa si aspetta; i dati da controllare chiedono una risposta e le fonti si aprono; un avviso se la richiesta parla di un altro paese; tre livelli, supplente, consegna vicina e scadenza delle regole in vista. Documenti e immagini aggiornati |
 | 1.4.0 | 31 dicembre 2026 | Metodo rivisto: le due firme dipendono dal peso del documento, con o senza AI; richieste pronte e assistente condiviso; percorso da Pilota a Garante; costo e condizioni per fermarsi; informazione al cliente in linea con la legge 132/2025. Applicazione, documenti e immagini aggiornati |
 | 1.3.0 | 28 dicembre 2026 | Applicazione: un pulsante in alto passa dal tema chiaro a quello scuro, anche dalla pagina iniziale sul telefono |

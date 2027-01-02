@@ -692,7 +692,7 @@ function paginaCliente(id) {
       <p><b>Il vostro riferimento.</b> ${G}, per tutto il documento: ${l.g === 'elena' ? 'è nella direzione dello studio' : perche(l.g, l.tipo, l.cl)}. Un dubbio? ${l.g}@studio.example</p></div>
       <ol class="fonti">${doc.fonti.map(f => `<li>${h(f.replace(new RegExp(` da ${C.n}$`), ' da voi'))}</li>`).join('')}</ol></section>
     <footer>${rigaSvg(l.id, { W: 640, H: 128, R: 56, cy: 62, bordo: 14, scala: .62, base: 76, p: l.p, g: l.g })}
-      <div class="coppia"><p><b>${P}</b> ha preparato la bozza con l’AI</p><p><b>${G}</b> ne risponde con voi</p></div>
+      <div class="coppia"><p><b>${P}</b> ha preparato la bozza con l’AI</p><p><b>${G}</b> ne risponde davanti a voi</p></div>
       <p class="esempio">${l.id}. Esempio didattico: persone, dati e fonti sono inventati.</p></footer></article>`;
 }
 
@@ -888,7 +888,7 @@ function andamento() {
   const segni = (n, c) => `<i class="${c}"></i>`.repeat(n);
   const riga = (n, d, meta, grafico, valore, nota, altro) => `<li class="carta"><div><h2>${n} ${info(`${d} ${altro || ''}`, `Che cosa misura: ${n}`)}</h2><small class="meta">Obiettivo provvisorio: ${meta}</small></div><strong>${valore}</strong>
     <div class="grafico">${grafico}<p>${nota}</p></div></li>`;
-  return `<div class="pagina"><div class="testata"><h1>Andamento ${info(`Si legge per gruppo e non valuta le persone. Numeri di esempio, da ${mese(-3)} ${ad(mese(-1))}: le firme di questa demo non li cambiano. Sotto ogni nome c’è l’obiettivo iniziale: i valori definitivi si fissano al terzo mese, dopo la misura di partenza. A ogni revisione la direzione va avanti se la qualità non scende e il tempo netto è positivo; altrimenti corregge o si ferma. Se la seconda firma non trova più nulla, si torna a una.`, 'Come si leggono i numeri')}</h1>
+  return `<div class="pagina"><div class="testata"><h1>Andamento ${info(`Si legge per gruppo e non valuta le persone. Numeri di esempio, da ${mese(-3)} ${ad(mese(-1))}: le firme di questa demo non li cambiano. Sotto ogni nome c’è l’obiettivo iniziale: i valori definitivi si fissano al terzo mese, dopo la misura di partenza. A ogni revisione la direzione va avanti se la qualità non scende e il tempo netto è positivo; altrimenti corregge o si ferma. Se né la seconda firma né la rilettura a campione trovano errori, si torna a una.`, 'Come si leggono i numeri')}</h1>
     <p>Misuriamo il valore, non solo l’uso. Numeri di esempio.</p></div>
     <ul class="indicatori">
       ${riga('Copertura', 'Documenti con due firme, fra tutti quelli per decidere, con o senza AI. Ogni mese si parte dall’elenco dei documenti usciti, con scritto per che cosa è stata usata l’AI.', '100%', `<div class="segnini" role="img" aria-label="${firmati} con due firme, ${senza} senza, ${corso} in corso">${segni(firmati, 'due')}${segni(senza, 'senza')}${segni(corso, 'corso')}</div>`,
@@ -897,7 +897,7 @@ function andamento() {
         `${Math.round((firmati - errori) / firmati * 100)}%`, `<span class="errore">${quanti(errori, 'errore scoperto', 'errori scoperti')} dopo</span>`, 'L’errore: una data sbagliata in una relazione. Lo ha segnalato il cliente.')}
       ${riga('Tempo netto', 'Ore risparmiate, rispetto a documenti simili fatti senza AI, meno tutte le ore del metodo: firme, Officina e Referente AI. Per documento, e anche per ruolo.', 'più di zero', `<div class="barra" role="img" aria-label="${tempo(t.risparmio)} risparmiati, meno ${tempo(t.controllo)} per il metodo"><i class="netto" style="flex:${t.risparmio - t.controllo}"></i><i class="costo" style="flex:${t.controllo}"></i></div>`,
         tempo(t.risparmio - t.controllo), `${tempo(t.risparmio)} risparmiati, meno ${tempo(t.controllo)} per il metodo`, `Tempi rilevati su un campione di ${t.campione} documenti, qui di esempio. Se non supera lo zero, si rivede il metodo.`)}
-      ${riga('Beneficio percepito', 'Tre domande, da 1 a 5, senza nome, lette una per una: conta la più bassa. Al cliente, alla consegna, una sola: «Le è servito per decidere?»', 'ognuna sopra 3', `<dl class="scale">${beneficio.voci.map(([n, v]) => `<dt>${n}</dt><dd><i style="left:${(v - 1) / 4 * 100}%"></i></dd><dd>${decimale(v)}</dd>`).join('')}</dl>`,
+      ${riga('Beneficio percepito', 'Tre domande, da 1 a 5, senza nome, lette una per una: conta la più bassa. Al cliente, a decisione presa, una sola: «Le è servito per decidere?»', 'ognuna sopra 3', `<dl class="scale">${beneficio.voci.map(([n, v]) => `<dt>${n}</dt><dd><i style="left:${(v - 1) / 4 * 100}%"></i></dd><dd>${decimale(v)}</dd>`).join('')}</dl>`,
         `<small>la più bassa:</small> ${decimale(minima)} su 5`, `La voce più bassa è il carico`, `${beneficio.risposte} risposte.`)}
     </ul>
     <p class="ritorni"><b>${conAI} documenti su ${firmati + senza}</b> fatti con l’AI, <b>${quanti(ritorni, 'errore tornato', 'errori tornati')}</b> nonostante una regola ${info('Si contano senza obiettivo. Usare più AI non è un merito. Se un errore torna, la regola è scritta male o nessuno la vede: si riscrive.', 'Perché si contano')}</p>
@@ -1145,7 +1145,7 @@ function risposta(l, t) {
 const aggiorna = () => { $('#demo').innerHTML = guida(); illumina(); document.body.classList.toggle('con-barra', !!$('#demo .corrente')); };
 const idea = () => togliDati($('[name=idea]')?.value.trim() || '').pulito;
 
-function pubblica(r) { Object.assign(r, { stato: 'vale', rev: 3 }); valida = r.k; if (S.giro.passo === 5) S.giro.passo = 6; }
+function pubblica(r) { Object.assign(r, { stato: 'vale', rev: 3 }); valida = r.k; if (S.giro.passo === 5) S.giro.passo = regolePer(documento({ tipo: 'mercati', cl: 'vela', nato: Date.now() }).dubbio, 'vela').applica === r ? 6 : 7; }
 /* Una correzione ancora aperta si salva prima di firmare: il testo firmato è quello che si vede. */
 function salvaAperta() {
   const l = lavoro(dove()[1]), chiesto = $('[data-f=richiesta]'), f = $('.corr[data-k]'); if (!l) return;

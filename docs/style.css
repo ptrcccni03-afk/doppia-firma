@@ -1116,7 +1116,7 @@ dialog.per-ai pre {
   :is(.foglio,article.cliente) tbody tr:not(.aperta)>* { border: 0; padding: 0 }
   :is(.foglio,.cliente) tbody td:nth-child(n+3) { grid-column: 1/-1; font-size: var(--f-s); color: var(--soft) }
   :is(.foglio,.cliente) tbody td::before { content: attr(data-l) ": " }
-  :is(.foglio,.cliente) tbody td:nth-child(2) { text-align: right }
+  :is(.foglio,.cliente) tbody td:nth-child(2) { text-align: right; white-space: normal }
   :is(.foglio,.cliente) tbody td:nth-child(2)::before { color: var(--soft) }
   .foglio tbody tr.dubbio:not(.aperta) { margin: 0 -10px; padding: 9px 10px; border: 0; border-radius: var(--r-s) }
   .foglio tr.dubbio td { color: var(--ink)!important }

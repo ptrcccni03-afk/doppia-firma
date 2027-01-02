@@ -32,7 +32,7 @@ const TIPI = {
 
 /* Richieste che la demo riconosce ma non prepara: lo dice, invece di scambiarle per un altro lavoro. */
 const FUORI = [
-  { re: /\b(e-?mail|mail|messaggi\w*|whatsapp|letter[ae]|post|linkedin|social)\b/i, t: 'Mail, lettere e post qui non li preparo. Se il cliente li userà per decidere, servono due firme anche lì.' },
+  { re: /\b(e-?mail|mail|messaggi\w*|whatsapp|letter[ae]|post|linkedin|social)\b/i, t: 'Mail, lettere e post qui non li preparo. Un consiglio via mail lo manda il Garante, che ne risponde.' },
   { re: /\b(appunti|verbal\w*|riassu\w*|promemoria|not[ae]|ordine del giorno)\b/i, t: 'Appunti e verbali restano in azienda, senza firme. Qui però non li preparo.' },
   { re: /\b(preventiv\w*|fattur\w*|listin\w*)\b/i, t: 'Preventivi e fatture si fanno a parte, senza AI.' },
   { re: /\b(presentazion\w*|slide|traduc\w*|translat\w*|traduzion\w*|brochure|competitor|concorren\w*)\b/i, t: 'Questo non lo so ancora preparare.' }
